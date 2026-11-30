@@ -612,8 +612,8 @@ class FinancialReportsComponent {
       { key: "locked",      label: '<i class="bi bi-lock-fill me-1"></i>Locked',       color: LOCKED_COLOR,     count: lockedCount },
       { key: "not-locked",  label: '<i class="bi bi-unlock-fill me-1"></i>Not Locked', color: LOCKED_COLOR,     count: properties.length - lockedCount },
     ];
-    const filterBar = document.createElement("div");
-    filterBar.style.cssText = "grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap;";
+    // Own row above the grid, so on phones it never becomes a strip column.
+    const filterBar = document.getElementById("frPropertyFilterBar") || document.createElement("div");
     filterBar.innerHTML = filterDef.map(({ key, label, color, count }) => {
       const active = this.propertyFilter === key;
       const baseStyle = `font-size: 11px; padding: 2px 10px; border-radius: 20px; border: 1.5px solid; cursor: pointer; transition: all 0.15s;`;
@@ -622,7 +622,10 @@ class FinancialReportsComponent {
       const countHtml = statusesReady ? `<span class="fr-filter-count">${count}</span>` : "";
       return `<button type="button" aria-pressed="${active}" style="${baseStyle}${active ? activeStyle : inactiveStyle}" onclick="window.financialReports.setPropertyFilter('${key}')">${label}${countHtml}</button>`;
     }).join("");
-    container.appendChild(filterBar);
+    if (!filterBar.isConnected) {
+      filterBar.style.cssText = "grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap;";
+      container.appendChild(filterBar);
+    }
 
     // Generate compact property cards
     const allSorted = [...properties].sort(
@@ -639,7 +642,7 @@ class FinancialReportsComponent {
     if (sortedProperties.length === 0) {
       const empty = document.createElement("div");
       empty.style.cssText = "grid-column: 1 / -1; text-align: center;";
-      empty.className = "text-muted py-3";
+      empty.className = "text-muted py-3 fr-picker-empty";
       empty.innerHTML = `<i class="bi bi-funnel me-1"></i>No properties match this filter`;
       container.appendChild(empty);
       return;
@@ -721,6 +724,49 @@ class FinancialReportsComponent {
 
     // Re-apply selection state after re-render
     this.updatePropertyCardSelection();
+    // Phone strip: keep the selected property visible after a re-render.
+    this.scrollSelectedPropertyCardIntoView({ smooth: false });
+  }
+
+  // Phone property picker: one swipeable row by default, full grid on demand
+  // (same pattern as Tenants / Bills).
+  togglePropertyPickerGrid(expand) {
+    const card = document.getElementById("frPropertyPickerCard");
+    const btn = document.getElementById("frPickerToggleBtn");
+    if (!card) return;
+    const expanded = card.classList.toggle("fr-picker-expanded", expand);
+    if (btn) {
+      btn.setAttribute("aria-expanded", String(expanded));
+      btn.innerHTML = expanded
+        ? `<i class="bi bi-chevron-up me-1"></i>Show less`
+        : `<i class="bi bi-grid-3x3-gap me-1"></i>See all`;
+    }
+    if (!expanded) this.scrollSelectedPropertyCardIntoView();
+  }
+
+  // Centers the selected property in the phone strip (no vertical scroll).
+  scrollSelectedPropertyCardIntoView({ smooth = true } = {}) {
+    if (!isMobileViewport()) return;
+    const strip = document.getElementById("propertyCards");
+    const card = strip?.querySelector(
+      `.property-card-compact[data-property-id="${CSS.escape(String(this.selectedProperty || ""))}"]`,
+    );
+    if (!strip || !card || strip.scrollWidth <= strip.clientWidth) return;
+    const left = card.offsetLeft - strip.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
+  }
+
+  // After picking a property on a phone: fold the grid back into the strip
+  // and bring the report into view.
+  afterMobilePropertyPick() {
+    if (!isMobileViewport()) return;
+    const card = document.getElementById("frPropertyPickerCard");
+    if (card?.classList.contains("fr-picker-expanded")) {
+      this.togglePropertyPickerGrid(false);
+      document.getElementById("financialReportContent")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      this.scrollSelectedPropertyCardIntoView();
+    }
   }
 
   setPropertyFilter(filter) {
@@ -929,6 +975,7 @@ class FinancialReportsComponent {
 
     // Update property card selection state
     this.updatePropertyCardSelection();
+    this.afterMobilePropertyPick();
 
     // Show the correct month/year immediately — no network call needed
     this.updateMonthDisplay();

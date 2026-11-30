@@ -10,6 +10,7 @@ import {
   renderPropertyImageAvatarBadge,
 } from "../utils/investor-avatar-stack.js";
 import { renderStabilityBannerBadge, renderStabilityCardBadge } from "../utils/property-stability.js";
+import { isMobileViewport } from "../utils/mobile-ux.js";
 
 // Draws each month's grand total above its stacked bar. Uses Chart.js's built-in
 // plugin hook system (afterDatasetsDraw) — no extra plugin/CDN script required.
@@ -902,6 +903,7 @@ class UtilityBillTrackerComponent {
       const bodyBg = sel ? 'rgba(13,110,253,0.07)' : overBudget ? `hsl(0,100%,${bgL}%)` : '#fff';
       return `
         <div class="card property-grid-card utility-prop-card overflow-hidden ${sel ? 'selected' : ''}"
+             data-property-id="${escapeHtml(String(p.propertyId))}"
              style="${borderStyle}"
              onclick="utilityBillTracker.selectProperty('${p.propertyId}')">
           ${p.propertyImage
@@ -933,6 +935,48 @@ class UtilityBillTrackerComponent {
           </div>
         </div>`;
     }).join('');
+
+    // Phone strip: keep the selected property visible after a re-render.
+    this.scrollSelectedPropertyCardIntoView({ smooth: false });
+  }
+
+  // Phone property picker: one swipeable row by default, full grid on demand
+  // (same pattern as Tenants / Financial Reports).
+  togglePropertyPickerGrid(expand) {
+    const card = document.getElementById('ubPropertyPickerCard');
+    const btn = document.getElementById('ubPickerToggleBtn');
+    if (!card) return;
+    const expanded = card.classList.toggle('ub-picker-expanded', expand);
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(expanded));
+      btn.innerHTML = expanded
+        ? `<i class="bi bi-chevron-up me-1"></i><span data-i18n="tenants.page.showLess">${i18next.t('tenants.page.showLess')}</span>`
+        : `<i class="bi bi-grid-3x3-gap me-1"></i><span data-i18n="tenants.page.seeAll">${i18next.t('tenants.page.seeAll')}</span>`;
+    }
+    if (!expanded) this.scrollSelectedPropertyCardIntoView();
+  }
+
+  // Centers the selected property in the phone strip (no vertical scroll).
+  scrollSelectedPropertyCardIntoView({ smooth = true } = {}) {
+    if (!isMobileViewport() || this.allSelected) return;
+    const strip = document.getElementById('utilityBillPropertyCards');
+    const card = strip?.querySelector(`.utility-prop-card[data-property-id="${CSS.escape(String(this.selectedProperty || ''))}"]`);
+    if (!strip || !card || strip.scrollWidth <= strip.clientWidth) return;
+    const left = card.offsetLeft - strip.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+  }
+
+  // After picking a property on a phone: fold the grid back into the strip
+  // and bring the bill content into view.
+  afterMobilePropertyPick() {
+    if (!isMobileViewport()) return;
+    const card = document.getElementById('ubPropertyPickerCard');
+    if (card?.classList.contains('ub-picker-expanded')) {
+      this.togglePropertyPickerGrid(false);
+      document.getElementById('utilityBillContent')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      this.scrollSelectedPropertyCardIntoView();
+    }
   }
 
   async selectProperty(propertyId) {
@@ -959,6 +1003,7 @@ class UtilityBillTrackerComponent {
     document.getElementById('utilityChartCard')?.removeAttribute('hidden');
     document.getElementById('utilityBillHistoryCard')?.removeAttribute('hidden');
     this._renderPropertyCards();
+    this.afterMobilePropertyPick();
     if (alreadySelected) {
       // Already selected — just ensure content is visible without re-fetching
       document.getElementById('utilityBillContent')?.removeAttribute('hidden');

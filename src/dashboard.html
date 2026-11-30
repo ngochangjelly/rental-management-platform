@@ -14719,7 +14719,7 @@
               </div>
 
               <!-- Property Selection -->
-              <div class="card mb-4">
+              <div class="card mb-4" id="frPropertyPickerCard">
                 <div
                   class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"
                 >
@@ -14730,8 +14730,69 @@
                     id="financialPropertyStats"
                     class="d-flex align-items-center flex-wrap gap-1"
                   ></div>
+                  <!-- Phone only: switch the one-row strip to the full grid -->
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-link text-decoration-none p-0 d-md-none"
+                    id="frPickerToggleBtn"
+                    aria-expanded="false"
+                    onclick="window.financialReports.togglePropertyPickerGrid()"
+                  >
+                    <i class="bi bi-grid-3x3-gap me-1"></i>See all
+                  </button>
                 </div>
+                <style>
+                  @media (max-width: 767.98px) {
+                    /* Property picker: one swipeable row of compact cards
+                       (same pattern as Tenants), full grid on demand */
+                    #frPropertyPickerCard {
+                      border: 0;
+                      background: transparent;
+                      box-shadow: none;
+                      margin-bottom: 12px !important;
+                      overflow: visible !important;
+                    }
+                    #frPropertyPickerCard > .card-header {
+                      background: transparent;
+                      border: 0;
+                      padding: 0 0 6px;
+                      flex-wrap: nowrap !important;
+                    }
+                    #frPropertyPickerCard > .card-header h5 { font-size: 0.95rem; font-weight: 700; color: #495057; }
+                    /* The filter chips carry the same counts */
+                    #frPropertyPickerCard #financialPropertyStats { display: none !important; }
+                    #frPropertyPickerCard > .card-body { padding: 0 !important; }
+                    #frPropertyFilterBar {
+                      flex-wrap: nowrap !important;
+                      overflow-x: auto;
+                      margin: 0 -1rem 8px;
+                      padding: 0 1rem;
+                      scrollbar-width: none;
+                    }
+                    #frPropertyFilterBar::-webkit-scrollbar { display: none; }
+                    #frPropertyFilterBar > button { flex-shrink: 0; white-space: nowrap; }
+                    #frPropertyPickerCard:not(.fr-picker-expanded) #propertyCards {
+                      grid-template-columns: none !important;
+                      grid-auto-flow: column;
+                      grid-auto-columns: 112px;
+                      overflow-x: auto;
+                      scroll-snap-type: x proximity;
+                      scroll-padding: 0 1rem;
+                      margin: 0 -1rem;
+                      padding: 2px 1rem 8px;
+                      scrollbar-width: none;
+                      -webkit-overflow-scrolling: touch;
+                    }
+                    #frPropertyPickerCard:not(.fr-picker-expanded) #propertyCards::-webkit-scrollbar { display: none; }
+                    #propertyCards:has(> .fr-picker-empty) { display: block !important; }
+                    #propertyCards > .card { scroll-snap-align: start; border-radius: 12px; }
+                    #frPropertyPickerCard.fr-picker-expanded #propertyCards {
+                      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)) !important;
+                    }
+                  }
+                </style>
                 <div class="card-body">
+                  <div id="frPropertyFilterBar" class="d-flex flex-wrap mb-2" style="gap: 6px;"></div>
                   <div id="propertyCards">
                     <!-- Property cards will be dynamically generated here -->
                     <div class="col-12 text-center text-muted">
@@ -15586,7 +15647,7 @@
               </div>
 
               <!-- Property Selection -->
-              <div class="card mb-4 shadow-sm">
+              <div class="card mb-4 shadow-sm" id="ubPropertyPickerCard">
                 <div
                   class="card-header py-2 d-flex align-items-center justify-content-between flex-wrap gap-2"
                 >
@@ -15619,7 +15680,56 @@
                       >
                     </div>
                   </div>
+                  <!-- Phone only: switch the one-row strip to the full grid -->
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-link text-decoration-none p-0 d-md-none"
+                    id="ubPickerToggleBtn"
+                    aria-expanded="false"
+                    onclick="utilityBillTracker.togglePropertyPickerGrid()"
+                  >
+                    <i class="bi bi-grid-3x3-gap me-1"></i><span data-i18n="tenants.page.seeAll">See all</span>
+                  </button>
                 </div>
+                <style>
+                  @media (max-width: 767.98px) {
+                    /* Property picker: one swipeable row of compact cards
+                       (same pattern as Tenants), full grid on demand */
+                    #ubPropertyPickerCard {
+                      border: 0;
+                      background: transparent;
+                      box-shadow: none !important;
+                      margin-bottom: 12px !important;
+                      overflow: visible !important;
+                    }
+                    #ubPropertyPickerCard > .card-header {
+                      background: transparent;
+                      border: 0;
+                      padding: 0 0 6px !important;
+                      flex-wrap: nowrap !important;
+                    }
+                    #ubPropertyPickerCard > .card-header h6 { font-size: 0.95rem; font-weight: 700; color: #495057; }
+                    #ubPropertyPickerCard > .card-body { padding: 0 !important; }
+                    #ubPropertyPickerCard #utilityMonthSummary { margin-bottom: 8px !important; }
+                    #ubPropertyPickerCard:not(.ub-picker-expanded) #utilityBillPropertyCards {
+                      grid-template-columns: none !important;
+                      grid-auto-flow: column;
+                      grid-auto-columns: 112px;
+                      overflow-x: auto;
+                      scroll-snap-type: x proximity;
+                      scroll-padding: 0 1rem;
+                      margin: 0 -1rem;
+                      padding: 2px 1rem 8px;
+                      scrollbar-width: none;
+                      -webkit-overflow-scrolling: touch;
+                    }
+                    #ubPropertyPickerCard:not(.ub-picker-expanded) #utilityBillPropertyCards::-webkit-scrollbar { display: none; }
+                    #utilityBillPropertyCards > .card { scroll-snap-align: start; border-radius: 12px; }
+                    #ubPropertyPickerCard.ub-picker-expanded #utilityBillPropertyCards {
+                      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)) !important;
+                    }
+                  }
+                </style>
                 <div class="card-body pb-1">
                   <div id="utilityMonthSummary" class="mb-3"></div>
                   <div id="utilityBillPropertyCards">
