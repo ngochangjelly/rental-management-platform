@@ -773,23 +773,50 @@ class TenantManagementComponent {
     tenants.forEach((tenant) => {
       if (processed.has(tenant._id)) return;
 
-      const group = [tenant];
-      processed.add(tenant._id);
-
-      // Find roommate
-      const roommateId = tenant.roommateId?._id || tenant.roommateId;
-      if (roommateId) {
-        const roommate = tenants.find((t) => t._id === roommateId);
-        if (roommate && !processed.has(roommate._id)) {
-          group.push(roommate);
-          processed.add(roommate._id);
-        }
-      }
-
+      const group = [
+        tenant,
+        ...this.getCurrentRoommates(tenant, tenants).filter(
+          (roommate) => !processed.has(roommate._id),
+        ),
+      ];
+      group.forEach((member) => processed.add(member._id));
       groups.push(group);
     });
 
     return groups;
+  }
+
+  // Tenants in `tenants` who room with `tenant`: the one their profile
+  // links to, plus anyone whose profile links to them. A link between a
+  // tenant who has moved out and one who still lives there doesn't count:
+  // they stopped being roommates when one left (the backend also removes
+  // such links when either tenant is saved).
+  getCurrentRoommates(tenant, tenants = this.tenants) {
+    const idOf = (ref) => String(ref?._id || ref || "");
+    const linkedId = idOf(tenant.roommateId);
+    return tenants.filter(
+      (other) =>
+        other._id !== tenant._id &&
+        (other._id === linkedId || idOf(other.roommateId) === tenant._id) &&
+        this.isRoommateLinkCurrent(tenant, other),
+    );
+  }
+
+  // False when exactly one of the two has moved out of the property they
+  // share (or, sharing none, out of everywhere they stay). Mirrors
+  // isStaleRoommateLink() in the backend's utils/roommates.ts.
+  isRoommateLinkCurrent(a, b) {
+    const propertyIds = (tenant) =>
+      (tenant.properties || []).map((p) => (typeof p === "object" ? p.propertyId : p));
+    const bIds = new Set(propertyIds(b));
+    const shared = propertyIds(a).filter((id) => bIds.has(id));
+    const movedOut = (tenant) => {
+      const ids = shared.length > 0 ? shared : propertyIds(tenant);
+      return ids.length > 0 ? ids.every((id) => this.isTenantOutdated(tenant, id)) : null;
+    };
+    const aOut = movedOut(a);
+    const bOut = movedOut(b);
+    return aOut === null || bOut === null || aOut === bOut;
   }
 
   // Resolves room/move-in/move-out/rent for `tenant` within the selected
@@ -981,9 +1008,14 @@ class TenantManagementComponent {
     const isOutdated = this.isTenantOutdated(tenant, this.selectedProperty);
     const { roomInfo, moveInDate, moveOutDate, rentAmount } = this.computeTenantDisplayInfo(tenant);
 
-    const roommateId = tenant.roommateId?._id || tenant.roommateId;
-    const roommate = roommateId ? this.tenants.find((t) => t._id === roommateId) : null;
-    const roommateName = roommate?.name || tenant.roommateId?.name || null;
+    const roommates = this.getCurrentRoommates(tenant);
+    // A linked roommate outside this list can't be checked for move-out,
+    // so fall back to the name the API sent with the link
+    const linkedId = String(tenant.roommateId?._id || tenant.roommateId || "");
+    const linkedInList = this.tenants.some((t) => t._id === linkedId);
+    const roommateName = roommates.length
+      ? roommates.map((r) => r.name).join(", ")
+      : (!linkedInList && tenant.roommateId?.name) || null;
 
     const currentProp = (tenant.properties || []).find((p) => {
       const id = typeof p === "object" ? p.propertyId : p;
@@ -1110,7 +1142,7 @@ class TenantManagementComponent {
           ${tenant.isHouseCleaner ? `<span class="badge bg-info"><i class="bi bi-brush me-1"></i>${t("detail.houseCleaner")}</span>` : ""}
           ${tenant.properties && tenant.properties.length > 1 ? `<span class="badge bg-info">${t("detail.propertyCount", { count: tenant.properties.length })}</span>` : ""}
           ${renderTenantSocialBadges(tenant)}
-          ${roommate ? `<button type="button" class="badge bg-light text-dark border" style="cursor:pointer;" onclick="event.stopPropagation();tenantManager.selectTenantForDetail('${roommate._id}')" title="${t("detail.viewRoommate")}"><i class="bi bi-arrow-left-right me-1"></i>${t("detail.roommateBadge", { name: roommate.name })}</button>` : ""}
+          ${roommates.map((roommate) => `<button type="button" class="badge bg-light text-dark border" style="cursor:pointer;" onclick="event.stopPropagation();tenantManager.selectTenantForDetail('${roommate._id}')" title="${t("detail.viewRoommate")}"><i class="bi bi-arrow-left-right me-1"></i>${t("detail.roommateBadge", { name: roommate.name })}</button>`).join("")}
         </div>
 
         ${section("bi-person-lines-fill", t("detail.contact"), `
@@ -3011,8 +3043,11 @@ class TenantManagementComponent {
           typeof tenant.roommateId === "object"
             ? tenant.roommateId._id
             : tenant.roommateId;
+        // A roommate who isn't offered (one of them has moved out) isn't
+        // preselected, so saving clears the stale link
         const el = document.getElementById("tenantRoommateId");
-        if (el) el.value = roommateIdValue || "";
+        const offered = el && [...el.options].some((o) => o.value === roommateIdValue);
+        if (el) el.value = offered ? roommateIdValue : "";
       }
       // Re-render property list now that cache has property names
       this.updateSelectedPropertiesList();
@@ -3163,11 +3198,15 @@ class TenantManagementComponent {
         result.success && result.tenants ? result.tenants : [],
       );
 
-      // Remove duplicates based on _id and filter out current tenant
+      // Remove duplicates based on _id and filter out current tenant. Only
+      // offer people in the same situation as this tenant (both living
+      // there, or both moved out): no roommates across a move-out.
+      const editedTenant = { _id: currentTenantId, properties: this.selectedPropertiesDetails };
       const uniqueTenants = allTenants.filter(
         (tenant, index, self) =>
           index === self.findIndex((t) => t._id === tenant._id) &&
-          tenant._id !== currentTenantId,
+          tenant._id !== currentTenantId &&
+          this.isRoommateLinkCurrent(editedTenant, tenant),
       );
 
       this.populateRoommateDropdown(uniqueTenants, currentTenantId);
@@ -3190,6 +3229,8 @@ class TenantManagementComponent {
     dropdown.innerHTML = `<option value="">${t("form.noRoommate")}</option>`;
 
     if (tenants.length === 0) {
+      // With a property picked, an empty list just means nobody to room with
+      if (this.selectedPropertiesDetails.length > 0) return;
       const option = document.createElement("option");
       option.value = "";
       option.textContent = tText("form.assignPropertiesFirst");
