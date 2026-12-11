@@ -156,7 +156,6 @@ module.exports = {
     }),
     // Inject environment variables
     new webpack.DefinePlugin({
-      "process.env.ONEMAP_API_TOKEN": JSON.stringify(envVars.ONEMAP_API_TOKEN || ""),
     }),
   ],
   devServer: {

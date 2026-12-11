@@ -904,20 +904,16 @@ class PropertyManagementComponent {
       }
 
       console.log(`🔍 Fetching address for postcode: ${postcode}`);
-      const onemapToken = process.env.ONEMAP_API_TOKEN;
-      const response = await fetch(
-        `https://www.onemap.gov.sg/api/common/elastic/search?searchVal=${postcode}&returnGeom=N&getAddrDetails=Y`,
-        {
-          headers: onemapToken ? { Authorization: onemapToken } : {},
-        }
-      );
+      // Backend proxies OneMap (it holds + refreshes the auth token)
+      const response = await fetch(buildApiUrl(`/api/onemap/postcode/${encodeURIComponent(postcode)}`));
+      if (!response.ok) throw new Error(`Postcode lookup error ${response.status}`);
       const data = await response.json();
 
-      if (data && data.results && data.results.length > 0) {
-        const result = data.results[0];
+      if (data && data.data && data.data.length > 0) {
+        const result = data.data[0];
         // OneMap returns a full ADDRESS field like "122 MIDDLE ROAD SINGAPORE 188065"
         // We'll use it and strip the " SINGAPORE 188065" part for a cleaner look
-        let address = result.ADDRESS || "";
+        let address = result.address || "";
         if (address) {
           address = address.replace(/ SINGAPORE \d{6}$/i, "");
           address = this.toTitleCase(address);

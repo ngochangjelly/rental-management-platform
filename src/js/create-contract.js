@@ -33,6 +33,7 @@ import {
   renderEarlyTerminationHtml,
 } from "./components/contract-clauses.js";
 import { jsPDF } from "jspdf";
+import "./config.js";
 
 // ─── Signature Pad ────────────────────────────────────────────────────────────
 
@@ -145,18 +146,13 @@ function addRipple(btn) {
 
 // ─── OneMap address lookup ────────────────────────────────────────────────────
 
+// Proxied through our backend: OneMap now requires an auth token (expires
+// every 3 days), which the backend fetches and refreshes.
 async function lookupPostcode(postcode) {
-  const url = `https://www.onemap.gov.sg/api/common/elastic/search?searchVal=${encodeURIComponent(postcode)}&returnGeom=N&getAddrDetails=Y&pageNum=1`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`OneMap API error ${res.status}`);
-  const data = await res.json();
-  return (data.results || []).map((r) => ({
-    address: r.ADDRESS || "",
-    block: r.BLK_NO || "",
-    road: r.ROAD_NAME || "",
-    building: r.BUILDING || "",
-    postal: r.POSTAL || postcode,
-  }));
+  const res = await fetch(window.buildApiUrl(`/api/onemap/postcode/${encodeURIComponent(postcode)}`));
+  if (!res.ok) throw new Error(`Postcode lookup error ${res.status}`);
+  const json = await res.json();
+  return json.data || [];
 }
 
 // ─── LocalStorage helpers ─────────────────────────────────────────────────────
