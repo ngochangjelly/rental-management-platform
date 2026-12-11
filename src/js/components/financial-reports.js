@@ -9536,11 +9536,11 @@ class FinancialReportsComponent {
         const showIncomeGroupHeaders = incomeGroups.length > 1;
         incomeGroups.forEach((group) => {
           if (showIncomeGroupHeaders) {
-            summary += `${group.emoji} ${group.label.toUpperCase()}\n`;
+            summary += `${group.label.toUpperCase()}\n`;
           }
           group.entries.forEach(({ item }) => {
             const amount = item.amount.toFixed(2);
-            const currencyPrefix = item.currency === "VND" ? "🇻🇳$" : "$";
+            const currencyPrefix = item.currency === "VND" ? "VND " : "$";
             const fullName = this.getPersonName(item.personInCharge);
             const shortName = fullName.split(" ").pop(); // Get last word only
             let payeeInfo = "";
@@ -9549,14 +9549,11 @@ class FinancialReportsComponent {
               const roomType = this.getPersonRoomType(item.paidBy);
               payeeInfo = roomType ? `${payeeName} (${roomType})` : payeeName;
             }
-            const categoryPrefix = getCategoryEmoji("income", item.category)
-              ? `${getCategoryEmoji("income", item.category)} `
-              : "";
             const itemWithPayee = payeeInfo
               ? `${item.item} (${payeeInfo})`
               : item.item;
-            const pendingPrefix = item.isPending ? "🟡 " : "";
-            summary += `${pendingPrefix}- ${categoryPrefix}${itemWithPayee} - ${currencyPrefix}${amount} - ${shortName}\n`;
+            const pendingPrefix = item.isPending ? "[Pending] " : "";
+            summary += `- ${pendingPrefix}${itemWithPayee} - ${currencyPrefix}${amount} - ${shortName}\n`;
           });
         });
       } else {
@@ -9577,11 +9574,11 @@ class FinancialReportsComponent {
         const showExpenseGroupHeaders = expenseGroups.length > 1;
         expenseGroups.forEach((group) => {
           if (showExpenseGroupHeaders) {
-            summary += `${group.emoji} ${group.label.toUpperCase()}\n`;
+            summary += `${group.label.toUpperCase()}\n`;
           }
           group.entries.forEach(({ item }) => {
             const amount = item.amount.toFixed(2);
-            const currencyPrefix = item.currency === "VND" ? "🇻🇳$" : "$";
+            const currencyPrefix = item.currency === "VND" ? "VND " : "$";
             const fullName = this.getPersonName(item.personInCharge);
             const shortName = fullName.split(" ").pop(); // Get last word only
             let paidToInfo = "";
@@ -9594,17 +9591,11 @@ class FinancialReportsComponent {
                 ? `${paidToName} (${roomType})`
                 : paidToName;
             }
-            const expCategoryPrefix = getCategoryEmoji(
-              "expense",
-              item.category,
-            )
-              ? `${getCategoryEmoji("expense", item.category)} `
-              : "";
             const itemWithPaidTo = paidToInfo
               ? `${item.item} (→${paidToInfo})`
               : item.item;
-            const expPendingPrefix = item.isPending ? "🟡 " : "";
-            summary += `${expPendingPrefix}- ${expCategoryPrefix}${itemWithPaidTo} - ${currencyPrefix}${amount} - ${shortName}\n`;
+            const expPendingPrefix = item.isPending ? "[Pending] " : "";
+            summary += `- ${expPendingPrefix}${itemWithPaidTo} - ${currencyPrefix}${amount} - ${shortName}\n`;
           });
         });
       } else {

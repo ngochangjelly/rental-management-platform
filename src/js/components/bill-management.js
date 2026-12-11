@@ -1046,9 +1046,8 @@ class BillManagementComponent {
   }
 
   // AC servicing/clean fee owed when a tenant checks out of an air-conditioned
-  // room this month — mirrors the contract clause in contract-management.js
-  // (hasAircon()/acClauseVisible()): SGD$100 if they stayed over 6 months in
-  // that room, SGD$200 if over a year. Rooms without aircon (per the room
+  // room this month: SGD$200 per 12 months stayed in that room, pro-rated by
+  // the number of whole months stayed. Rooms without aircon (per the room
   // assignment's own noAircon flag, falling back to the property
   // association's legacy flag) never owe this.
   _acCleanFeeForAssignment(ra, propAssoc) {
@@ -1060,9 +1059,12 @@ class BillManagementComponent {
       new Date(ra.moveinDate),
       new Date(ra.moveoutDate),
     );
-    if (months > 12) return 200;
-    if (months > 6) return 100;
-    return 0;
+    // Contract rate: SGD$100 per 6 months / SGD$200 per year = $200/12 per
+    // month, pro-rated by whole months stayed in the room, no 6-month
+    // exemption (e.g. 8 months → 200/12 × 8 = $133.33). Same rule as the
+    // backend's move-out-refund skill.
+    if (months <= 0) return 0;
+    return Math.round(((200 / 12) * months) * 100) / 100;
   }
 
   // Prorates a tenant's rent for the given calendar month using their
@@ -3736,33 +3738,53 @@ class BillManagementComponent {
     const fg = isShortfall ? "#c92a2a" : "#2b8a3e";
     // A refund paid out in VND uses the BUY SGD rate (worse for the tenant
     // than the sell rate they pay rent at).
-    const vndRefund = this._vndRefundLine(info.depositRefund, ctx);
+    // Shown at the same size as the SGD refund so it isn't overlooked.
+    const vndRefund = this._vndRefund(info.depositRefund, ctx);
+    const amountSize = dense ? 16 : 20;
     return `
       <div style="${dense ? "margin:6px 0 8px;padding:10px 12px;" : "margin-top:14px;padding:14px 16px;"}background:${bg};border-radius:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
           <span style="font-size:13px;font-weight:700;color:${fg};">💰 ${label}</span>
-          <span style="font-size:${dense ? 16 : 20}px;font-weight:800;color:${fg};white-space:nowrap;">${amount}</span>
+          <span style="font-size:${amountSize}px;font-weight:800;color:${fg};white-space:nowrap;">${amount}</span>
         </div>
         <div style="margin-top:4px;font-size:11px;color:#868e96;">${t("depositRefundFormula", { deposit: fmt(info.deposit), rent: fmt(tenantBill.baseRental) })}</div>
-        ${vndRefund ? `<div style="margin-top:4px;font-size:11px;color:${fg};">${escapeHtml(vndRefund)}</div>` : ""}
+        ${
+          vndRefund
+            ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,0.12);">
+          <div style="min-width:0;">
+            <div style="font-size:13px;font-weight:700;color:${fg};">Hoặc hoàn bằng VND</div>
+            <div style="font-size:11px;color:#868e96;">${escapeHtml(vndRefund.rateLabel)}</div>
+          </div>
+          <span style="font-size:${amountSize}px;font-weight:800;color:${fg};white-space:nowrap;">${vndRefund.amount.toLocaleString("vi-VN")} VND</span>
+        </div>`
+            : ""
+        }
       </div>`;
   }
 
   // "Hoàn bằng VND: 23.517.000 VND (tỷ giá mua 1 SGD = 20.100 VND)" for a
   // positive SGD refund, using the BUY SGD rate. Null when nothing is owed
   // back or there's no rate on file.
-  _vndRefundLine(refundSgd, ctx) {
+  _vndRefund(refundSgd, ctx) {
     const buy = ctx?.exchangeBuyRate || ctx?.exchangeRate;
     if (!buy || !(refundSgd > 0)) return null;
-    const vnd = Math.round(refundSgd * buy);
-    return `Hoàn bằng VND: ${vnd.toLocaleString("vi-VN")} VND (tỷ giá mua 1 SGD = ${Number(buy).toLocaleString("vi-VN")} VND)`;
+    return {
+      amount: Math.round(refundSgd * buy),
+      rateLabel: `tỷ giá mua 1 SGD = ${Number(buy).toLocaleString("vi-VN")} VND`,
+    };
+  }
+
+  _vndRefundLine(refundSgd, ctx) {
+    const r = this._vndRefund(refundSgd, ctx);
+    if (!r) return null;
+    return `HOẶC HOÀN BẰNG VND: ${r.amount.toLocaleString("vi-VN")} VND (${r.rateLabel})`;
   }
 
   // Deliberately understated — bank details are reference info, not the
   // headline of the bill, so this sits small and muted below the total.
-  // Exception: a tenant transferring via the VND account needs the actual
-  // VND figure for `totalAmount`, not just the bank details, so that line
-  // gets called out. Empty when the property has no bank details on file.
+  // The VND amount itself is not repeated here: it sits in the total block
+  // at the same size as the SGD total (see _billTotalHtml). Empty when the
+  // property has no bank details on file.
   _billPaymentSectionHtml(ctx, totalAmount) {
     const settlement = this._billSettlementBlocks(ctx.property);
     if (!settlement) return "";
@@ -3772,11 +3794,6 @@ class BillManagementComponent {
         ${[s.bankName, s.accountNumber, s.accountHolderName].filter(Boolean).map(escapeHtml).join(" · ")}
         ${extra}
       </div>`;
-    const vnd = this._vndSettlement(ctx, totalAmount);
-    const vndAmountLine = vnd
-      ? `<br><span style="color:#2b8a3e;font-weight:700;font-size:13px;">${vnd.label}: ${vnd.amount.toLocaleString("vi-VN")} VND</span>
-         <span style="color:#adb5bd;"> (${vnd.rateLabel})</span>`
-      : "";
     // SGD and VND accounts sit side by side (2 columns in 1 row) rather than
     // stacked, so a card with both on file doesn't grow taller than it needs
     // to — each column shrinks to fit, wrapping its bank-detail line if the
@@ -3786,7 +3803,7 @@ class BillManagementComponent {
         <div style="font-size:10px;letter-spacing:0.5px;color:#adb5bd;text-transform:uppercase;font-weight:600;margin-bottom:4px;">Thông tin thanh toán</div>
         <div style="display:flex;gap:14px;font-size:12px;color:#868e96;line-height:1.5;">
           ${settlement.sgd?.bankName ? `<div style="flex:1;min-width:0;">${settlementLine("SGD", settlement.sgd)}</div>` : ""}
-          ${settlement.vnd?.bankName ? `<div style="flex:1;min-width:0;">${settlementLine("VND", settlement.vnd, vndAmountLine)}</div>` : ""}
+          ${settlement.vnd?.bankName ? `<div style="flex:1;min-width:0;">${settlementLine("VND", settlement.vnd)}</div>` : ""}
         </div>
       </div>`;
   }
@@ -3800,6 +3817,7 @@ class BillManagementComponent {
       if (!ctx.exchangeRate) return null;
       return {
         label: "Số tiền cần chuyển",
+        totalLabel: "Hoặc trả VND",
         amount: Math.round(totalAmount * ctx.exchangeRate),
         rateLabel: `1 SGD ≈ ${Number(ctx.exchangeRate).toLocaleString("vi-VN")} VND`,
       };
@@ -3808,9 +3826,35 @@ class BillManagementComponent {
     if (!buy) return null;
     return {
       label: "Số tiền hoàn lại",
+      totalLabel: "Hoặc hoàn VND",
       amount: Math.round(Math.abs(totalAmount) * buy),
       rateLabel: `tỷ giá mua 1 SGD = ${Number(buy).toLocaleString("vi-VN")} VND`,
     };
+  }
+
+  // "Tổng cộng" block: the SGD total and, when a rate is on file, the VND
+  // equivalent right under it at the SAME size and weight — tenants can pay
+  // either one, and a small VND line used to get overlooked. The rate sits
+  // in small grey text under the VND label.
+  _billTotalHtml(ctx, total, { fmt, marginTop = 14, subLabel = "" } = {}) {
+    const vnd = this._vndSettlement(ctx, total);
+    const labelStyle =
+      "font-size:13px;font-weight:700;color:#868e96;text-transform:uppercase;letter-spacing:0.6px;";
+    const amountStyle =
+      "font-size:28px;font-weight:800;color:#1a1a1a;white-space:nowrap;";
+    const row = (label, sub, amount, extra = "") => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;${extra}">
+              <div style="min-width:0;">
+                <div style="${labelStyle}">${label}</div>
+                ${sub ? `<div style="font-size:12px;color:#adb5bd;margin-top:2px;">${sub}</div>` : ""}
+              </div>
+              <span style="${amountStyle}">${amount}</span>
+            </div>`;
+    return `
+          <div style="margin-top:${marginTop}px;padding-top:16px;padding-bottom:4px;border-top:3px solid #1a1a1a;">
+            ${row("Tổng cộng", escapeHtml(subLabel), fmt(total))}
+            ${vnd ? row(escapeHtml(vnd.totalLabel), escapeHtml(vnd.rateLabel), `${vnd.amount.toLocaleString("vi-VN")} VND`, "margin-top:10px;padding-top:10px;border-top:1px dashed #dee2e6;") : ""}
+          </div>`;
   }
 
   _billCardFooterHtml() {
@@ -3845,10 +3889,7 @@ class BillManagementComponent {
 
         <div style="padding:16px 24px 0;">
           ${this._billLineItemsHtml(tenantBill, info, { fmt })}
-          <div style="margin-top:14px;padding-top:16px;padding-bottom:4px;border-top:3px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:13px;font-weight:700;color:#868e96;text-transform:uppercase;letter-spacing:0.6px;">Tổng cộng</span>
-            <span style="font-size:28px;font-weight:800;color:#1a1a1a;">${fmt(tenantBill.totalAmount)}</span>
-          </div>
+          ${this._billTotalHtml(ctx, tenantBill.totalAmount, { fmt })}
           ${this._billDepositCalloutHtml(tenantBill, info, { fmt, ctx })}
         </div>
 
@@ -3916,13 +3957,7 @@ class BillManagementComponent {
 
         <div style="padding:18px 24px 0;">
           ${recapRows}
-          <div style="margin-top:10px;padding-top:16px;padding-bottom:4px;border-top:3px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center;gap:12px;">
-            <div>
-              <div style="font-size:13px;font-weight:700;color:#868e96;text-transform:uppercase;letter-spacing:0.6px;">Tổng cộng</div>
-              <div style="font-size:12px;color:#adb5bd;margin-top:2px;">${count} người thuê</div>
-            </div>
-            <span style="font-size:28px;font-weight:800;color:#1a1a1a;white-space:nowrap;">${fmt(grandTotal)}</span>
-          </div>
+          ${this._billTotalHtml(ctx, grandTotal, { fmt, marginTop: 10, subLabel: `${count} người thuê` })}
         </div>
 
         ${this._billPaymentSectionHtml(ctx, grandTotal)}
@@ -4002,6 +4037,11 @@ class BillManagementComponent {
     if (tenantBill.acCleanFee)
       lines.push(`Phí vệ sinh máy lạnh: ${fmt(tenantBill.acCleanFee)}`);
     lines.push("", `TỔNG CỘNG: ${fmt(tenantBill.totalAmount)}`);
+    const vndTotal = this._vndSettlement(ctx, tenantBill.totalAmount);
+    if (vndTotal)
+      lines.push(
+        `${vndTotal.totalLabel.toUpperCase()}: ${vndTotal.amount.toLocaleString("vi-VN")} VND (${vndTotal.rateLabel})`,
+      );
 
     if (info.isMovingOut && !info.depositOffset) {
       lines.push(
@@ -4033,15 +4073,8 @@ class BillManagementComponent {
         `${label}: ${[s.bankName, s.accountNumber, s.accountHolderName].filter(Boolean).join(" - ")}`;
       if (settlement.sgd?.bankName)
         lines.push(fmtSettlement("SGD", settlement.sgd));
-      if (settlement.vnd?.bankName) {
+      if (settlement.vnd?.bankName)
         lines.push(fmtSettlement("VND", settlement.vnd));
-        const vnd = this._vndSettlement(ctx, tenantBill.totalAmount);
-        if (vnd) {
-          lines.push(
-            `  ${vnd.label}: ${vnd.amount.toLocaleString("vi-VN")} VND (${vnd.rateLabel})`,
-          );
-        }
-      }
     }
 
     lines.push("", `📸 ${BillManagementComponent.BILL_FOOTER_NOTE_VI}`);
