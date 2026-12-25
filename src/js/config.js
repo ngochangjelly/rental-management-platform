@@ -364,9 +364,9 @@ const isAdmin = () => {
 const APP_MODULES = [
   { key: "house-view-specialist", label: "Chuyên gia xem nhà", icon: "bi-eyeglasses", group: "Leasing" },
   { key: "sales-map", label: "Sales Map", icon: "bi-map", group: "Leasing" },
+  { key: "tenancy-occupancy", label: "Tenancy Occupancy", icon: "bi-calendar-range", group: "Leasing" },
   { key: "properties", label: "Properties", icon: "bi-buildings", group: "Leasing" },
   { key: "tenants", label: "Tenants", icon: "bi-people", group: "Leasing" },
-  { key: "tenancy-occupancy", label: "Tenancy Occupancy", icon: "bi-calendar-range", group: "Leasing" },
   { key: "analysis", label: "Contract Analysis", icon: "bi-file-text", group: "Contracts" },
   { key: "contracts", label: "Create Contract", icon: "bi-file-text", group: "Contracts" },
   { key: "loi", label: "Letter of Intent", icon: "bi-pen", group: "Contracts" },
