@@ -208,8 +208,25 @@ select.rs-input { cursor: pointer; text-overflow: ellipsis; }
   .rs-chev { transition: transform .2s; }
   .rs-search.is-open .rs-chev { transform: rotate(180deg); }
   .rs-search:not(.is-open) .rs-more { display: none; }
-  .rs-media { width: 104px; }
-  .rs-card { min-height: 112px; }
+  /* Rooms two across, picture on top (Booking.com phone grid) */
+  .rs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rs-card { flex-direction: column; min-height: 0; }
+  .rs-card-free { box-shadow: inset 0 3px 0 var(--rs-free), 0 1px 2px rgba(15, 23, 42, .05); }
+  .rs-media { width: 100%; aspect-ratio: 3 / 2; }
+  .rs-body { padding: 7px 8px 8px; }
+  .rs-room { font-size: 0.92rem; }
+  .rs-place { font-size: 0.76rem; }
+  .rs-meta { font-size: 0.7rem; }
+  .rs-statusline { margin-top: 4px; gap: 0 6px; }
+  .rs-pill { font-size: 0.68rem; padding: 1px 7px 1px 5px; }
+  .rs-freefrom { font-size: 0.68rem; }
+  .rs-price-main { font-size: 0.95rem; }
+  .rs-price-unit { font-size: 0.66rem; }
+  .rs-foot { padding-top: 6px; }
+  .rs-share { width: 34px; min-height: 34px; padding: 0; justify-content: center; border-radius: 10px; }
+  .rs-share span { display: none; }
+  .rs-overlay-title { font-size: 0.6rem; padding: 1px 6px; }
+  .rs-skeleton .rs-body { padding-top: 10px; }
   .rs-summary-main { font-size: 1rem; }
   .rs-input-plain { height: 36px; font-size: 0.85rem; }
   /* Compact panel so the first rooms show without scrolling: area + date share a row */

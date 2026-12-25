@@ -530,6 +530,19 @@
           align-items: center;
           box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
           height: 60px;
+          gap: 8px;
+          /* A header wider than the phone stretched the layout and clipped
+             every page's right edge: shrink its parts instead. */
+          overflow: hidden;
+        }
+
+        .mobile-header > * {
+          min-width: 0;
+        }
+
+        #globalExchangeRateBadgeMobile {
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .mobile-toggle {
