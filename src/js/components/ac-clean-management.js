@@ -931,7 +931,7 @@ class AcCleanManagementComponent {
                     class="form-control"
                     id="completionImageUrl"
                     placeholder="Paste image URL or Ctrl+V to paste from clipboard"
-                    style="border-left: 3px solid #0d6efd;"
+                    style="border-left: 3px solid #0b63e0;"
                   />
                 </div>
 

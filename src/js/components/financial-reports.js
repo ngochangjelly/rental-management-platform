@@ -672,7 +672,7 @@ class FinancialReportsComponent {
         : isReportClosed
           ? { state: "locked", icon: "bi-lock-fill", label: "Locked", title: `${monthLabel} report locked (done, no more edits)` }
           : null;
-      const idColor = isReportSettled ? SETTLED_COLOR : isReportClosed ? "#6c757d" : "#0d6efd";
+      const idColor = isReportSettled ? SETTLED_COLOR : isReportClosed ? "#6c757d" : "#0b63e0";
       const idText = escapeHtml(property.propertyId.toString().substring(0, 3));
       const stabilityCardBadge = renderStabilityCardBadge(property);
       const cardHtml = `
@@ -690,7 +690,7 @@ class FinancialReportsComponent {
                  ${renderPropertyImageAvatarBadge(this.allInvestors, property.propertyId, { size: 22, overlap: 9, max: 3 })}
                  <div class="position-absolute bottom-0 start-0 p-1 d-flex align-items-center gap-1" style="z-index: 3; line-height: 1;">${renderStabilityBadge(property.isStable, "font-size: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.45);")}</div>
                  ${unclosedBadge ? `<div class="position-absolute bottom-0 end-0 p-1" style="z-index: 3; line-height: 1;">${unclosedBadge}</div>` : ""}
-                 <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(13,110,253,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
+                 <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(11, 99, 224,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
                </div>
                ${
                  lock
@@ -835,7 +835,7 @@ class FinancialReportsComponent {
       style.id = "custom-tooltip-styles";
       style.textContent = `
         .tooltip .tooltip-inner {
-          background-color: #5a67d8;
+          background-color: #0b63e0;
           color: white;
           font-size: 0.875rem;
           padding: 0.5rem 0.75rem;
@@ -848,10 +848,10 @@ class FinancialReportsComponent {
           max-width: 260px;
         }
         .tooltip .tooltip-arrow::before {
-          border-top-color: #5a67d8 !important;
-          border-bottom-color: #5a67d8 !important;
-          border-left-color: #5a67d8 !important;
-          border-right-color: #5a67d8 !important;
+          border-top-color: #0b63e0 !important;
+          border-bottom-color: #0b63e0 !important;
+          border-left-color: #0b63e0 !important;
+          border-right-color: #0b63e0 !important;
         }
         /* Click-to-copy item name (income/expense rows) */
         .fr-copy-val {
@@ -862,7 +862,7 @@ class FinancialReportsComponent {
         }
         .fr-copy-val:hover {
           background: #e9f0ff;
-          color: #0d6efd;
+          color: #0b63e0;
         }
         .fr-copy-val.fr-copy-flash {
           background: #d1e7dd !important;
@@ -1596,8 +1596,8 @@ class FinancialReportsComponent {
     incomeGroups.forEach((group, groupIdx) => {
       if (showIncomeGroupHeaders) {
         const headerColor = group.key === "__pending__" ? "#b45309" : "#6c757d";
-        tableHtml += `<div style="grid-column:1/-1;padding:${groupIdx === 0 ? "2px" : "10px"} 4px 4px 4px;${groupIdx > 0 ? "border-top:1px solid #e9ecef;" : ""}font-size:11px;font-weight:700;color:${headerColor};text-transform:uppercase;letter-spacing:.4px;">${group.emoji} ${group.label}</div>`;
-        cardsHtml += `<div class="small fw-semibold" style="margin:${groupIdx === 0 ? "0" : "8px"} 2px 0 2px;text-transform:uppercase;font-size:10px;letter-spacing:.4px;color:${headerColor};">${group.emoji} ${group.label}</div>`;
+        tableHtml += `<div style="grid-column:1/-1;padding:${groupIdx === 0 ? "2px" : "10px"} 4px 4px 4px;${groupIdx > 0 ? "border-top:1px solid #e9ecef;" : ""}font-size:11px;font-weight:700;color:${headerColor};text-transform: none;letter-spacing:.4px;">${group.emoji} ${group.label}</div>`;
+        cardsHtml += `<div class="small fw-semibold" style="margin:${groupIdx === 0 ? "0" : "8px"} 2px 0 2px;text-transform: none;font-size:10px;letter-spacing:.4px;color:${headerColor};">${group.emoji} ${group.label}</div>`;
       }
       group.entries.forEach(({ item, index }) => {
       // Track currency totals — pending items are excluded from confirmed totals
@@ -1697,7 +1697,7 @@ class FinancialReportsComponent {
         ? `<button class="btn btn-outline-info btn-sm p-1" onclick="window.financialReports.showBillEvidence('income', ${index})" title="View Evidence"><i class="bi bi-eye" style="color:#0dcaf0;"></i></button>`
         : "";
       const editBtnMobile = `<button class="btn btn-outline-primary btn-sm p-1" id="editIncomeBtn-${index}" onclick="window.financialReports.editItem('income', ${index})" title="Edit">
-        <span class="edit-icon"><i class="bi bi-pencil" style="color:#0d6efd;"></i></span>
+        <span class="edit-icon"><i class="bi bi-pencil" style="color:#0b63e0;"></i></span>
         <span class="loading-spinner d-none"><span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span></span>
       </button>`;
       const deleteBtnMobile = isPendingDelete
@@ -1925,8 +1925,8 @@ class FinancialReportsComponent {
     expenseGroups.forEach((group, groupIdx) => {
       if (showExpenseGroupHeaders) {
         const headerColor = group.key === "__pending__" ? "#b45309" : "#6c757d";
-        tableHtml += `<div style="grid-column:1/-1;padding:${groupIdx === 0 ? "2px" : "10px"} 4px 4px 4px;${groupIdx > 0 ? "border-top:1px solid #e9ecef;" : ""}font-size:11px;font-weight:700;color:${headerColor};text-transform:uppercase;letter-spacing:.4px;">${group.emoji} ${group.label}</div>`;
-        cardsHtml += `<div class="small fw-semibold" style="margin:${groupIdx === 0 ? "0" : "8px"} 2px 0 2px;text-transform:uppercase;font-size:10px;letter-spacing:.4px;color:${headerColor};">${group.emoji} ${group.label}</div>`;
+        tableHtml += `<div style="grid-column:1/-1;padding:${groupIdx === 0 ? "2px" : "10px"} 4px 4px 4px;${groupIdx > 0 ? "border-top:1px solid #e9ecef;" : ""}font-size:11px;font-weight:700;color:${headerColor};text-transform: none;letter-spacing:.4px;">${group.emoji} ${group.label}</div>`;
+        cardsHtml += `<div class="small fw-semibold" style="margin:${groupIdx === 0 ? "0" : "8px"} 2px 0 2px;text-transform: none;font-size:10px;letter-spacing:.4px;color:${headerColor};">${group.emoji} ${group.label}</div>`;
       }
       group.entries.forEach(({ item, index }) => {
       if (item.isPending) {
@@ -2031,7 +2031,7 @@ class FinancialReportsComponent {
         ? `<button class="btn btn-outline-info btn-sm p-1" onclick="window.financialReports.showBillEvidence('expense', ${index})" title="View Evidence"><i class="bi bi-eye" style="color:#0dcaf0;"></i></button>`
         : "";
       const editBtnMobile = `<button class="btn btn-outline-primary btn-sm p-1" id="editExpenseBtn-${index}" onclick="window.financialReports.editItem('expense', ${index})" title="Edit">
-        <span class="edit-icon"><i class="bi bi-pencil" style="color:#0d6efd;"></i></span>
+        <span class="edit-icon"><i class="bi bi-pencil" style="color:#0b63e0;"></i></span>
         <span class="loading-spinner d-none"><span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span></span>
       </button>`;
       const deleteBtnMobile = isPendingDelete
@@ -8150,7 +8150,7 @@ class FinancialReportsComponent {
            aria-labelledby="frImagePreviewModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content" style="border-radius:16px;overflow:hidden;">
-            <div class="modal-header border-0 pb-0" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);">
+            <div class="modal-header border-0 pb-0" style="background:#061f4f;">
               <div class="d-flex align-items-center gap-2">
                 <div class="rounded-circle bg-white d-flex align-items-center justify-content-center"
                      style="width:32px;height:32px;flex-shrink:0;">

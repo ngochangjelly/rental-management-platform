@@ -609,7 +609,7 @@ Please advise on pricing and availability. Thank you! 🙏`;
       const fbLinksHtml =
         tenantFbHtml || adminFbHtml
           ? `<div class="d-flex gap-2 px-3 py-2 align-items-center" style="background:#f0f4ff;border-top:1px solid #dee2e6;">
-             <span style="font-size:11px;color:#6c757d;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-right:4px;">Groups:</span>
+             <span style="font-size:11px;color:#6c757d;font-weight:600;text-transform: none;letter-spacing:.5px;margin-right:4px;">Groups:</span>
              ${tenantFbHtml}
              ${adminFbHtml}
            </div>`
@@ -866,7 +866,7 @@ Please advise on pricing and availability. Thank you! 🙏`;
                 style="position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; font-size: 9px; box-shadow: 0 1px 3px rgba(0,0,0,0.5); z-index: 2;">${idBadge}</div>
            ${renderPropertyImageAvatarBadge(this.allInvestors, property.propertyId, { size: 22, overlap: 9, max: 3 })}
            ${renderStabilityBannerBadge(property, "bottom-0 start-0")}
-           <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(13,110,253,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
+           <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(11, 99, 224,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
          </div>`
       : "";
     const noImageAvatar = property.propertyImage
@@ -883,7 +883,7 @@ Please advise on pricing and availability. Thank you! 🙏`;
            data-property-id="${this.escapeHtml(id)}"
            onclick="commonPromptComponent.selectProperty(this.dataset.propertyId)">
         ${image}
-        <div data-role="card-body" class="d-flex flex-column align-items-center py-2 px-0" style="gap: 3px; background: ${isSelected ? "rgba(13,110,253,0.07)" : "#fff"};">
+        <div data-role="card-body" class="d-flex flex-column align-items-center py-2 px-0" style="gap: 3px; background: ${isSelected ? "rgba(11, 99, 224,0.07)" : "#fff"};">
           ${noImageAvatar}
           <div class="text-center px-2" style="line-height: 1.2; width: 100%;">
             <div class="fw-semibold text-truncate" style="font-size: 10px;" title="${this.escapeHtml(property.address || "")}">${this.escapeHtml(property.address || "")}</div>
@@ -916,7 +916,7 @@ Please advise on pricing and availability. Thank you! 🙏`;
       if (overlay) overlay.style.display = isSelected ? "flex" : "none";
       const body = card.querySelector('[data-role="card-body"]');
       if (body)
-        body.style.background = isSelected ? "rgba(13,110,253,0.07)" : "#fff";
+        body.style.background = isSelected ? "rgba(11, 99, 224,0.07)" : "#fff";
       const check = card.querySelector('[data-role="no-image-check"]');
       if (check) check.style.display = isSelected ? "inline" : "none";
     });
@@ -987,7 +987,7 @@ Please advise on pricing and availability. Thank you! 🙏`;
     const items = this.prompts
       .map((prompt) => {
         const active = prompt.id === this.activePromptId;
-        const accent = accents[prompt.id] || "#667eea";
+        const accent = accents[prompt.id] || "#0b63e0";
         return `
         <button type="button" class="cp-tpl${active ? " is-active" : ""}"
                 role="tab" aria-selected="${active}"
@@ -1601,7 +1601,7 @@ ${contactPhone}`;
               </div>
             </div>
             <textarea id="contractorCombinedMsg-${groupIdx}" class="form-control border-0 rounded-0" rows="12" readonly
-              style="font-family:'Noto Serif',serif;font-size:13px;line-height:1.6;background:#f0fff4;resize:none;"
+              style="font-family: var(--font-sans);font-size:13px;line-height:1.6;background:#f0fff4;resize:none;"
             >${this.escapeHtml(combinedMsg)}</textarea>
           </div>`;
       }
@@ -1792,7 +1792,7 @@ Thank you! 🙏`;
     const fbHtml =
       tenantFbHtml || adminFbHtml
         ? `<div class="d-flex gap-2 px-3 py-2 align-items-center" style="background:#f0f4ff;border-top:1px solid #dee2e6;">
-          <span style="font-size:11px;color:#6c757d;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Groups:</span>
+          <span style="font-size:11px;color:#6c757d;font-weight:600;text-transform: none;letter-spacing:.5px;">Groups:</span>
           ${tenantFbHtml}${adminFbHtml}
         </div>`
         : "";
@@ -1847,7 +1847,7 @@ Thank you! 🙏`;
       </div>
       <textarea class="form-control border-0 rounded-0" rows="14" readonly
         id="acCardMsg-${index}"
-        style="font-family:'Noto Serif',serif;font-size:12px;line-height:1.5;background:#fafafa;resize:none;"
+        style="font-family: var(--font-sans);font-size:12px;line-height:1.5;background:#fafafa;resize:none;"
       >${this.escapeHtml(message)}</textarea>
     `;
   }
@@ -2131,7 +2131,7 @@ Thank you! 🙏`;
     const combinedMessage = this.buildCombinedAirconOrderMessage();
     const combinedHtml = `
       <div class="border rounded overflow-hidden d-flex flex-column">
-        <div class="d-flex justify-content-between align-items-center px-3 py-2 gap-3 flex-shrink-0" style="background:linear-gradient(135deg,#667eea22,#764ba222);">
+        <div class="d-flex justify-content-between align-items-center px-3 py-2 gap-3 flex-shrink-0" style="background:linear-gradient(135deg,#0a3d9122,#0a3d9122);">
           <div class="d-flex align-items-center gap-2">
             <i class="bi bi-chat-text-fill text-primary"></i>
             <strong>Combined Order Message</strong>
@@ -2143,7 +2143,7 @@ Thank you! 🙏`;
         </div>
         <textarea id="portableAirconCombinedMsg" class="form-control border-0 rounded-0 flex-grow-1"
           rows="20" readonly
-          style="font-family:'Noto Serif',serif;font-size:13px;line-height:1.6;background:#fafafa;resize:none;min-height:0;"
+          style="font-family: var(--font-sans);font-size:13px;line-height:1.6;background:#fafafa;resize:none;min-height:0;"
         >${this.escapeHtml(combinedMessage)}</textarea>
       </div>
     `;

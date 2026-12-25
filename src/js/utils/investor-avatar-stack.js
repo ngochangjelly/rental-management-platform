@@ -36,7 +36,7 @@ export function fetchInvestorsForAvatarStack(force = false) {
 /** Deterministic two-stop gradient (CSS `stop, stop` pair) so the same investor always gets the same color. */
 export function avatarGradientColors(seed) {
   const palette = [
-    "#6f42c1,#9d4edd", "#0d6efd,#6ea8fe", "#198754,#57cc99",
+    "#6f42c1,#9d4edd", "#0b63e0,#5b9bff", "#198754,#57cc99",
     "#fd7e14,#ffb26b", "#d63384,#ff8fab", "#20c997,#63e6be",
     "#0dcaf0,#66d9ef", "#dc3545,#ff6b6b",
   ];

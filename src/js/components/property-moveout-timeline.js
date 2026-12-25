@@ -255,14 +255,14 @@ class PropertyMoveoutTimeline {
                 ${renderPropertyImageAvatarBadge(this._avatarInvestors, p.propertyId, { size: 18, overlap: 7, max: 2 })}
                 ${renderStabilityBannerBadge(p)}
                 ${isSelected
-                  ? `<div style="position:absolute;inset:0;background:rgba(13,110,253,0.4);
+                  ? `<div style="position:absolute;inset:0;background:rgba(11, 99, 224,0.4);
                                 display:flex;align-items:center;justify-content:center;">
                       <i class="bi bi-check-circle-fill text-white" style="font-size:1rem;"></i>
                      </div>`
                   : ""}
                </div>`
             : ""}
-          <div class="p-1 text-center" style="background:${isSelected ? "rgba(13,110,253,0.06)" : "#fff"};">
+          <div class="p-1 text-center" style="background:${isSelected ? "rgba(11, 99, 224,0.06)" : "#fff"};">
             <div class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold mb-1"
                  style="width:22px;height:22px;font-size:9px;background:${color};">
               ${_esc(p.propertyId.toString().substring(0, 3))}
@@ -327,8 +327,8 @@ ${renderStabilityCardBadge(p)}
         <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fd7e14;margin-right:4px;"></span>${i18next.t("propertyMoveoutTimeline.legendWarning","3–6 months")}</span>
         <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#198754;margin-right:4px;"></span>${i18next.t("propertyMoveoutTimeline.legendSafe","> 6 months")}</span>
         <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#adb5bd;margin-right:4px;"></span>${i18next.t("propertyMoveoutTimeline.legendExpired","Expired")}</span>
-        <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#667eea;margin-right:4px;"></span>${i18next.t("propertyMoveoutTimeline.legendNoExpiry","No expiry set")}</span>
-        <span class="ms-2"><span style="display:inline-block;width:2px;height:12px;background:#0d6efd;margin-right:4px;vertical-align:middle;"></span>Today</span>
+        <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#0b63e0;margin-right:4px;"></span>${i18next.t("propertyMoveoutTimeline.legendNoExpiry","No expiry set")}</span>
+        <span class="ms-2"><span style="display:inline-block;width:2px;height:12px;background:#0b63e0;margin-right:4px;vertical-align:middle;"></span>Today</span>
         <span><span style="display:inline-block;width:0;height:12px;border-left:2px dashed #fd7e14;margin-right:5px;vertical-align:middle;"></span>+2 ${i18next.t("propertyMoveoutTimeline.months","months")}</span>
       </div>`;
 
@@ -368,7 +368,7 @@ ${renderStabilityCardBadge(p)}
                                    background:${isCur ? "#e8f4fd" : "transparent"};">
         <span style="font-size:10px;white-space:nowrap;
                      font-weight:${isCur ? "700" : "400"};
-                     color:${isCur ? "#0d6efd" : "#6c757d"};">
+                     color:${isCur ? "#0b63e0" : "#6c757d"};">
           ${MONTHS[cur.getMonth()]} ${cur.getFullYear()}
         </span>
       </div>`;
@@ -380,8 +380,8 @@ ${renderStabilityCardBadge(p)}
     const todayPxOff = todayDays * DAY_PX;
     const todayMarker = (todayDays >= 0 && todayDays <= totalDays)
       ? `<div style="position:absolute;top:0;bottom:0;left:${NAME_COL_WIDTH + todayPxOff}px;
-                     width:2px;background:#0d6efd;z-index:10;pointer-events:none;">
-           <div style="position:absolute;top:2px;left:3px;background:#0d6efd;color:#fff;
+                     width:2px;background:#0b63e0;z-index:10;pointer-events:none;">
+           <div style="position:absolute;top:2px;left:3px;background:#0b63e0;color:#fff;
                        font-size:9px;padding:1px 5px;border-radius:3px;white-space:nowrap;font-weight:600;">Today</div>
          </div>`
       : "";
@@ -512,7 +512,7 @@ function _daysUntil(dateStr, today) {
 }
 
 function _barColor(moveOutDate, today) {
-  if (!moveOutDate) return "#667eea";
+  if (!moveOutDate) return "#0b63e0";
   const days = _daysUntil(moveOutDate, today);
   if (days < 0)   return "#adb5bd";
   if (days <= 90)  return "#dc3545";

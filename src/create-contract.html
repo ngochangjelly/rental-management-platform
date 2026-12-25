@@ -9,10 +9,10 @@
     <title>Tạo Hợp Đồng – Rental Hub</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23667eea' d='M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z'/></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%230a3d91' d='M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z'/></svg>"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
@@ -25,18 +25,18 @@
     />
     <style>
       :root {
-        --brand: #667eea;
-        --brand-dark: #5568d8;
-        --brand-light: #e8eeff;
-        --brand-glow: rgba(102, 126, 234, 0.18);
+        --brand: #0b63e0;
+        --brand-dark: #0a3d91;
+        --brand-light: #e3eeff;
+        --brand-glow: rgba(11, 99, 224, 0.18);
         --success: #10b981;
         --success-light: #d1fae5;
         --radius-card: 18px;
         --radius-input: 12px;
         --shadow-card:
-          0 4px 20px rgba(102, 126, 234, 0.1), 0 1px 4px rgba(0, 0, 0, 0.05);
+          0 4px 20px rgba(11, 99, 224, 0.1), 0 1px 4px rgba(0, 0, 0, 0.05);
         --shadow-card-hover:
-          0 8px 30px rgba(102, 126, 234, 0.16), 0 2px 8px rgba(0, 0, 0, 0.07);
+          0 8px 30px rgba(11, 99, 224, 0.16), 0 2px 8px rgba(0, 0, 0, 0.07);
         --transition-fast: 0.15s ease;
         --transition-spring: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
@@ -46,8 +46,8 @@
       }
 
       body {
-        font-family: "Noto Serif", serif;
-        background: linear-gradient(160deg, #eef0ff 0%, #f4f5f7 60%);
+        font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif);
+        background: #f3f7ff;
         min-height: 100vh;
         padding-bottom: 90px;
       }
@@ -57,8 +57,8 @@
         background: rgba(255, 255, 255, 0.88);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border-bottom: 1px solid rgba(102, 126, 234, 0.12);
-        box-shadow: 0 2px 16px rgba(102, 126, 234, 0.08);
+        border-bottom: 1px solid rgba(11, 99, 224, 0.12);
+        box-shadow: 0 2px 16px rgba(11, 99, 224, 0.08);
         padding: 10px 16px;
         padding-top: max(10px, env(safe-area-inset-top));
         position: sticky;
@@ -82,7 +82,7 @@
         font-size: 1.1rem;
       }
       .draft-badge {
-        background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+        background: var(--brand-dark);
         color: #fff;
         font-size: 0.65rem;
         font-weight: 700;
@@ -91,7 +91,7 @@
         letter-spacing: 0.06em;
       }
       .topbar-btn {
-        border: 1.5px solid rgba(102, 126, 234, 0.3);
+        border: 1.5px solid rgba(11, 99, 224, 0.3);
         background: rgba(255, 255, 255, 0.8);
         color: var(--brand);
         border-radius: 10px;
@@ -120,7 +120,7 @@
       }
       .topbar-btn.btn-load.panel-open {
         background: var(--brand-light);
-        border-color: rgba(102, 126, 234, 0.6);
+        border-color: rgba(11, 99, 224, 0.6);
         color: var(--brand-dark);
       }
 
@@ -153,15 +153,15 @@
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(102, 126, 234, 0.15);
-        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.12), 0 2px 8px rgba(0,0,0,0.06);
+        border-bottom: 1px solid rgba(11, 99, 224, 0.15);
+        box-shadow: 0 8px 24px rgba(11, 99, 224, 0.12), 0 2px 8px rgba(0,0,0,0.06);
         padding: 10px 12px;
         max-height: 280px;
         overflow-y: auto;
         overscroll-behavior: contain;
       }
       .drafts-panel::-webkit-scrollbar { width: 4px; }
-      .drafts-panel::-webkit-scrollbar-thumb { background: rgba(102,126,234,0.25); border-radius: 4px; }
+      .drafts-panel::-webkit-scrollbar-thumb { background: rgba(11, 99, 224,0.25); border-radius: 4px; }
       .draft-item {
         display: flex;
         align-items: center;
@@ -175,7 +175,7 @@
       }
       .draft-item:hover, .draft-item:focus-within {
         background: var(--brand-light);
-        border-color: rgba(102,126,234,0.2);
+        border-color: rgba(11, 99, 224,0.2);
       }
       .draft-item-icon {
         width: 34px; height: 34px;
@@ -256,14 +256,14 @@
       /* ── Progress bar ────────────────────────────────────────────── */
       .progress-bar-wrap {
         height: 3px;
-        background: rgba(102, 126, 234, 0.12);
+        background: rgba(11, 99, 224, 0.12);
         position: sticky;
         top: calc(54px + max(0px, env(safe-area-inset-top)));
         z-index: 199;
       }
       .progress-bar-fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--brand), #a78bfa);
+        background: var(--brand);
         border-radius: 99px;
         transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         width: 0%;
@@ -271,8 +271,8 @@
 
       /* ── Notice banner ──────────────────────────────────────────── */
       .notice-banner {
-        background: linear-gradient(135deg, #eef0ff, #e8f5ff);
-        border: 1px solid rgba(102, 126, 234, 0.2);
+        background: #f3f7ff;
+        border: 1px solid rgba(11, 99, 224, 0.2);
         border-radius: 14px;
         padding: 12px 14px;
         font-size: 0.83rem;
@@ -285,7 +285,7 @@
       .notice-icon {
         width: 32px;
         height: 32px;
-        background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+        background: var(--brand-dark);
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -341,11 +341,7 @@
       }
 
       .section-header {
-        background: linear-gradient(
-          135deg,
-          var(--brand) 0%,
-          var(--brand-dark) 100%
-        );
+        background: #061f4f;
         color: #fff;
         padding: 13px 16px;
         font-weight: 700;
@@ -400,7 +396,7 @@
         font-weight: 700;
         color: #6b7280;
         margin-bottom: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.03em;
       }
       .form-control,
@@ -413,7 +409,7 @@
           border-color 0.2s,
           box-shadow 0.2s,
           background 0.2s;
-        background: #fafbff;
+        background: #f3f7ff;
       }
       .form-control:focus,
       .form-select:focus {
@@ -442,7 +438,7 @@
         padding: 11px 14px;
         border-radius: 12px;
         background: #f8f9ff;
-        border: 1.5px solid #eef0ff;
+        border: 1.5px solid #f3f7ff;
         cursor: pointer;
         transition:
           background 0.2s,
@@ -456,7 +452,7 @@
       }
       .toggle-row.checked {
         background: var(--brand-light);
-        border-color: rgba(102, 126, 234, 0.4);
+        border-color: rgba(11, 99, 224, 0.4);
       }
       .toggle-row label {
         font-size: 0.85rem;
@@ -532,7 +528,7 @@
         overflow: hidden;
       }
       #signaturePadCanvas {
-        border: 2px dashed #c5cae9;
+        border: 2px dashed #bcd7ff;
         border-radius: 14px;
         cursor: crosshair;
         touch-action: none;
@@ -540,7 +536,7 @@
         max-width: 100%;
         height: 150px;
         display: block;
-        background: #fafbff;
+        background: #f3f7ff;
         transition:
           border-color 0.2s,
           box-shadow 0.2s;
@@ -574,11 +570,11 @@
 
       /* ── Sig upload buttons ─────────────────────────────────────── */
       .sig-upload-area {
-        border: 2px dashed #c5cae9;
+        border: 2px dashed #bcd7ff;
         border-radius: 14px;
         padding: 20px 16px;
         text-align: center;
-        background: #fafbff;
+        background: #f3f7ff;
         transition:
           border-color 0.2s,
           background 0.2s;
@@ -625,12 +621,12 @@
 
       /* ── Tenant B rows ──────────────────────────────────────────── */
       .tenant-b-row {
-        border: 1.5px solid #e8eeff;
+        border: 1.5px solid #e3eeff;
         border-radius: 14px;
         padding: 14px;
         margin-bottom: 10px;
         position: relative;
-        background: #fafbff;
+        background: #f3f7ff;
         animation: rowIn 0.3s var(--transition-spring) backwards;
       }
       @keyframes rowIn {
@@ -670,12 +666,12 @@
         color: var(--brand);
         font-size: 0.82rem;
         margin-bottom: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.04em;
       }
       #addTenantBBtn {
         width: 100%;
-        border: 2px dashed rgba(102, 126, 234, 0.4);
+        border: 2px dashed rgba(11, 99, 224, 0.4);
         border-radius: 12px;
         color: var(--brand);
         background: transparent;
@@ -703,10 +699,10 @@
 
       /* ── Settlement wrap ────────────────────────────────────────── */
       .settlement-card {
-        border: 1.5px solid #e8eeff;
+        border: 1.5px solid #e3eeff;
         border-radius: 14px;
         padding: 14px;
-        background: #fafbff;
+        background: #f3f7ff;
         margin-top: 4px;
         margin-bottom: 8px;
       }
@@ -715,7 +711,7 @@
         font-weight: 800;
         color: var(--brand);
         letter-spacing: 0.06em;
-        text-transform: uppercase;
+        text-transform: none;
         margin-bottom: 8px;
         display: flex;
         align-items: center;
@@ -725,7 +721,7 @@
         content: "";
         flex: 1;
         height: 1px;
-        background: rgba(102, 126, 234, 0.2);
+        background: rgba(11, 99, 224, 0.2);
       }
 
       /* ── Action bar ─────────────────────────────────────────────── */
@@ -737,14 +733,14 @@
         background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border-top: 1px solid rgba(102, 126, 234, 0.12);
+        border-top: 1px solid rgba(11, 99, 224, 0.12);
         padding: 10px 16px;
         padding-bottom: max(10px, env(safe-area-inset-bottom));
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
         z-index: 200;
-        box-shadow: 0 -4px 24px rgba(102, 126, 234, 0.1);
+        box-shadow: 0 -4px 24px rgba(11, 99, 224, 0.1);
       }
       .action-bar-pdf {
         grid-column: 1 / -1;
@@ -769,16 +765,11 @@
       }
       .btn-action:active {
         transform: scale(0.96);
-        filter: brightness(0.93);
-      }
+              }
       .btn-pdf {
-        background: linear-gradient(
-          135deg,
-          var(--brand) 0%,
-          var(--brand-dark) 100%
-        );
+        background: var(--brand);
         color: #fff;
-        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.38);
+        box-shadow: 0 6px 20px rgba(11, 99, 224, 0.38);
       }
       .btn-share {
         background: #f3f4f6;
@@ -794,7 +785,7 @@
         grid-column: 1 / -1;
       }
       .btn-pdf-vi {
-        background: linear-gradient(135deg, #da251d 0%, #a81812 100%);
+        background: #b3261e;
         color: #fff;
         box-shadow: 0 6px 20px rgba(218, 37, 29, 0.34);
       }
@@ -853,7 +844,7 @@
 
       /* ── Nav tabs ───────────────────────────────────────────────── */
       .nav-tabs {
-        border-bottom: 2px solid #eef0ff;
+        border-bottom: 2px solid #f3f7ff;
         gap: 4px;
       }
       .nav-tabs .nav-link {
@@ -921,7 +912,7 @@
 
       /* ── Preview section ────────────────────────────────────────── */
       #contractPreviewContent {
-        font-family: "Noto Serif", serif;
+        font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif);
         line-height: 1.7;
         padding: 20px;
         font-size: 0.82rem;
@@ -1000,7 +991,7 @@
           display: flex;
           flex-direction: column;
           overflow: hidden;
-          border-right: 1px solid rgba(102, 126, 234, 0.12);
+          border-right: 1px solid rgba(11, 99, 224, 0.12);
         }
 
         .cc-form-container {
@@ -1012,13 +1003,13 @@
         }
         .cc-form-container::-webkit-scrollbar { width: 5px; }
         .cc-form-container::-webkit-scrollbar-thumb {
-          background: rgba(102, 126, 234, 0.2);
+          background: rgba(11, 99, 224, 0.2);
           border-radius: 4px;
         }
 
         .action-bar {
           position: static;
-          border-top: 1px solid rgba(102, 126, 234, 0.12);
+          border-top: 1px solid rgba(11, 99, 224, 0.12);
           padding: 10px 14px;
           box-shadow: none;
           backdrop-filter: none;
@@ -1036,7 +1027,7 @@
         }
         #ccPreviewPanel::-webkit-scrollbar { width: 5px; }
         #ccPreviewPanel::-webkit-scrollbar-thumb {
-          background: rgba(102, 126, 234, 0.2);
+          background: rgba(11, 99, 224, 0.2);
           border-radius: 4px;
         }
         #ccPreviewPanel .section-card { margin-bottom: 0; }
@@ -1053,6 +1044,7 @@
         .toast-container-custom { bottom: 24px; }
       }
     </style>
+      <link rel="stylesheet" href="/brand.css" />
   </head>
   <body>
     <!-- Top Bar -->

@@ -301,11 +301,11 @@ class BillManagementComponent {
                 </div>
                 ${renderPropertyImageAvatarBadge(this._avatarInvestors, property.propertyId, { size: 22, overlap: 9, max: 3 })}
                 ${renderStabilityBannerBadge(property, "bottom-0 start-0")}
-                <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(13,110,253,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
+                <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(11, 99, 224,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
               </div>`
               : ""
           }
-          <div data-role="card-body" class="d-flex flex-column align-items-center p-2" style="gap: 3px; background: ${isSelected ? "rgba(13,110,253,0.07)" : "#fff"};">
+          <div data-role="card-body" class="d-flex flex-column align-items-center p-2" style="gap: 3px; background: ${isSelected ? "rgba(11, 99, 224,0.07)" : "#fff"};">
             ${
               !property.propertyImage
                 ? `<div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold"
@@ -418,7 +418,7 @@ class BillManagementComponent {
 
       const body = card.querySelector('[data-role="card-body"]');
       if (body)
-        body.style.background = isSelected ? "rgba(13,110,253,0.07)" : "#fff";
+        body.style.background = isSelected ? "rgba(11, 99, 224,0.07)" : "#fff";
 
       const check = card.querySelector('[data-role="no-image-check"]');
       if (check) check.style.display = isSelected ? "inline" : "none";
@@ -571,7 +571,7 @@ class BillManagementComponent {
             ${gasOther > 0 ? `<div class="d-flex justify-content-between"><span><i class="bi bi-fire text-secondary me-1"></i>${t("gasAndOthers")}</span><span>$${gasOther.toFixed(2)}</span></div>` : ""}
             <div class="d-flex justify-content-between fw-bold border-top mt-1 pt-1">
               <span>${t("total")}</span>
-              <span style="color:${exceeded ? "#dc3545" : "#0d6efd"};">$${(ub.totalAmount || 0).toFixed(2)}</span>
+              <span style="color:${exceeded ? "#dc3545" : "#0b63e0"};">$${(ub.totalAmount || 0).toFixed(2)}</span>
             </div>
             ${this.propertySubsidy > 0 ? `<div class="d-flex justify-content-between border-top mt-1 pt-1" style="font-size:0.75rem;color:#6c757d;"><span>Max covered</span><span>$${this.propertySubsidy.toFixed(2)}</span></div>` : ""}
             ${ub.billImageUrl ? `<a href="${ub.billImageUrl}" target="_blank" class="btn btn-sm btn-outline-secondary mt-2 w-100 py-0" style="font-size:0.75rem;"><i class="bi bi-${isPdf ? "file-earmark-pdf" : "image"} me-1"></i>${t("viewBill")}</a>` : ""}
@@ -896,10 +896,10 @@ class BillManagementComponent {
         transition:border-color .15s ease, background .15s ease;
       }
       .cycle-card:hover { border-color:#adb5bd; }
-      .cycle-card.cycle-selected { border-color:#0d6efd; background:rgba(13,110,253,0.06); }
+      .cycle-card.cycle-selected { border-color:#0b63e0; background:rgba(11, 99, 224,0.06); }
       .cycle-card-month { font-weight:600; font-size:0.85rem; }
       .cycle-card-period { font-size:0.72rem; color:#6c757d; margin-top:1px; }
-      .cycle-card-amount { font-size:0.9rem; font-weight:700; color:#0d6efd; margin-top:2px; }
+      .cycle-card-amount { font-size:0.9rem; font-weight:700; color:#0b63e0; margin-top:2px; }
     `;
     document.head.appendChild(style);
   }
@@ -1961,7 +1961,7 @@ class BillManagementComponent {
                     ${gasOther > 0 ? `<div class="d-flex justify-content-between"><span><i class="bi bi-fire text-secondary me-1"></i>${t("gasAndOthers")}</span><span>$${gasOther.toFixed(2)}</span></div>` : ""}
                     <div class="d-flex justify-content-between fw-bold border-top mt-1 pt-1">
                       <span>${t("total")}</span>
-                      <span style="color:${exceeded ? "#dc3545" : "#0d6efd"};">$${(ub.totalAmount || 0).toFixed(2)}</span>
+                      <span style="color:${exceeded ? "#dc3545" : "#0b63e0"};">$${(ub.totalAmount || 0).toFixed(2)}</span>
                     </div>
                     ${
                       this.propertySubsidy > 0
@@ -2054,7 +2054,7 @@ class BillManagementComponent {
 
     dropZone.addEventListener("dragover", (e) => {
       e.preventDefault();
-      dropZone.style.background = "rgba(13,110,253,0.07)";
+      dropZone.style.background = "rgba(11, 99, 224,0.07)";
     });
     dropZone.addEventListener("dragleave", () => {
       dropZone.style.background = "";
@@ -2278,7 +2278,7 @@ class BillManagementComponent {
       const over = subsidy > 0 && amt > subsidy;
       if (over)
         return isCurrent ? "rgba(220,53,69,0.9)" : "rgba(220,53,69,0.55)";
-      return isCurrent ? "rgba(13,110,253,0.9)" : "rgba(13,110,253,0.45)";
+      return isCurrent ? "rgba(11, 99, 224,0.9)" : "rgba(11, 99, 224,0.45)";
     });
 
     const borderColors = amounts.map((amt, i) => {
@@ -2286,7 +2286,7 @@ class BillManagementComponent {
       const isCurrent = b.year === curYear && b.month === curMonth;
       const over = subsidy > 0 && amt > subsidy;
       if (over) return "rgba(220,53,69,1)";
-      return isCurrent ? "rgba(13,110,253,1)" : "rgba(13,110,253,0.65)";
+      return isCurrent ? "rgba(11, 99, 224,1)" : "rgba(11, 99, 224,0.65)";
     });
 
     const borderWidths = recent.map((b) =>
@@ -2437,7 +2437,7 @@ class BillManagementComponent {
   _syncTenantRowHighlight(checkbox) {
     const row = checkbox.closest(".bill-tenant-row");
     if (row)
-      row.style.background = checkbox.checked ? "rgba(13,110,253,0.08)" : "";
+      row.style.background = checkbox.checked ? "rgba(11, 99, 224,0.08)" : "";
   }
 
   toggleSelectAll(checked) {
@@ -3543,7 +3543,7 @@ class BillManagementComponent {
           <div style="display:flex;align-items:center;gap:9px;">
             ${BillManagementComponent.BILL_LOGO_SVG}
             <div style="min-width:0;">
-              <div style="font-size:11px;letter-spacing:0.6px;color:#868e96;text-transform:uppercase;font-weight:700;">Hóa đơn tháng ${ctx.monthLabel}</div>
+              <div style="font-size:11px;letter-spacing:0.6px;color:#868e96;text-transform: none;font-weight:700;">Hóa đơn tháng ${ctx.monthLabel}</div>
               ${propLine ? `<div style="font-size:13px;color:#495057;font-weight:600;margin-top:1px;">${escapeHtml(propLine)}</div>` : ""}
             </div>
           </div>${extraHtml}
@@ -3800,7 +3800,7 @@ class BillManagementComponent {
     // card is narrow.
     return `
       <div style="background:#f8f9fa;padding:12px 24px;border-top:1px solid #f1f3f5;">
-        <div style="font-size:10px;letter-spacing:0.5px;color:#adb5bd;text-transform:uppercase;font-weight:600;margin-bottom:4px;">Thông tin thanh toán</div>
+        <div style="font-size:10px;letter-spacing:0.5px;color:#adb5bd;text-transform: none;font-weight:600;margin-bottom:4px;">Thông tin thanh toán</div>
         <div style="display:flex;gap:14px;font-size:12px;color:#868e96;line-height:1.5;">
           ${settlement.sgd?.bankName ? `<div style="flex:1;min-width:0;">${settlementLine("SGD", settlement.sgd)}</div>` : ""}
           ${settlement.vnd?.bankName ? `<div style="flex:1;min-width:0;">${settlementLine("VND", settlement.vnd)}</div>` : ""}
@@ -3839,7 +3839,7 @@ class BillManagementComponent {
   _billTotalHtml(ctx, total, { fmt, marginTop = 14, subLabel = "" } = {}) {
     const vnd = this._vndSettlement(ctx, total);
     const labelStyle =
-      "font-size:13px;font-weight:700;color:#868e96;text-transform:uppercase;letter-spacing:0.6px;";
+      "font-size:13px;font-weight:700;color:#868e96;text-transform: none;letter-spacing:0.6px;";
     const amountStyle =
       "font-size:28px;font-weight:800;color:#1a1a1a;white-space:nowrap;";
     const row = (label, sub, amount, extra = "") => `
@@ -4902,7 +4902,7 @@ class BillManagementComponent {
           ? "color:#6c757d;text-decoration:line-through;"
           : r.notBilled
             ? "color:#6c757d;font-style:italic;"
-            : "color:#0d6efd;";
+            : "color:#0b63e0;";
         const chargedAmt = r.notBilled ? r.utilityShare : r.chargedAmount;
 
         return `
@@ -4938,13 +4938,13 @@ class BillManagementComponent {
 
     const totalsCardHtml = `
       <div style="display:flex;justify-content:space-between;align-items:center;background:#e7f1ff;border:1px solid #b6d4fe;border-radius:10px;padding:12px 14px;">
-        <div style="font-weight:700;font-size:0.95rem;color:#0d6efd;">
+        <div style="font-weight:700;font-size:0.95rem;color:#0b63e0;">
           ${t("totalRow")}
           ${noPeriod ? "" : `<div style="font-weight:400;color:#6c757d;font-size:0.78rem;margin-top:2px;">${totalPersonDays}d</div>`}
         </div>
         <div style="text-align:right;">
           <div style="font-size:0.78rem;color:#6c757d;">${fmtAmt(netUtility)}</div>
-          <div style="font-size:1.2rem;font-weight:800;color:#0d6efd;">${fmtAmt(totalCharged)}</div>
+          <div style="font-size:1.2rem;font-weight:800;color:#0b63e0;">${fmtAmt(totalCharged)}</div>
         </div>
       </div>`;
 
@@ -5005,8 +5005,8 @@ class BillManagementComponent {
       <div id="utilityBreakdownPrintArea" style="font-family:'Noto Serif',serif;max-width:640px;margin:0 auto;padding:18px 16px;background:#fff;font-size:15px;line-height:1.5;color:#212529;">
 
         <!-- Header -->
-        <div style="border-bottom:3px solid #0d6efd;padding-bottom:10px;margin-bottom:14px;">
-          <h5 style="margin:0;color:#0d6efd;font-size:1.05rem;line-height:1.4;">
+        <div style="border-bottom:3px solid #0b63e0;padding-bottom:10px;margin-bottom:14px;">
+          <h5 style="margin:0;color:#0b63e0;font-size:1.05rem;line-height:1.4;">
             ⚡ ${t("breakdownHeading", { month: monthName(month), year })}
           </h5>
           <div style="color:#495057;font-size:0.88rem;margin-top:6px;">
@@ -5032,7 +5032,7 @@ class BillManagementComponent {
         </div>
 
         <!-- Method note -->
-        <div style="background:#f8f9fa;border-left:4px solid #0d6efd;padding:9px 12px;margin-bottom:14px;font-size:0.85rem;line-height:1.6;border-radius:0 4px 4px 0;">
+        <div style="background:#f8f9fa;border-left:4px solid #0b63e0;padding:9px 12px;margin-bottom:14px;font-size:0.85rem;line-height:1.6;border-radius:0 4px 4px 0;">
           <strong>${t("howItsCalculated")}</strong><br>
           ${methodNote}
         </div>

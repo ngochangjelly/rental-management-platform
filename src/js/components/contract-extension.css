@@ -265,7 +265,7 @@
   border-left: 3px solid var(--bs-primary);
   border-radius: 0 8px 8px 0;
   background: var(--bs-tertiary-bg);
-  font-family: "Noto Serif", Georgia, serif;
+  font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif);
   font-size: 0.82rem;
   line-height: 1.5;
 }

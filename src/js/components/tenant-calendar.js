@@ -331,7 +331,7 @@ class TenantCalendar {
         const today = new Date();
         const fortyDaysFromNow = new Date(today.getTime() + (40 * 24 * 60 * 60 * 1000));
 
-        let barColor = '#667eea'; // Default blue
+        let barColor = '#0b63e0'; // Default blue
         let isFutureMoveout = false;
         if (!tenant.moveoutDate) {
             barColor = '#48bb78'; // Green for current tenants

@@ -288,11 +288,11 @@ class TenantManagementComponent {
                 </div>
                             ${renderPropertyImageAvatarBadge(this._avatarInvestors, property.propertyId, { size: 22, overlap: 9, max: 3 })}
                             ${renderStabilityBannerBadge(property, "bottom-0 start-0")}
-                            <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(13,110,253,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
+                            <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(11, 99, 224,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
                           </div>`
           : ""
         }
-                    <div data-role="card-body" class="d-flex flex-column align-items-center py-2 px-0" style="gap: 3px; background: ${isSelected ? "rgba(13,110,253,0.07)" : "#fff"};">
+                    <div data-role="card-body" class="d-flex flex-column align-items-center py-2 px-0" style="gap: 3px; background: ${isSelected ? "rgba(11, 99, 224,0.07)" : "#fff"};">
                         ${!property.propertyImage
           ? `<div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold"
                              style="width: 28px; height: 28px; font-size: 11px; flex-shrink: 0;">
@@ -378,7 +378,7 @@ class TenantManagementComponent {
       if (overlay) overlay.style.display = isSelected ? "flex" : "none";
 
       const body = card.querySelector('[data-role="card-body"]');
-      if (body) body.style.background = isSelected ? "rgba(13,110,253,0.07)" : "#fff";
+      if (body) body.style.background = isSelected ? "rgba(11, 99, 224,0.07)" : "#fff";
 
       const check = card.querySelector('[data-role="no-image-check"]');
       if (check) check.style.display = isSelected ? "inline" : "none";
@@ -1572,7 +1572,7 @@ class TenantManagementComponent {
                 }
                 .tm-row-stat-label {
                     font-size: 0.58rem;
-                    text-transform: uppercase;
+                    text-transform: none;
                     letter-spacing: 0.02em;
                     color: #9aa0a6;
                     font-weight: 600;
@@ -1613,11 +1613,11 @@ class TenantManagementComponent {
                 }
                 .tm-row-selected {
                     background: #e0e7ff;
-                    border-color: #667eea;
+                    border-color: #0b63e0;
                 }
                 .tm-row.tenant-card-selected {
-                    border: 2px solid #0d6efd !important;
-                    box-shadow: 0 0 0 3px rgba(13,110,253,0.15);
+                    border: 2px solid #0b63e0 !important;
+                    box-shadow: 0 0 0 3px rgba(11, 99, 224,0.15);
                 }
                 .tm-row-outdated > *:not(.tenant-select-check),
                 .tm-row-outdated .tm-row-top > *:not(.tm-row-edit-btn) {
@@ -1646,7 +1646,7 @@ class TenantManagementComponent {
                     font-size: 0.65rem;
                     font-weight: 700;
                     color: #9C27B0;
-                    text-transform: uppercase;
+                    text-transform: none;
                     letter-spacing: 0.03em;
                     margin-bottom: 4px;
                     padding-left: 2px;
@@ -1668,7 +1668,7 @@ class TenantManagementComponent {
                 }
                 .tm-detail-label {
                     font-size: 0.72rem;
-                    text-transform: uppercase;
+                    text-transform: none;
                     letter-spacing: 0.03em;
                     color: #6c757d;
                     font-weight: 600;
@@ -1688,7 +1688,7 @@ class TenantManagementComponent {
                 .tm-detail-section-title {
                     font-size: 0.8rem;
                     font-weight: 700;
-                    text-transform: uppercase;
+                    text-transform: none;
                     letter-spacing: 0.04em;
                     color: #6f42c1;
                     margin-bottom: 0.6rem;
@@ -1708,7 +1708,7 @@ class TenantManagementComponent {
                 }
                 .tm-detail-table th {
                     font-size: 0.7rem;
-                    text-transform: uppercase;
+                    text-transform: none;
                     color: #6c757d;
                     font-weight: 600;
                 }
@@ -1729,7 +1729,7 @@ class TenantManagementComponent {
                 }
                 .prop-copy-val:hover {
                     background: #e9f0ff;
-                    color: #0d6efd;
+                    color: #0b63e0;
                 }
                 .tenant-select-check {
                     position: absolute;
@@ -1753,13 +1753,13 @@ class TenantManagementComponent {
                     transition: color 0.15s ease;
                 }
                 .tenant-select-check:hover {
-                    border-color: #0d6efd;
+                    border-color: #0b63e0;
                     transform: scale(1.18);
-                    box-shadow: 0 2px 6px rgba(13,110,253,0.35);
+                    box-shadow: 0 2px 6px rgba(11, 99, 224,0.35);
                 }
                 .tenant-select-check.checked {
-                    background: #0d6efd;
-                    border-color: #0d6efd;
+                    background: #0b63e0;
+                    border-color: #0b63e0;
                     transform: scale(1.05);
                 }
                 .tenant-select-check.checked i {
@@ -1899,7 +1899,7 @@ class TenantManagementComponent {
                     position: absolute;
                     top: 3px;
                     right: 3px;
-                    background: #0d6efd;
+                    background: #0b63e0;
                     color: #fff;
                     font-size: 0.6rem;
                     line-height: 1;
@@ -5402,7 +5402,7 @@ class TenantManagementComponent {
       this._applyPasteHint(field);
 
       // Add a visual indicator
-      field.style.borderLeft = "3px solid #0d6efd";
+      field.style.borderLeft = "3px solid #0b63e0";
       field.setAttribute("data-clipboard-enabled", "true");
 
       console.log(`✅ Clipboard paste listener added to ${fieldId}`);

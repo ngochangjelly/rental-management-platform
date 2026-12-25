@@ -19,12 +19,12 @@ class investorProfitChartComponent {
 
     // Color palette for investors
     this.investorColors = [
-      { bg: "rgba(102, 126, 234, 0.7)", border: "rgba(102, 126, 234, 1)" },
+      { bg: "rgba(11, 99, 224, 0.7)", border: "rgba(11, 99, 224, 1)" },
       { bg: "rgba(40, 167, 69, 0.7)", border: "rgba(40, 167, 69, 1)" },
       { bg: "rgba(255, 193, 7, 0.7)", border: "rgba(255, 193, 7, 1)" },
       { bg: "rgba(220, 53, 69, 0.7)", border: "rgba(220, 53, 69, 1)" },
       { bg: "rgba(23, 162, 184, 0.7)", border: "rgba(23, 162, 184, 1)" },
-      { bg: "rgba(118, 75, 162, 0.7)", border: "rgba(118, 75, 162, 1)" },
+      { bg: "rgba(10, 61, 145, 0.7)", border: "rgba(10, 61, 145, 1)" },
       { bg: "rgba(255, 87, 51, 0.7)", border: "rgba(255, 87, 51, 1)" },
       { bg: "rgba(108, 117, 125, 0.7)", border: "rgba(108, 117, 125, 1)" },
     ];
@@ -920,7 +920,7 @@ class investorProfitChartComponent {
       <div class="d-flex align-items-center justify-content-between mb-4">
         <div class="d-flex align-items-center gap-2">
           <div class="ipr-stat-icon" style="background:#eef2ff;width:38px;height:38px;border-radius:10px">
-            <i class="bi bi-calendar3" style="color:#4f46e5"></i>
+            <i class="bi bi-calendar3" style="color:#0b63e0"></i>
           </div>
           <div>
             <h6 class="mb-0 fw-semibold">${i18next.t("investorProfitChart.monthlyBreakdown", "Monthly Breakdown")}</h6>
@@ -1154,7 +1154,7 @@ class investorProfitChartComponent {
                 <div class="fw-bold" style="font-size:1.6rem;line-height:1;color:${profitPositive ? "#15803d" : "#b91c1c"}">${profitPositive ? "+" : ""}$${totalProfit.toFixed(0)}</div>
               </div>
               <div class="ipr-stat-icon" style="background:#eef2ff">
-                <i class="bi bi-currency-dollar" style="color:#4f46e5"></i>
+                <i class="bi bi-currency-dollar" style="color:#0b63e0"></i>
               </div>
             </div>
             <div class="d-flex align-items-center gap-2">
@@ -2106,7 +2106,7 @@ class investorProfitChartComponent {
         this.t("netProfit", "Net profit"),
         this.fmtMoney(total.net, { sign: true }),
         this.t("avgPerMonth", "Avg {{value}} / month", { value: this.fmtMoney(avg, { sign: true }) }),
-        "bi-currency-dollar", "#eef2ff", "#4f46e5", signClass(total.net),
+        "bi-currency-dollar", "#eef2ff", "#0b63e0", signClass(total.net),
       ),
       tile(
         this.t("income", "Income"),
@@ -2376,7 +2376,7 @@ class investorProfitChartComponent {
     el.innerHTML = `
       <div class="d-flex align-items-center gap-2 mb-3">
         <div class="ipr-stat-icon" style="background:#eef2ff;width:38px;height:38px;border-radius:10px">
-          <i class="bi bi-calendar3" style="color:#4f46e5"></i>
+          <i class="bi bi-calendar3" style="color:#0b63e0"></i>
         </div>
         <div>
           <h6 class="mb-0 fw-semibold">${this.t("monthlyBreakdown", "Monthly Breakdown")}</h6>

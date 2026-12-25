@@ -6,7 +6,7 @@ import { ManagementFeePanel } from "./investor-management-fee.js";
 import "./investor-groups.css";
 
 // Member colours for the group ownership bar (cap table)
-const MEMBER_COLORS = ['#667eea', '#12b886', '#f59f00', '#e8590c', '#7048e8', '#1c7ed6', '#d6336c', '#2f9e44'];
+const MEMBER_COLORS = ['#0b63e0', '#12b886', '#f59f00', '#e8590c', '#7048e8', '#1c7ed6', '#d6336c', '#2f9e44'];
 
 // Shares are entered to 2 decimals; rounding keeps 33.33 + 33.33 + 33.34 at 100
 const roundShare = (n) => Math.round((Number(n) || 0) * 100) / 100;
@@ -1913,7 +1913,7 @@ class InvestorManagementComponent {
       avatarUrlField.title = 'You can paste images from clipboard here (Ctrl+V)';
       
       // Add a visual indicator
-      avatarUrlField.style.borderLeft = '3px solid #0d6efd';
+      avatarUrlField.style.borderLeft = '3px solid #0b63e0';
       avatarUrlField.setAttribute('data-clipboard-enabled', 'true');
       
       console.log('✅ Clipboard paste listener added to investor avatar field');
@@ -2377,7 +2377,7 @@ class InvestorManagementComponent {
       <div class="modal fade" id="invImagePreviewModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content" style="border-radius:16px;overflow:hidden;">
-            <div class="modal-header border-0 pb-0" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);">
+            <div class="modal-header border-0 pb-0" style="background:#061f4f;">
               <div class="d-flex align-items-center gap-2">
                 <div class="rounded-circle bg-white d-flex align-items-center justify-content-center" style="width:32px;height:32px;flex-shrink:0;">
                   <i class="bi bi-image text-primary" style="font-size:1rem;"></i>

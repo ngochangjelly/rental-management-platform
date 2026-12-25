@@ -1175,7 +1175,7 @@ class PropertyManagementComponent {
       ? 'linear-gradient(135deg, #868e96 0%, #495057 100%)'
       : isCondo
         ? 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)'
-        : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        : '#0b63e0';
     const typeIcon = isCondo ? 'bi-buildings' : 'bi-building';
 
     // Preview thumbnail: property photo if set, otherwise the same
@@ -1252,7 +1252,7 @@ class PropertyManagementComponent {
       </div>`;
     };
     const accountantHtml = personBadge(property.accountant, t('row.accountant'), '#6f42c1', 'bi-calculator');
-    const managerHtml = personBadge(property.manager, t('row.manager'), '#0d6efd', 'bi-person-badge');
+    const managerHtml = personBadge(property.manager, t('row.manager'), '#0b63e0', 'bi-person-badge');
     const peopleRowHtml = (accountantHtml || managerHtml)
       ? `<div class="d-flex align-items-center gap-2 flex-wrap mt-2">${accountantHtml}${managerHtml}</div>`
       : '';
@@ -1348,7 +1348,7 @@ class PropertyManagementComponent {
         .pm-person-role {
           font-size: 0.55rem;
           font-weight: 700;
-          text-transform: uppercase;
+          text-transform: none;
           letter-spacing: 0.03em;
         }
         .pm-person-role i {
@@ -1370,8 +1370,8 @@ class PropertyManagementComponent {
            stays visible for exactly as long as the row is actually selected. */
         .pm-row-selected {
           background: #eef1ff;
-          border-color: #667eea;
-          box-shadow: 0 0 0 1px #667eea, 0 4px 14px rgba(102, 126, 234, 0.22);
+          border-color: #0b63e0;
+          box-shadow: 0 0 0 1px #0b63e0, 0 4px 14px rgba(11, 99, 224, 0.22);
         }
         .pm-row-selected::before {
           content: "";
@@ -1381,10 +1381,10 @@ class PropertyManagementComponent {
           bottom: 6px;
           width: 4px;
           border-radius: 4px;
-          background: #667eea;
+          background: #0b63e0;
         }
         .pm-row-selected .pm-row-id {
-          color: #4338ca;
+          color: #0b63e0;
         }
         .pm-row-check-badge {
           position: absolute;
@@ -1393,7 +1393,7 @@ class PropertyManagementComponent {
           width: 20px;
           height: 20px;
           border-radius: 50%;
-          background: #667eea;
+          background: #0b63e0;
           color: #fff;
           display: flex;
           align-items: center;
@@ -1437,7 +1437,7 @@ class PropertyManagementComponent {
         }
         .prop-copy-val:hover {
           background: #e9f0ff;
-          color: #0d6efd;
+          color: #0b63e0;
         }
         /* Badges (move-in/move-out) set their own background/color inline,
            which already wins over the rules above — this just swaps the
@@ -2998,7 +2998,7 @@ class PropertyManagementComponent {
       this._applyPasteHint(field);
 
       // Add a visual indicator
-      field.style.borderLeft = '3px solid #0d6efd';
+      field.style.borderLeft = '3px solid #0b63e0';
       field.setAttribute('data-clipboard-enabled', 'true');
 
       console.log(`✅ Clipboard paste listener added to ${fieldId}`);
@@ -3592,7 +3592,7 @@ class PropertyManagementComponent {
       const badgeR = 10;
       const badgeCX = cardX + CARD_PAD + badgeR;
       const badgeCY = addrBaselineY - 7;
-      parts.push(`<circle cx="${badgeCX}" cy="${badgeCY}" r="${badgeR}" fill="${isArchived ? '#c3c9d1' : '#667eea'}"/>`);
+      parts.push(`<circle cx="${badgeCX}" cy="${badgeCY}" r="${badgeR}" fill="${isArchived ? '#c3c9d1' : '#0b63e0'}"/>`);
       parts.push(`<text x="${badgeCX}" y="${badgeCY + 4}" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">${idx + 1}</text>`);
 
       // Address (bold, larger)
@@ -3647,7 +3647,7 @@ class PropertyManagementComponent {
 
     const SVG_H = cursorY + FOOTER_H;
 
-    const defs = `<defs><linearGradient id="pmTitleGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#667eea"/><stop offset="100%" stop-color="#764ba2"/></linearGradient><linearGradient id="pmAccGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6f42c1"/><stop offset="100%" stop-color="#9d4edd"/></linearGradient><linearGradient id="pmMgrGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d6efd"/><stop offset="100%" stop-color="#6ea8fe"/></linearGradient>${avatarClipDefs.join('')}</defs>`;
+    const defs = `<defs><linearGradient id="pmTitleGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0b63e0"/><stop offset="100%" stop-color="#0a3d91"/></linearGradient><linearGradient id="pmAccGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6f42c1"/><stop offset="100%" stop-color="#9d4edd"/></linearGradient><linearGradient id="pmMgrGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b63e0"/><stop offset="100%" stop-color="#5b9bff"/></linearGradient>${avatarClipDefs.join('')}</defs>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${SVG_W}" height="${SVG_H}"><rect width="${SVG_W}" height="${SVG_H}" fill="#f4f5f7"/>${defs}${parts.join('')}</svg>`;
   }
 
@@ -3682,7 +3682,7 @@ class PropertyManagementComponent {
       <div class="modal fade" id="pmImagePreviewModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content" style="border-radius:16px;overflow:hidden;">
-            <div class="modal-header border-0 pb-0" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);">
+            <div class="modal-header border-0 pb-0" style="background:#061f4f;">
               <div class="d-flex align-items-center gap-2">
                 <div class="rounded-circle bg-white d-flex align-items-center justify-content-center" style="width:32px;height:32px;flex-shrink:0;">
                   <i class="bi bi-image text-primary" style="font-size:1rem;"></i>
@@ -3755,7 +3755,7 @@ class PropertyManagementComponent {
       <div class="modal fade" id="pmExportSelectModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content" style="border-radius:16px;overflow:hidden;">
-            <div class="modal-header border-0" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);">
+            <div class="modal-header border-0" style="background:#061f4f;">
               <div class="d-flex align-items-center gap-2">
                 <div class="rounded-circle bg-white d-flex align-items-center justify-content-center" style="width:32px;height:32px;flex-shrink:0;">
                   <i class="bi bi-check2-square text-primary" style="font-size:1rem;"></i>

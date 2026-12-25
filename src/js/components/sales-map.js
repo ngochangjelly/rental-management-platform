@@ -125,7 +125,7 @@ class SalesMapComponent {
       <!-- Stats bar -->
       <div id="sm-stats-bar" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div class="sm-stat-card" style="background:white;border-radius:10px;padding:10px 18px;border:1px solid #e5e7eb;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.06);min-width:130px;">
-          <i class="bi bi-building" style="font-size:1.3rem;color:#667eea;"></i>
+          <i class="bi bi-building" style="font-size:1.3rem;color:#0b63e0;"></i>
           <div>
             <div id="sm-stat-total" style="font-size:1.4rem;font-weight:800;color:#111827;line-height:1;">—</div>
             <div style="font-size:0.72rem;color:#6b7280;margin-top:1px;">${label('statTotal')}</div>
@@ -180,7 +180,7 @@ class SalesMapComponent {
           <div style="position:absolute;top:12px;left:12px;z-index:1000;display:flex;gap:6px;">
             ${['all','hdb','condo'].map((f, i) => `
               <button class="sm-filter-btn${i===0?' sm-filter-active':''}" data-filter="${f}"
-                style="background:${i===0?'#667eea':'white'};color:${i===0?'white':'#374151'};border:1px solid ${i===0?'#667eea':'#dee2e6'};border-radius:20px;padding:4px 14px;font-size:0.78rem;cursor:pointer;font-weight:${i===0?700:400};transition:all .2s;">
+                style="background:${i===0?'#0b63e0':'white'};color:${i===0?'white':'#374151'};border:1px solid ${i===0?'#0b63e0':'#dee2e6'};border-radius:20px;padding:4px 14px;font-size:0.78rem;cursor:pointer;font-weight:${i===0?700:400};transition:all .2s;">
                 ${f === 'all' ? label('all') : f.toUpperCase()}
               </button>`).join('')}
           </div>
@@ -249,9 +249,9 @@ class SalesMapComponent {
     document.querySelectorAll('.sm-filter-btn').forEach(b => {
       const active = b.dataset.filter === filter;
       b.classList.toggle('sm-filter-active', active);
-      b.style.background = active ? '#667eea' : 'white';
+      b.style.background = active ? '#0b63e0' : 'white';
       b.style.color = active ? 'white' : '#374151';
-      b.style.borderColor = active ? '#667eea' : '#dee2e6';
+      b.style.borderColor = active ? '#0b63e0' : '#dee2e6';
       b.style.fontWeight = active ? '700' : '400';
     });
     this._placeMarkers(filter);
@@ -568,7 +568,7 @@ class SalesMapComponent {
     } else {
       if (prop.availableRooms.length > 0) {
         html += `<div style="margin-bottom:10px;">
-          <div style="font-size:0.7rem;font-weight:700;color:#16a34a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;">${t('available')} (${prop.availableRooms.length})</div>`;
+          <div style="font-size:0.7rem;font-weight:700;color:#16a34a;text-transform: none;letter-spacing:.05em;margin-bottom:5px;">${t('available')} (${prop.availableRooms.length})</div>`;
         for (const r of prop.availableRooms) {
           html += `<div style="display:flex;align-items:center;gap:7px;padding:5px 10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;margin-bottom:3px;font-size:0.8rem;">
             <span style="color:#16a34a;">●</span>
@@ -580,7 +580,7 @@ class SalesMapComponent {
 
       if (prop.occupiedRooms.length > 0) {
         html += `<div>
-          <div style="font-size:0.7rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;">${t('occupied')} (${prop.occupiedRooms.length})</div>`;
+          <div style="font-size:0.7rem;font-weight:700;color:#9ca3af;text-transform: none;letter-spacing:.05em;margin-bottom:5px;">${t('occupied')} (${prop.occupiedRooms.length})</div>`;
         for (const r of prop.occupiedRooms) {
           html += `<div style="display:flex;align-items:center;gap:7px;padding:5px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;margin-bottom:3px;font-size:0.8rem;">
             <span style="color:#d1d5db;">●</span>

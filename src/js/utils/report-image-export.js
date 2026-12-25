@@ -136,7 +136,7 @@ export function showImagePreviewModal(blob, { title, subtitle = "", fileName }) 
     <div class="modal fade" id="${modalId}" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content" style="border-radius:16px;overflow:hidden;">
-          <div class="modal-header border-0 pb-0" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);">
+          <div class="modal-header border-0 pb-0" style="background:#061f4f;">
             <div class="d-flex align-items-center gap-2">
               <div class="rounded-circle bg-white d-flex align-items-center justify-content-center" style="width:32px;height:32px;flex-shrink:0;">
                 <i class="bi bi-image text-primary" style="font-size:1rem;"></i>

@@ -67,7 +67,7 @@ class DocsManagement {
       }
 
       .docs-header-title i {
-        color: #1a73e8;
+        color: #0b63e0;
         font-size: 1.4rem;
       }
 
@@ -91,7 +91,7 @@ class DocsManagement {
 
       .docs-search input:focus {
         background: #fff;
-        border-color: #1a73e8;
+        border-color: #0b63e0;
         box-shadow: 0 0 0 2px rgba(26,115,232,0.15);
       }
 
@@ -106,7 +106,7 @@ class DocsManagement {
       }
 
       .docs-new-btn {
-        background: #1a73e8;
+        background: #0b63e0;
         color: #fff;
         border: none;
         border-radius: 24px;
@@ -136,7 +136,7 @@ class DocsManagement {
         font-size: 0.75rem;
         font-weight: 600;
         color: #80868b;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.08em;
         margin-bottom: 16px;
       }
@@ -166,9 +166,9 @@ class DocsManagement {
       }
 
       .docs-new-card:hover {
-        border-color: #1a73e8;
+        border-color: #0b63e0;
         background: #f0f6ff;
-        color: #1a73e8;
+        color: #0b63e0;
       }
 
       .docs-new-card i {
@@ -190,7 +190,7 @@ class DocsManagement {
       }
 
       .docs-card:hover {
-        border-color: #1a73e8;
+        border-color: #0b63e0;
         box-shadow: 0 2px 12px rgba(0,0,0,0.12);
       }
 
@@ -243,7 +243,7 @@ class DocsManagement {
       }
 
       .docs-card-title i {
-        color: #1a73e8;
+        color: #0b63e0;
         font-size: 0.85rem;
         flex-shrink: 0;
       }
@@ -382,7 +382,7 @@ class DocsManagement {
         text-align: right;
       }
 
-      .docs-save-indicator.saving { color: #1a73e8; }
+      .docs-save-indicator.saving { color: #0b63e0; }
       .docs-save-indicator.saved { color: #34a853; }
       .docs-save-indicator.error { color: #d93025; }
 
@@ -413,8 +413,8 @@ class DocsManagement {
       }
 
       .docs-action-btn.primary {
-        background: #1a73e8;
-        border-color: #1a73e8;
+        background: #0b63e0;
+        border-color: #0b63e0;
         color: #fff;
       }
 
@@ -478,7 +478,7 @@ class DocsManagement {
         font-size: 26pt;
         font-weight: 700;
         color: #202124;
-        font-family: 'Noto Serif', serif;
+        font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif);
         margin-bottom: 12px;
         padding-bottom: 12px;
         border-bottom: 1px solid #e0e0e0;
@@ -487,7 +487,7 @@ class DocsManagement {
 
       /* Quill overrides for Google Docs feel */
       .docs-page .ql-editor {
-        font-family: 'Noto Serif', serif;
+        font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif);
         font-size: 11pt;
         line-height: 1.5;
         color: #202124;
@@ -590,7 +590,7 @@ class DocsManagement {
 
       /* Image drag zone highlight */
       .docs-page.drag-over .ql-editor {
-        outline: 3px dashed #1a73e8;
+        outline: 3px dashed #0b63e0;
         border-radius: 4px;
       }
 
@@ -660,7 +660,7 @@ class DocsManagement {
         gap: 8px;
       }
 
-      .docs-share-modal-title i { color: #1a73e8; }
+      .docs-share-modal-title i { color: #0b63e0; }
 
       .docs-share-close {
         border: none;
@@ -745,7 +745,7 @@ class DocsManagement {
       .docs-share-copy-btn {
         border: 1px solid #dadce0;
         background: #fff;
-        color: #1a73e8;
+        color: #0b63e0;
         font-size: 0.8rem;
         font-weight: 500;
         padding: 8px 14px;
@@ -783,7 +783,7 @@ class DocsManagement {
 
       .docs-tag-pill {
         background: #e8f0fe;
-        color: #1a73e8;
+        color: #0b63e0;
         font-size: 0.65rem;
         padding: 1px 6px;
         border-radius: 99px;

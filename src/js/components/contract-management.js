@@ -743,8 +743,8 @@ class ContractManagementComponent {
     tenantBSelect.innerHTML = ""; // No default option for multi-select
 
     // Add "Add New Tenant" options
-    tenantASelect.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0d6efd; font-weight: 500;"><i class="bi bi-person-plus me-1"></i>${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
-    tenantBSelect.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0d6efd; font-weight: 500;"><i class="bi bi-person-plus me-1"></i>${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
+    tenantASelect.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0b63e0; font-weight: 500;"><i class="bi bi-person-plus me-1"></i>${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
+    tenantBSelect.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0b63e0; font-weight: 500;"><i class="bi bi-person-plus me-1"></i>${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
 
     // Add "Enter Custom Text" option
     tenantASelect.innerHTML += `<option value="CUSTOM_TEXT" style="color: #198754; font-weight: 500;">✏️ ${i18next.t("createContract.enterCustomText", "Enter Custom Text")}</option>`;
@@ -994,7 +994,7 @@ class ContractManagementComponent {
     dropdownMenu.innerHTML += `
       <div class="form-check px-3 py-2" style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor=''">
         <input class="form-check-input" type="checkbox" value="ADD_NEW_TENANT" id="tenantB_add_new" style="margin: 0; width: 18px; height: 18px; flex-shrink: 0; cursor: pointer; position: relative;">
-        <label class="form-check-label" for="tenantB_add_new" style="color: #0d6efd; font-weight: 500; cursor: pointer; flex: 1; margin: 0;">
+        <label class="form-check-label" for="tenantB_add_new" style="color: #0b63e0; font-weight: 500; cursor: pointer; flex: 1; margin: 0;">
           <i class="bi bi-person-plus me-1"></i>${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}
         </label>
       </div>
@@ -1383,7 +1383,7 @@ class ContractManagementComponent {
 
     // Rebuild select options
     selectElement.innerHTML = `<option value="">${i18next.t("createContract.selectTenant", "Select Tenant")}</option>`;
-    selectElement.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0d6efd; font-weight: 500;">${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
+    selectElement.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0b63e0; font-weight: 500;">${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
 
     if (matchingOptions.length === 0) {
       selectElement.innerHTML += `<option value="" disabled>${i18next.t("createContract.noTenantsAvailable", "No tenants or investors available")}</option>`;
@@ -1429,7 +1429,7 @@ class ContractManagementComponent {
     const currentValue = selectElement.value;
 
     selectElement.innerHTML = `<option value="">${i18next.t("createContract.selectTenant", "Select Tenant")}</option>`;
-    selectElement.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0d6efd; font-weight: 500;">${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
+    selectElement.innerHTML += `<option value="ADD_NEW_TENANT" style="color: #0b63e0; font-weight: 500;">${i18next.t("createContract.addNewTenant", "+ Add New Tenant")}</option>`;
 
     // Group by type
     const tenantOptions = allOptions.filter(
@@ -1482,7 +1482,7 @@ class ContractManagementComponent {
     addressSelect.innerHTML = `<option value="">${i18next.t("createContract.selectPropertyAddress", "Select property address")}</option>`;
 
     // Add "Add New Property" option
-    addressSelect.innerHTML += `<option value="ADD_NEW_PROPERTY" style="color: #0d6efd; font-weight: 500;"><i class="bi bi-building-plus me-1"></i>${i18next.t("createContract.addNewProperty", "+ Add New Property")}</option>`;
+    addressSelect.innerHTML += `<option value="ADD_NEW_PROPERTY" style="color: #0b63e0; font-weight: 500;"><i class="bi bi-building-plus me-1"></i>${i18next.t("createContract.addNewProperty", "+ Add New Property")}</option>`;
 
     // Add "Enter Custom Text" option
     addressSelect.innerHTML += `<option value="CUSTOM_TEXT" style="color: #198754; font-weight: 500;">✏️ ${i18next.t("createContract.enterCustomText", "Enter Custom Text")}</option>`;
@@ -1567,11 +1567,11 @@ class ContractManagementComponent {
                 </div>
                 ${renderPropertyImageAvatarBadge(this.investors, id, { size: 22, overlap: 9, max: 3 })}
                 ${renderStabilityBannerBadge(property, "bottom-0 start-0")}
-                <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(13,110,253,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
+                <div data-role="selected-overlay" style="position: absolute; inset: 0; background: rgba(11, 99, 224,0.5); display: ${isSelected ? "flex" : "none"}; align-items: center; justify-content: center;"><i class="bi bi-check-circle-fill text-white" style="font-size: 1.4rem;"></i></div>
               </div>`
               : ""
           }
-          <div data-role="card-body" class="d-flex flex-column align-items-center p-2" style="gap: 3px; background: ${isSelected ? "rgba(13,110,253,0.07)" : "#fff"};">
+          <div data-role="card-body" class="d-flex flex-column align-items-center p-2" style="gap: 3px; background: ${isSelected ? "rgba(11, 99, 224,0.07)" : "#fff"};">
             ${
               !property.propertyImage
                 ? `<div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold"
@@ -1608,7 +1608,7 @@ class ContractManagementComponent {
 
       const body = card.querySelector('[data-role="card-body"]');
       if (body)
-        body.style.background = isSelected ? "rgba(13,110,253,0.07)" : "#fff";
+        body.style.background = isSelected ? "rgba(11, 99, 224,0.07)" : "#fff";
 
       const check = card.querySelector('[data-role="no-image-check"]');
       if (check) check.style.display = isSelected ? "inline" : "none";

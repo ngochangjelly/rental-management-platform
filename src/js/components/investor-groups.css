@@ -24,7 +24,7 @@
   white-space: nowrap;
 }
 .inv-kind:hover { background: #f4f5fb; }
-.inv-kind.active { background: #667eea; border-color: #667eea; color: #fff; }
+.inv-kind.active { background: #0b63e0; border-color: #0b63e0; color: #fff; }
 .inv-kind-count {
   min-width: 18px;
   padding: 0 0.3rem;
@@ -108,7 +108,7 @@
   text-align: left;
 }
 .inv-member:not(:disabled):hover { background: #fafbfe; }
-.inv-member:focus-visible { outline: 2px solid #667eea; outline-offset: -2px; }
+.inv-member:focus-visible { outline: 2px solid #0b63e0; outline-offset: -2px; }
 .inv-member-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; }
 .inv-member-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .inv-member-name {
@@ -143,7 +143,7 @@
   text-align: left;
 }
 .inv-membership-head:hover { background: #f1f4fa; }
-.inv-membership-head:focus-visible { outline: 2px solid #667eea; outline-offset: -2px; }
+.inv-membership-head:focus-visible { outline: 2px solid #0b63e0; outline-offset: -2px; }
 .inv-membership-share { flex-shrink: 0; font-size: 0.78rem; color: #4a5068; white-space: nowrap; }
 .inv-membership-share strong { color: #087f5b; font-size: 0.95rem; }
 .inv-look { padding: 0.5rem 0.85rem 0.65rem; }

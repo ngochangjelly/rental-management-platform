@@ -740,7 +740,7 @@ class UtilityBillTrackerComponent {
     const MAX_VISIBLE = 3;
 
     const headerHtml = dayNames.map(d =>
-      `<div style="text-align:center;font-size:0.7rem;font-weight:600;color:#70757a;padding:8px 2px 6px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid #e0e0e0;">${d}</div>`
+      `<div style="text-align:center;font-size:0.7rem;font-weight:600;color:#70757a;padding:8px 2px 6px;text-transform: none;letter-spacing:0.04em;border-bottom:1px solid #e0e0e0;">${d}</div>`
     ).join('');
 
     const cellsHtml = cells.map((cell, i) => {
@@ -749,7 +749,7 @@ class UtilityBillTrackerComponent {
       const today = isToday(cell.day) && cell.type === 'current';
 
       const dateLabelStyle = today
-        ? 'display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#1a73e8;color:#fff;font-weight:700;font-size:0.8rem;line-height:1;'
+        ? 'display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0b63e0;color:#fff;font-weight:700;font-size:0.8rem;line-height:1;'
         : `font-size:0.8rem;font-weight:${cell.type === 'current' ? (isWeekend ? '600' : '500') : '400'};color:${cell.type === 'current' ? (isWeekend ? '#3c4043' : '#3c4043') : '#c0c4cb'};padding:3px 2px 0;display:inline-block;`;
 
       const visible  = cell.events.slice(0, MAX_VISIBLE);
@@ -894,13 +894,13 @@ class UtilityBillTrackerComponent {
       }
       // Border width and the selected look come from the shared
       // .property-grid-card CSS; only the status colour is set here.
-      const idColor = overBudget ? `hsl(0,${borderSat}%,${borderL}%)` : '#0d6efd';
+      const idColor = overBudget ? `hsl(0,${borderSat}%,${borderL}%)` : '#0b63e0';
       const borderStyle = sel
         ? ''
         : overBudget
           ? `border-color: hsl(0,${borderSat}%,${borderL}%); box-shadow: 0 0 0 2px hsla(0,80%,55%,${shadowA});`
           : (statusKnown && !hasBill ? 'border-color: #ffc107;' : '');
-      const bodyBg = sel ? 'rgba(13,110,253,0.07)' : overBudget ? `hsl(0,100%,${bgL}%)` : '#fff';
+      const bodyBg = sel ? 'rgba(11, 99, 224,0.07)' : overBudget ? `hsl(0,100%,${bgL}%)` : '#fff';
       return `
         <div class="card property-grid-card utility-prop-card overflow-hidden ${sel ? 'selected' : ''}"
              data-property-id="${escapeHtml(String(p.propertyId))}"
@@ -914,7 +914,7 @@ class UtilityBillTrackerComponent {
                 </div>
                 ${renderPropertyImageAvatarBadge(this._avatarInvestors, p.propertyId, { size: 22, overlap: 9, max: 3 })}
                 ${renderStabilityBannerBadge(p, 'bottom-0 start-0')}
-                <div data-role="selected-overlay" style="position:absolute;inset:0;background:rgba(13,110,253,0.5);display:${sel ? 'flex' : 'none'};align-items:center;justify-content:center;"><i class="bi bi-check-circle-fill text-white" style="font-size:1.4rem;"></i></div>
+                <div data-role="selected-overlay" style="position:absolute;inset:0;background:rgba(11, 99, 224,0.5);display:${sel ? 'flex' : 'none'};align-items:center;justify-content:center;"><i class="bi bi-check-circle-fill text-white" style="font-size:1.4rem;"></i></div>
                </div>`
             : ''}
           <div data-role="card-body" class="d-flex flex-column align-items-center p-2" style="gap:3px;background:${bodyBg};">

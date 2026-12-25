@@ -3,8 +3,8 @@
    "free" vs "taken". Phone first: one column, big touch targets. */
 
 .rs-root {
-  --rs-brand: #0b4fd1;
-  --rs-brand-deep: #0a2f86;
+  --rs-brand: #0b63e0;
+  --rs-brand-deep: #0a3d91;
   --rs-free: #0f7a4f;
   --rs-free-bg: #e7f7ef;
   --rs-soon: #a15c07;
@@ -38,7 +38,7 @@
 }
 .rs-search-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .rs-field { display: flex; flex-direction: column; gap: 4px; margin: 0; min-width: 0; }
-.rs-label { color: rgba(255, 255, 255, .85); font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-left: 4px; }
+.rs-label { color: rgba(255, 255, 255, .85); font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: none; padding-left: 4px; }
 .rs-input-wrap {
   display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 12px;
   padding: 0 12px; height: 48px; border: 2px solid transparent; transition: border-color .15s, box-shadow .15s;
@@ -57,7 +57,7 @@ select.rs-input { cursor: pointer; text-overflow: ellipsis; }
 .rs-dash { color: #94a3b8; flex: none; }
 
 .rs-types { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.rs-types-label { color: rgba(255, 255, 255, .85); font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-right: 2px; }
+.rs-types-label { color: rgba(255, 255, 255, .85); font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: none; margin-right: 2px; }
 .rs-chip {
   border: 1.5px solid rgba(255, 255, 255, .55); background: transparent; color: #fff;
   border-radius: 999px; padding: 8px 16px; min-height: 40px; font-size: 0.92rem; font-weight: 600;
@@ -119,7 +119,7 @@ select.rs-input { cursor: pointer; text-overflow: ellipsis; }
 .rs-overlay-title {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
   color: #fff; border: 1.5px solid rgba(255, 255, 255, .9); border-radius: 6px; padding: 2px 8px;
-  font-size: 0.66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-align: center; max-width: 92%;
+  font-size: 0.66rem; font-weight: 800; letter-spacing: .08em; text-transform: none; text-align: center; max-width: 92%;
 }
 
 .rs-body { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px 8px 12px; flex: 1; min-width: 0; }

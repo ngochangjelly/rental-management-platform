@@ -6,22 +6,22 @@
     <title>Dashboard - Rental Management Platform</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23667eea' d='M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z'/><path fill='%23667eea' d='m8 3.293 6 6V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V9.293l6-6Z'/></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%230a3d91' d='M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z'/><path fill='%230a3d91' d='m8 3.293 6 6V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V9.293l6-6Z'/></svg>"
     />
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#061f4f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Rental Hub" />
-    <meta name="msapplication-TileColor" content="#667eea" />
+    <meta name="msapplication-TileColor" content="#061f4f" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
@@ -34,7 +34,7 @@
     />
     <style>
       body {
-        font-family: "Noto Serif", serif;
+        font-family: var(--font-sans, "Be Vietnam Pro", sans-serif);
       }
       /* Hide content until translations are ready to prevent language flash */
       body:not(.i18n-ready) {
@@ -87,7 +87,7 @@
       }
 
       .segment-option.active {
-        color: #667eea;
+        color: #0b63e0;
         background-color: white;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
@@ -113,8 +113,8 @@
       }
 
       .drag-row-over {
-        background: rgba(13, 110, 253, 0.08) !important;
-        outline: 2px dashed #6ea8fe;
+        background: rgba(11, 99, 224, 0.08) !important;
+        outline: 2px dashed #5b9bff;
       }
 
       .drag-handle {
@@ -194,8 +194,8 @@
           transition: background 0.15s, color 0.15s, border-color 0.15s;
         }
         .m-secnav-chip.active {
-          background: #4f46e5;
-          border-color: #4f46e5;
+          background: #0b63e0;
+          border-color: #0b63e0;
           color: #fff;
         }
 
@@ -212,10 +212,10 @@
           height: 58px;
           border: 0;
           border-radius: 18px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: #0b63e0;
           color: #fff;
           font-size: 1.6rem;
-          box-shadow: 0 8px 20px rgba(102, 126, 234, 0.45);
+          box-shadow: 0 8px 20px rgba(11, 99, 224, 0.45);
         }
         .m-fab:active {
           transform: scale(0.94);
@@ -231,7 +231,7 @@
           background: #f2f3f7;
         }
         #tenantModal .modal-header {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: #061f4f;
           color: #fff;
           padding: 10px 12px;
           padding-top: max(10px, env(safe-area-inset-top));
@@ -366,7 +366,7 @@
         font-size: 0.78rem;
         font-weight: 700;
         color: #6c757d;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.04em;
         white-space: nowrap;
         overflow: hidden;
@@ -400,7 +400,7 @@
       .m-sheet-item > i {
         width: 22px;
         font-size: 1.2rem;
-        color: #4f46e5;
+        color: #0b63e0;
         text-align: center;
       }
       .m-sheet-item.danger,
@@ -428,7 +428,7 @@
         border: 0;
         border-radius: 14px;
         background: #fff;
-        color: #4f46e5;
+        color: #0b63e0;
         font-size: 1rem;
         font-weight: 700;
       }
@@ -443,7 +443,7 @@
     <!-- Webpack will inject scripts here automatically -->
     <style>
       .sidebar {
-        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        background: #061f4f;
         min-height: 100vh;
         color: white;
         transition: transform 0.3s ease;
@@ -519,7 +519,7 @@
         }
 
         .mobile-header {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: #061f4f;
           color: white;
           padding: 0.75rem 1rem;
           /* Matches main's 1rem phone padding; -1.5rem stuck out 8px on
@@ -888,7 +888,7 @@
       /* Custom scrollbar for templates list */
       #templatesList {
         scrollbar-width: thin;
-        scrollbar-color: #667eea #f0f0f0;
+        scrollbar-color: #0b63e0 #f0f0f0;
       }
 
       #templatesList::-webkit-scrollbar {
@@ -901,12 +901,12 @@
       }
 
       #templatesList::-webkit-scrollbar-thumb {
-        background: #667eea;
+        background: #0b63e0;
         border-radius: 4px;
       }
 
       #templatesList::-webkit-scrollbar-thumb:hover {
-        background: #764ba2;
+        background: #0a3d91;
       }
 
       .nav-link {
@@ -951,7 +951,7 @@
 
       .nav-link.active .badge {
         background-color: white !important;
-        color: #667eea !important;
+        color: #0b63e0 !important;
         opacity: 1;
       }
 
@@ -987,7 +987,7 @@
       }
 
       .stat-card {
-        border-left: 3px solid #667eea;
+        border-left: 3px solid #0b63e0;
         transition:
           transform 0.2s ease,
           box-shadow 0.2s ease;
@@ -1017,7 +1017,7 @@
       .stat-label {
         font-size: 0.62rem;
         font-weight: 700;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.06em;
         line-height: 1.2;
         margin-bottom: 2px;
@@ -1093,7 +1093,7 @@
           font-size: 0.72rem;
           font-weight: 700;
           letter-spacing: 0.06em;
-          text-transform: uppercase;
+          text-transform: none;
           color: #6c757d;
           margin: 6px 4px 8px;
         }
@@ -1464,7 +1464,7 @@
       }
 
       .tenant-card-header {
-        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        background: #061f4f;
         color: white;
         padding: 1rem;
         border-radius: 0.375rem 0.375rem 0 0;
@@ -1680,8 +1680,8 @@
       }
 
       .upload-area.dragover {
-        border-color: #0d6efd;
-        background-color: rgba(13, 110, 253, 0.1);
+        border-color: #0b63e0;
+        background-color: rgba(11, 99, 224, 0.1);
       }
 
       .pdf-canvas {
@@ -1719,7 +1719,7 @@
       }
 
       #exportableFinancialReport .card-header {
-        background: linear-gradient(310deg, #f5f5f7 0%, #3b3beb 100%);
+        background: #f3f7ff;
         border-bottom: 1px solid #d2d2d7;
         border-radius: 12px 12px 0 0 !important;
         padding: 16px 20px;
@@ -1884,7 +1884,7 @@
 
       /* Force explicit background colors for export */
       #exportableFinancialReport .card-header.bg-primary {
-        background-color: #0d6efd !important;
+        background-color: #0b63e0 !important;
         color: #ffffff !important;
       }
 
@@ -2013,7 +2013,7 @@
       #printFinancialReportBtn:hover {
         background-color: #f8f9fa !important;
         border-color: #f8f9fa !important;
-        color: #0d6efd !important;
+        color: #0b63e0 !important;
         transform: translateY(-1px);
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
@@ -2154,7 +2154,7 @@
 
       .property-select-card:hover,
       .property-grid-card:hover {
-        border-color: #0d6efd;
+        border-color: #0b63e0;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       }
 
@@ -2163,7 +2163,7 @@
          the open ones, still to do, stand out. Hover or select brings the
          colour back. Settled reports are locked too; only the seal differs. */
       .fr-prop-card.selected-card [data-role="card-body"] {
-        background: rgba(13, 110, 253, 0.07);
+        background: rgba(11, 99, 224, 0.07);
       }
 
       .property-grid-card.property-card-locked {
@@ -2202,7 +2202,7 @@
 
       @media (hover: hover) {
         .property-grid-card.property-card-locked:hover {
-          border-color: #0d6efd;
+          border-color: #0b63e0;
         }
 
         .property-card-locked:hover [data-role="property-image"] {
@@ -2401,8 +2401,8 @@
       }
       #utilityBillDropZone:hover,
       #utilityBillDropZone.drag-over {
-        border-color: #0d6efd !important;
-        background: rgba(13, 110, 253, 0.04);
+        border-color: #0b63e0 !important;
+        background: rgba(11, 99, 224, 0.04);
       }
       #utilityBillDropZone.has-image #utilityDropZoneHint {
         display: none;
@@ -2438,11 +2438,11 @@
         transition-duration: 0.12s;
       }
       #utilityQuickDropZone.qdz-drag-active {
-        border-color: #0d6efd;
-        background: rgba(13, 110, 253, 0.04);
+        border-color: #0b63e0;
+        background: rgba(11, 99, 224, 0.04);
         box-shadow:
-          0 0 0 5px rgba(13, 110, 253, 0.14),
-          0 10px 36px rgba(13, 110, 253, 0.16);
+          0 0 0 5px rgba(11, 99, 224, 0.14),
+          0 10px 36px rgba(11, 99, 224, 0.16);
         transform: scale(1.025);
       }
       .qdz-state {
@@ -2465,7 +2465,7 @@
           transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       #utilityQuickDropZone.qdz-drag-active .qdz-cloud-icon {
-        color: #0d6efd;
+        color: #0b63e0;
         animation: qdzFloatActive 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)
           forwards;
       }
@@ -2521,7 +2521,7 @@
       }
       .qdz-ring-fg {
         fill: none;
-        stroke: #0d6efd;
+        stroke: #0b63e0;
         stroke-width: 5;
         stroke-linecap: round;
         stroke-dasharray: 219.9;
@@ -2531,7 +2531,7 @@
       .qdz-pct {
         font-size: 0.88rem;
         font-weight: 700;
-        color: #0d6efd;
+        color: #0b63e0;
         font-variant-numeric: tabular-nums;
         z-index: 1;
       }
@@ -2594,7 +2594,7 @@
         transition: background-color 0.15s ease;
       }
       .sp-copy-val:hover {
-        background-color: rgba(13, 110, 253, 0.12);
+        background-color: rgba(11, 99, 224, 0.12);
       }
       .sp-copy-val .bi-copy {
         opacity: 0;
@@ -2658,7 +2658,7 @@
 
       .ac-service-table th {
         font-size: 0.8rem;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.02em;
         color: #6c757d;
         white-space: nowrap;
@@ -3073,7 +3073,7 @@
           align-items: center;
           justify-content: center;
           background: #eef2ff;
-          color: #4f46e5;
+          color: #0b63e0;
           flex-shrink: 0;
         }
         .ac-m-provider.unassigned .ac-m-provider-icon {
@@ -3252,7 +3252,7 @@
           border: 1.5px dashed #c7d2fe;
           border-radius: 14px;
           background: #f5f7ff;
-          color: #4f46e5;
+          color: #0b63e0;
           font-weight: 600;
           display: flex;
           flex-direction: column;
@@ -3286,7 +3286,7 @@
 
       .mgmt-fee-table thead th {
         font-size: 0.75rem;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.04em;
         color: #6c757d;
         font-weight: 600;
@@ -3317,7 +3317,7 @@
       }
 
       .mgmt-fee-row:focus-visible {
-        outline: 2px solid #667eea;
+        outline: 2px solid #0b63e0;
         outline-offset: -2px;
       }
 
@@ -3343,7 +3343,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background-color: #667eea;
+        background-color: #0b63e0;
         color: #fff;
         font-weight: 600;
         font-size: 0.85rem;
@@ -3404,10 +3404,10 @@
         transition: background 0.15s ease;
       }
       .inv-item:hover { background: #f4f5fb; }
-      .inv-item:focus-visible { outline: 2px solid #667eea; outline-offset: -2px; }
+      .inv-item:focus-visible { outline: 2px solid #0b63e0; outline-offset: -2px; }
       .inv-item.active {
-        background: rgba(102, 126, 234, 0.12);
-        box-shadow: inset 3px 0 0 #667eea;
+        background: rgba(11, 99, 224, 0.12);
+        box-shadow: inset 3px 0 0 #0b63e0;
       }
       .inv-item-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
       .inv-item-name {
@@ -3429,7 +3429,7 @@
         font-weight: 600;
         text-align: center;
       }
-      .inv-item.active .inv-item-count { background: #667eea; color: #fff; }
+      .inv-item.active .inv-item-count { background: #0b63e0; color: #fff; }
       .inv-item-chevron { color: #b5bac6; font-size: 0.8rem; }
       .inv-list-empty { padding: 1.5rem 1rem; text-align: center; color: #7a8090; font-size: 0.85rem; }
       .inv-master-foot { padding: 0.6rem 0.75rem; border-top: 1px solid #eef0f5; }
@@ -3444,7 +3444,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #0b63e0;
         color: #fff;
         font-weight: 700;
         border: 0;
@@ -3494,7 +3494,7 @@
       .inv-stat-value { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
       .inv-stat-label { font-size: 0.75rem; color: #7a8090; }
       .inv-stat-accent {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #0b63e0;
         border-color: transparent;
         color: #fff;
       }
@@ -3559,11 +3559,11 @@
         display: block;
         height: 100%;
         border-radius: 999px;
-        background: linear-gradient(90deg, #667eea, #764ba2);
+        background: #0b63e0;
       }
       .inv-prop-actions { grid-area: actions; display: flex; gap: 0.25rem; }
       .inv-prop-actions .btn { width: 32px; height: 32px; padding: 0; }
-      .inv-prop-actions .btn.active { background: #667eea; color: #fff; }
+      .inv-prop-actions .btn.active { background: #0b63e0; color: #fff; }
       .inv-prop .percentage-history-container { padding: 0 0.85rem 0.6rem calc(44px + 1.6rem); }
       .inv-props-empty { padding: 1.25rem; text-align: center; color: #7a8090; font-size: 0.85rem; }
       .inv-archived-note { margin-top: 0.5rem; font-size: 0.75rem; color: #9aa0ad; }
@@ -4011,7 +4011,7 @@
         /* Ensure mobile card action buttons show correct outline colors */
         #incomeMobileCards .btn-outline-primary,
         #expenseMobileCards .btn-outline-primary {
-          color: #0d6efd !important;
+          color: #0b63e0 !important;
         }
         #incomeMobileCards .btn-outline-danger,
         #expenseMobileCards .btn-outline-danger {
@@ -4417,7 +4417,7 @@
           display: block;
           margin-bottom: 0.25rem;
           font-size: 0.75rem;
-          text-transform: uppercase;
+          text-transform: none;
           letter-spacing: 0.5px;
           color: #6c757d;
         }
@@ -4469,7 +4469,7 @@
       /* Tenant Timeline Calendar Styles */
       .tenant-timeline-calendar {
         min-width: 1200px;
-        font-family: "Noto Serif", serif;
+        font-family: var(--font-sans, "Be Vietnam Pro", sans-serif);
         --name-col-width: 280px;
       }
 
@@ -4513,7 +4513,7 @@
         width: 40px;
         height: 40px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #0b63e0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -5440,9 +5440,9 @@
 
       /* View toggle button styles */
       .btn-group .btn.active {
-        background-color: #667eea;
+        background-color: #0b63e0;
         color: white;
-        border-color: #667eea;
+        border-color: #0b63e0;
       }
 
       /* Mobile-friendly user management table */
@@ -5572,7 +5572,7 @@
         user-select: none;
       }
       .ipr-investor-card:hover:not(.selected) {
-        border-color: #4f46e5;
+        border-color: #0b63e0;
         box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
       }
       .ipr-investor-card.selected {
@@ -5592,7 +5592,7 @@
         color: #fff;
         font-size: 0.68rem;
         font-weight: 700;
-        background: linear-gradient(135deg, #667eea, #764ba2);
+        background: #0b63e0;
       }
       .ipr-investor-name {
         font-size: 0.8rem;
@@ -5644,7 +5644,7 @@
       .ipr-month-accordion .accordion-button:not(.collapsed) {
         background: #fafafe;
         box-shadow: none;
-        color: #4f46e5;
+        color: #0b63e0;
       }
 
       .ipr-prop-card {
@@ -5688,11 +5688,11 @@
       }
       .ipr-view-tab.active {
         background: #fff;
-        color: #4f46e5;
+        color: #0b63e0;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
       }
       .ipr-view-tab:focus-visible {
-        outline: 2px solid #4f46e5;
+        outline: 2px solid #0b63e0;
         outline-offset: 1px;
       }
 
@@ -5738,16 +5738,16 @@
           background 0.15s;
       }
       .ipr-prop-chip:hover:not(.selected) {
-        border-color: #4f46e5;
+        border-color: #0b63e0;
         box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
       }
       .ipr-prop-chip.selected {
-        border-color: #4f46e5;
+        border-color: #0b63e0;
         background: #eef2ff;
         box-shadow: 0 1px 4px rgba(79, 70, 229, 0.18);
       }
       .ipr-prop-chip:focus-visible {
-        outline: 2px solid #4f46e5;
+        outline: 2px solid #0b63e0;
         outline-offset: 2px;
       }
       .ipr-prop-thumb {
@@ -5775,7 +5775,7 @@
         color: #6b7280;
       }
       .ipr-prop-chip .bi-check-lg {
-        color: #4f46e5;
+        color: #0b63e0;
         flex-shrink: 0;
       }
 
@@ -5784,7 +5784,7 @@
         font-size: 0.72rem;
         font-weight: 600;
         letter-spacing: 0.04em;
-        text-transform: uppercase;
+        text-transform: none;
         color: #6b7280;
         margin-bottom: 4px;
       }
@@ -5830,7 +5830,7 @@
         font-size: 0.7rem;
         font-weight: 600;
         letter-spacing: 0.05em;
-        text-transform: uppercase;
+        text-transform: none;
         color: #6b7280;
         border-bottom: 1px solid #e8eaed;
       }
@@ -5845,7 +5845,7 @@
         color: inherit;
       }
       a.ipr-pm-row:focus-visible {
-        outline: 2px solid #4f46e5;
+        outline: 2px solid #0b63e0;
         outline-offset: -2px;
         border-radius: 8px;
       }
@@ -5922,7 +5922,7 @@
       }
       .ipr-pm-chip.is-open {
         background: #eef2ff;
-        color: #4338ca;
+        color: #0b63e0;
       }
 
       @media (max-width: 767.98px) {
@@ -6301,7 +6301,7 @@
         color: #1a1a2e;
         padding: 18px 20px 18px 52px;
         line-height: 1.4;
-        caret-color: #667eea;
+        caret-color: #0b63e0;
       }
       #spotlightInput::placeholder {
         color: #aaa;
@@ -6315,7 +6315,7 @@
       #spotlightInputWrap .sp-icon {
         position: absolute;
         left: 18px;
-        color: #667eea;
+        color: #0b63e0;
         font-size: 1.1rem;
         pointer-events: none;
       }
@@ -6355,7 +6355,7 @@
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #667eea, #764ba2);
+        background: #0b63e0;
         color: #fff;
         font-size: 0.85rem;
         font-weight: 700;
@@ -6449,8 +6449,8 @@
       }
       #tenantSignatureCanvas.has-ink {
         border-style: solid;
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        border-color: #0b63e0;
+        box-shadow: 0 0 0 3px rgba(11, 99, 224, 0.15);
       }
       .tenant-sig-hint {
         position: absolute;
@@ -6484,7 +6484,7 @@
     <style>
       .um {
         --um-border: #e5e7eb;
-        --um-accent: #4f46e5;
+        --um-accent: #0b63e0;
       }
       .um-header {
         display: flex;
@@ -6576,7 +6576,7 @@
         font-size: 1.1rem;
         color: #fff;
         background: hsl(var(--h, 240) 55% 55%);
-        text-transform: uppercase;
+        text-transform: none;
       }
       .um-name {
         font-weight: 700;
@@ -6595,7 +6595,7 @@
         font-size: 0.68rem;
         font-weight: 700;
         letter-spacing: 0.03em;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0.15rem 0.5rem;
         border-radius: 999px;
         background: #e7e9ff;
@@ -6743,7 +6743,7 @@
         margin-bottom: 0.75rem;
       }
       .um-sec-title .bi {
-        color: var(--um-accent, #4f46e5);
+        color: var(--um-accent, #0b63e0);
       }
       .um-sec-head {
         display: flex;
@@ -6794,14 +6794,14 @@
         display: block;
       }
       .um-role-card.is-active {
-        border-color: var(--um-accent, #4f46e5);
+        border-color: var(--um-accent, #0b63e0);
         background: #f3f3ff;
       }
       .um-role-card.is-active > .bi {
-        color: var(--um-accent, #4f46e5);
+        color: var(--um-accent, #0b63e0);
       }
       .um-role-card:has(input:focus-visible) {
-        outline: 2px solid var(--um-accent, #4f46e5);
+        outline: 2px solid var(--um-accent, #0b63e0);
         outline-offset: 2px;
       }
       .um-mod-group + .um-mod-group {
@@ -6810,7 +6810,7 @@
       .um-mod-group-title {
         font-size: 0.72rem;
         font-weight: 700;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.04em;
         color: #868e96;
         margin-bottom: 0.375rem;
@@ -6837,7 +6837,7 @@
       }
       .um-mod-grid .btn-check:checked + .btn {
         background: #eef0ff;
-        border-color: var(--um-accent, #4f46e5);
+        border-color: var(--um-accent, #0b63e0);
         color: #2b2f8f;
       }
       .um-mod-grid .btn-check:checked + .btn .um-check {
@@ -6880,7 +6880,7 @@
         border-radius: 6px;
         padding: 0.1rem 0.375rem;
         background: #e7f1ff;
-        color: #0d6efd;
+        color: #0b63e0;
       }
       .um-prop-addr {
         font-size: 0.875rem;
@@ -6968,7 +6968,7 @@
     <!-- Create Contract workspace (components/contract-form-ux.js) -->
     <style>
       #contractWorkspace {
-        --ct-accent: #4f46e5;
+        --ct-accent: #0b63e0;
         --ct-border: #e5e7eb;
       }
       #contractWorkspace [hidden],
@@ -7540,6 +7540,7 @@
         }
       }
     </style>
+      <link rel="stylesheet" href="/brand.css" />
   </head>
 
   <body>
@@ -7980,11 +7981,7 @@
                       class="card feature-card"
                       data-section="house-view-specialist"
                       style="
-                        background: linear-gradient(
-                          135deg,
-                          #6c63ff 0%,
-                          #a855f7 100%
-                        );
+                        background: #0b63e0;
                         color: #fff;
                         border: none;
                         cursor: pointer;
@@ -8036,14 +8033,14 @@
                   <div class="col-6 col-xl-3">
                     <div
                       class="card stat-card shadow-sm"
-                      style="border-left-color: #667eea"
+                      style="border-left-color: #0b63e0"
                     >
                       <div class="card-body d-flex align-items-center gap-2">
                         <div
                           class="stat-icon-badge"
                           style="
-                            background: rgba(102, 126, 234, 0.12);
-                            color: #667eea;
+                            background: rgba(11, 99, 224, 0.12);
+                            color: #0b63e0;
                           "
                         >
                           <i class="bi bi-building"></i>
@@ -8721,7 +8718,7 @@
                 box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
                 border: 1px solid #eceef2 !important;
               }
-              .pm-row.pm-row-selected { border-color: #667eea !important; }
+              .pm-row.pm-row-selected { border-color: #0b63e0 !important; }
               .pm-row .flex-wrap.mt-1,
               .pm-row .flex-wrap.mt-2 {
                 flex-wrap: nowrap !important;
@@ -8778,7 +8775,7 @@
               #propertyModalTitle {
                 font-size: 0.68rem;
                 font-weight: 700 !important;
-                text-transform: uppercase;
+                text-transform: none;
                 letter-spacing: 0.06em;
                 opacity: 0.85;
               }
@@ -8851,7 +8848,7 @@
                 gap: 6px;
                 font-size: 0.68rem;
                 font-weight: 700;
-                text-transform: uppercase;
+                text-transform: none;
                 letter-spacing: 0.04em;
                 color: #6c757d;
                 margin-bottom: 4px;
@@ -9054,7 +9051,7 @@
                   style="
                     padding: 14px 20px;
                     border-bottom: 1px solid #e5e5e7;
-                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    background: #061f4f;
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
@@ -10847,7 +10844,7 @@
               <div class="mb-4" data-msec-i18n="properties.sections.telegram" data-msec="Telegram|bi-telegram">
                 <div
                   class="d-flex align-items-center mb-3 pb-2 border-bottom"
-                  style="border-color: #0d6efd !important"
+                  style="border-color: #0b63e0 !important"
                 >
                   <div
                     class="rounded-circle d-flex align-items-center justify-content-center me-2"
@@ -10855,7 +10852,7 @@
                       width: 28px;
                       height: 28px;
                       flex-shrink: 0;
-                      background: #0d6efd;
+                      background: #0b63e0;
                     "
                   >
                     <i
@@ -11070,7 +11067,7 @@
               <div class="mb-4" data-msec-i18n="properties.sections.groups" data-msec="Groups|bi-people">
                 <div
                   class="d-flex align-items-center mb-3 pb-2 border-bottom"
-                  style="border-color: #0d6efd !important"
+                  style="border-color: #0b63e0 !important"
                 >
                   <div
                     class="rounded-circle d-flex align-items-center justify-content-center me-2"
@@ -11379,7 +11376,7 @@
                     class="btn btn-primary px-4 fw-semibold"
                     id="propertySubmitBtn"
                     style="
-                      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                      background: #0b63e0;
                       border: none;
                     "
                   >
@@ -11884,7 +11881,7 @@
                       border: 1px solid #eceef2 !important;
                       box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
                     }
-                    .tm-row.tm-row-selected { border-color: #667eea !important; }
+                    .tm-row.tm-row-selected { border-color: #0b63e0 !important; }
                     .tm-row:not(.tm-row-selected):hover { background: #fff; }
                     .tm-row:active { background: #f1f3ff; }
                     .tm-row-edit-btn {
@@ -12004,7 +12001,7 @@
                     <div
                       class="tm-detail-header"
                       id="tenantDetailHeader"
-                      style="padding: 14px 20px; border-bottom: 1px solid #e5e5e7; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; color: #fff;"
+                      style="padding: 14px 20px; border-bottom: 1px solid #e5e5e7; background: #061f4f; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; color: #fff;"
                     >
                       <div
                         class="d-flex align-items-center gap-2"
@@ -14473,11 +14470,7 @@
                     id="reportHeader"
                     class="d-none border-bottom pb-3 mb-4"
                     style="
-                      background: linear-gradient(
-                        135deg,
-                        #667eea 0%,
-                        #764ba2 100%
-                      );
+                      background: #061f4f;
                       color: white;
                       padding: 2rem;
                       margin: -1rem -1rem 2rem -1rem;
@@ -14807,7 +14800,7 @@
                                 style="
                                   background-color: #ffffff !important;
                                   border: 2px solid #dee2e6 !important;
-                                  color: #0d6efd !important;
+                                  color: #0b63e0 !important;
                                   font-weight: 600;
                                   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
                                   padding: 6px 12px;
@@ -14816,7 +14809,7 @@
                               >
                                 <i
                                   class="bi bi-file-pdf"
-                                  style="color: #0d6efd !important"
+                                  style="color: #0b63e0 !important"
                                 ></i>
                               </button>
                               <button
@@ -14826,7 +14819,7 @@
                                 style="
                                   background-color: #ffffff !important;
                                   border: 2px solid #dee2e6 !important;
-                                  color: #0d6efd !important;
+                                  color: #0b63e0 !important;
                                   font-weight: 600;
                                   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
                                   padding: 6px 12px;
@@ -14835,7 +14828,7 @@
                               >
                                 <i
                                   class="bi bi-printer"
-                                  style="color: #0d6efd !important"
+                                  style="color: #0b63e0 !important"
                                 ></i>
                               </button>
                               <button
@@ -14847,7 +14840,7 @@
                                 style="
                                   background-color: #ffffff !important;
                                   border: 2px solid #dee2e6 !important;
-                                  color: #0d6efd !important;
+                                  color: #0b63e0 !important;
                                   font-weight: 600;
                                   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
                                   padding: 6px 12px;
@@ -14856,7 +14849,7 @@
                               >
                                 <i
                                   class="bi bi-camera"
-                                  style="color: #0d6efd !important"
+                                  style="color: #0b63e0 !important"
                                 ></i>
                               </button>
                               <button
@@ -14868,7 +14861,7 @@
                                 style="
                                   background-color: #ffffff !important;
                                   border: 2px solid #dee2e6 !important;
-                                  color: #0d6efd !important;
+                                  color: #0b63e0 !important;
                                   font-weight: 600;
                                   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
                                   padding: 6px 12px;
@@ -14877,7 +14870,7 @@
                               >
                                 <i
                                   class="bi bi-clipboard"
-                                  style="color: #0d6efd !important"
+                                  style="color: #0b63e0 !important"
                                 ></i>
                               </button>
                               <button
@@ -16424,7 +16417,7 @@
                   style="
                     width: 38px;
                     height: 38px;
-                    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+                    background: #0b63e0;
                   "
                 >
                   <i
@@ -17130,7 +17123,7 @@
                 font-size: 0.78rem;
                 font-weight: 600;
                 letter-spacing: 0.04em;
-                text-transform: uppercase;
+                text-transform: none;
                 color: #6b7280;
                 margin-bottom: 8px;
               }
@@ -17564,7 +17557,7 @@
                 width: 40px;
                 height: 40px;
                 border-radius: 50%;
-                background: linear-gradient(135deg, #6c63ff, #a855f7);
+                background: #0b63e0;
                 border: none;
                 color: #fff;
                 font-size: 18px;
@@ -17589,7 +17582,7 @@
               }
               .hvs-btn-add-full {
                 width: 100%;
-                background: linear-gradient(135deg, #6c63ff, #a855f7);
+                background: #0b63e0;
                 color: #fff;
                 border: none;
                 border-radius: 14px;
@@ -17643,7 +17636,7 @@
                 width: 10px;
                 height: 10px;
                 border-radius: 50%;
-                background: #6c63ff;
+                background: #0b63e0;
                 flex-shrink: 0;
                 animation: hvs-pulse 1.5s ease-in-out infinite;
               }
@@ -17675,7 +17668,7 @@
                 text-overflow: ellipsis;
               }
               .hvs-resume-yes {
-                background: #6c63ff;
+                background: #0b63e0;
                 color: #fff;
                 border: none;
                 border-radius: 8px;
@@ -17827,7 +17820,7 @@
               }
               .hvs-progress-fill {
                 height: 100%;
-                background: linear-gradient(90deg, #6c63ff, #a855f7);
+                background: linear-gradient(90deg, #0b63e0, #a855f7);
                 transition: width 0.4s;
               }
               .hvs-step-dots {
@@ -17844,7 +17837,7 @@
                 transition: all 0.3s;
               }
               .hvs-dot.active {
-                background: #6c63ff;
+                background: #0b63e0;
                 width: 24px;
                 border-radius: 4px;
               }
@@ -17964,12 +17957,12 @@
                 color: #888;
               }
               .hvs-type-card.active {
-                border-color: #6c63ff;
+                border-color: #0b63e0;
                 background: #f5f3ff;
                 box-shadow: 0 4px 20px rgba(108, 99, 255, 0.15);
               }
               .hvs-type-card.active .hvs-type-name {
-                color: #6c63ff;
+                color: #0b63e0;
               }
 
               .hvs-step-title {
@@ -17984,7 +17977,7 @@
               }
               .hvs-step-icon {
                 font-size: 22px;
-                color: #6c63ff;
+                color: #0b63e0;
               }
 
               /* Forms */
@@ -18011,7 +18004,7 @@
                 box-sizing: border-box;
               }
               .hvs-input:focus {
-                border-color: #6c63ff;
+                border-color: #0b63e0;
                 box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
               }
               .hvs-input-lg {
@@ -18033,14 +18026,14 @@
               }
               .hvs-status-text {
                 font-size: 12px;
-                color: #6c63ff;
+                color: #0b63e0;
                 margin-top: 4px;
                 min-height: 16px;
               }
 
               /* Buttons */
               .hvs-btn-primary {
-                background: linear-gradient(135deg, #6c63ff, #a855f7);
+                background: #0b63e0;
                 color: #fff;
                 border: none;
                 padding: 14px 24px;
@@ -18096,7 +18089,7 @@
                 border: 1.5px solid #e0e0e0;
                 background: #fff;
                 font-size: 18px;
-                color: #6c63ff;
+                color: #0b63e0;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
@@ -18147,7 +18140,7 @@
               }
               .hvs-btn-locate {
                 width: 100%;
-                background: linear-gradient(135deg, #6c63ff, #a855f7);
+                background: #0b63e0;
                 color: #fff;
                 border: none;
                 padding: 18px 24px;
@@ -18243,7 +18236,7 @@
                 transform: translate(-50%, -50%);
                 width: 36px;
                 height: 36px;
-                background: linear-gradient(135deg, #6c63ff, #a855f7);
+                background: #0b63e0;
                 border-radius: 50%;
                 display: flex;
                 align-items: center;
@@ -18254,7 +18247,7 @@
               }
               .hvs-search-status-text {
                 margin-top: 20px;
-                color: #6c63ff;
+                color: #0b63e0;
                 font-size: 14px;
                 font-weight: 600;
                 text-align: center;
@@ -18281,9 +18274,9 @@
               .hvs-nearby-title {
                 font-size: 13px;
                 font-weight: 700;
-                color: #6c63ff;
+                color: #0b63e0;
                 margin-bottom: 8px;
-                text-transform: uppercase;
+                text-transform: none;
                 letter-spacing: 0.5px;
               }
               .hvs-nearby-item {
@@ -18315,7 +18308,7 @@
               .hvs-nearby-dist {
                 font-size: 13px;
                 font-weight: 600;
-                color: #6c63ff;
+                color: #0b63e0;
                 white-space: nowrap;
               }
               .hvs-nearby-empty {
@@ -18386,7 +18379,7 @@
                 border: none;
                 background: transparent;
                 font-size: 22px;
-                color: #6c63ff;
+                color: #0b63e0;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
@@ -18588,7 +18581,7 @@
                 text-align: right;
               }
               .hvs-pr-value.income {
-                color: #0d6efd;
+                color: #0b63e0;
               }
               .hvs-pr-mo {
                 font-size: 11px;
@@ -18620,7 +18613,7 @@
                 font-size: 11px;
                 font-weight: 600;
                 color: #6c757d;
-                text-transform: uppercase;
+                text-transform: none;
                 letter-spacing: 0.6px;
                 margin-bottom: 10px;
               }
