@@ -64,6 +64,18 @@ export function resolveRateForMonth(rates, monthKey) {
 }
 
 /**
+ * True when the house was handed back to the landlord on or before the end of
+ * the month, so no management fee is charged from the month of return onward.
+ * Earlier months keep the fee. An expired property without a date is treated
+ * as already returned.
+ */
+function isExpiredByMonth(property, monthKey) {
+  if (!property?.isExpired) return false;
+  if (!property.expiredAt) return true;
+  return new Date(property.expiredAt) < monthBounds(monthKey).end;
+}
+
+/**
  * One row per investor with a share in the month, sorted by total share
  * ascending (ties by name).
  *
@@ -89,7 +101,7 @@ export function buildManagementFeeRows({ investors, properties, ratePer100, mont
             fee: (ratePer100 * percentage) / 100,
           };
         })
-        .filter((h) => h.percentage > 0 && !h.property?.isArchived)
+        .filter((h) => h.percentage > 0 && !h.property?.isArchived && !isExpiredByMonth(h.property, monthKey))
         .sort((a, b) => a.percentage - b.percentage);
 
       const totalPercentage = holdings.reduce((sum, h) => sum + h.percentage, 0);
