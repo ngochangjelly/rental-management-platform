@@ -12,8 +12,8 @@
  *   #/bills/<property-slug>                         → bill management (current month)
  *   #/properties/<property-slug>                    → property detail panel (Properties section)
  *   #/sales-map/<property-slug>                     → Sales Map focused on one property
- *   #/tenancy-occupancy/<property-slugs>            → occupancy timelines (current year)
- *   #/tenancy-occupancy/<property-slugs>/<year>     → occupancy timelines for a year
+ *   #/tenancy-occupancy                             → Room Availability (all rooms)
+ *   #/tenancy-occupancy/<property-slugs>            → Room Availability limited to those properties
  *     <property-slugs> = comma-separated property slugs, or "all"
  *
  * Property slug  = slugify(unit) + "-" + slugify(address)
@@ -145,12 +145,13 @@ class AppRouter {
         pattern: /^\/sales-map\/(.+)$/,
         handle: ([, slug]) => this._goSalesMap(slug),
       },
-      // Tenancy occupancy — property slugs (comma-separated or "all") + year
+      // Room availability — property slugs (comma-separated or "all"); a trailing
+      // year is accepted for old links and ignored
       {
         pattern: /^\/tenancy-occupancy\/([^/]+)\/(\d{4})$/,
-        handle: ([, slugs, year]) => this._goOccupancy(slugs, +year),
+        handle: ([, slugs]) => this._goOccupancy(slugs),
       },
-      // Tenancy occupancy — property slugs, current year
+      // Room availability — property slugs
       {
         pattern: /^\/tenancy-occupancy\/([^/]+)$/,
         handle: ([, slugs]) => this._goOccupancy(slugs),
@@ -424,14 +425,11 @@ class AppRouter {
     window.salesMapComponent?.focusBySlug(slug);
   }
 
-  async _goOccupancy(slugs, year) {
+  async _goOccupancy(slugs) {
     if (!this._goSection("tenancy-occupancy")) return;
 
-    const to = window.tenancyOccupancyComponent;
-    if (!to) return;
-
-    // The component resolves slugs itself once its property list has loaded.
-    await to.applyRoute(slugs, year);
+    // The component resolves slugs itself once its room list has loaded.
+    await window.roomStockComponent?.applyRoute(slugs);
   }
 
   async _goDoc(docSlug) {

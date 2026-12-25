@@ -256,15 +256,8 @@ class DashboardController {
         }
         break;
       case "tenancy-occupancy":
-        // Tenancy occupancy component is initialized globally
-        // Just trigger data load when section is shown
-        if (window.tenancyOccupancyComponent) {
-          window.tenancyOccupancyComponent.loadData();
-        } else {
-          console.error(
-            "[DEBUG] tenancyOccupancyComponent not found on window!",
-          );
-        }
+        // Room Availability (section key kept so URLs and permissions stay the same)
+        window.roomStockComponent?.loadData();
         break;
       case "ac-clean":
         window.acCleanManagementComponent?.loadIfSkipped();

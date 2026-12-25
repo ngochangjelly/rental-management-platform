@@ -18,14 +18,14 @@ export function formatPriceRange(minPrice, maxPrice) {
 }
 
 // Title "Common 1 · 12 Foo St" and the message sent with the link
-const buildMessage = ({ roomLabel, address, minPrice, maxPrice }) => {
+export const buildMessage = ({ roomLabel, address, minPrice, maxPrice }) => {
   const price = formatPriceRange(minPrice, maxPrice);
   const title = [roomLabel, address].filter(Boolean).join(' · ');
   const text = [title, price ? `${price} / month` : null].filter(Boolean).join('\n');
   return { title, text };
 };
 
-async function copyText(text) {
+export async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(text);
     return;

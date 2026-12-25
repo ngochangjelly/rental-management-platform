@@ -3,6 +3,7 @@ import commonLocale from "./locales/common.js";
 import tenantsLocale from "./locales/tenants.js";
 import propertiesLocale from "./locales/properties.js";
 import contractExtensionLocale from "./locales/contract-extension.js";
+import roomStockLocale from "./locales/room-stock.js";
 
 // Get stored language preference, default to Vietnamese
 const storedLang = localStorage.getItem("preferredLanguage") || "vi";
@@ -14,6 +15,7 @@ const MODULE_LOCALES = {
   tenants: tenantsLocale,
   properties: propertiesLocale,
   contractExtension: contractExtensionLocale,
+  roomStock: roomStockLocale,
 };
 
 function withModuleLocales(resources) {
@@ -37,7 +39,7 @@ i18next.init({
           contractAnalysis: "Contract Analysis",
           properties: "Properties",
           tenants: "Tenants",
-          tenancyOccupancy: "Tenancy Occupancy",
+          tenancyOccupancy: "Room Availability",
           createContract: "Create Contract",
           financialReports: "Financial Reports",
           billManagement: "Bill Management",

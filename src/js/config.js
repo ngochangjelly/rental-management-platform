@@ -152,6 +152,7 @@ const API_CONFIG = {
 
     // Sales Map
     SALES_MAP_DATA: "/api/sales/map-data",
+    ROOM_STOCK: "/api/room-stock",
     SALES_GEOCODE: (propertyId) => `/api/sales/geocode/${propertyId}`,
 
     // Room photos + public share links

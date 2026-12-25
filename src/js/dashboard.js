@@ -12,7 +12,7 @@ import "./components/property-management.js";
 import "./components/property-moveout-timeline.js";
 import "./components/tenant-management.js";
 import "./components/tenant-calendar.js"; // Tenant timeline calendar
-import "./components/tenancy-occupancy.js"; // Tenancy Occupancy module
+import "./components/room-stock/room-stock.js"; // Room Availability module (section: tenancy-occupancy)
 import "./components/contract-management.js";
 import "./components/financial-reports.js";
 import "./components/bill-management.js"; // Bill Management component

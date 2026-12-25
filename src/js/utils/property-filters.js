@@ -10,8 +10,11 @@
  * component that uses it, needs to change (open/closed).
  *
  * This module is pure/DOM-free on purpose so the filtering logic can be
- * reasoned about (and unit tested) independently of rendering.
+ * reasoned about (and unit tested) independently of rendering. The mechanism
+ * itself lives in filter-engine.js, shared with other screens.
  */
+
+import { createFilterEngine } from "./filter-engine.js";
 
 export const PROPERTY_FILTERS_STORAGE_KEY = "pm_property_filters_v1";
 
@@ -54,20 +57,14 @@ export const PROPERTY_FILTER_DEFINITIONS = [
   },
 ];
 
-export function getActivePropertyFilterDefinitions(filters) {
-  return PROPERTY_FILTER_DEFINITIONS.filter((def) => def.isActive(filters));
-}
+const propertyFilterEngine = createFilterEngine(PROPERTY_FILTER_DEFINITIONS);
+
+export const getActivePropertyFilterDefinitions = propertyFilterEngine.getActive;
 
 /** Number of distinct filter criteria currently applied (not the number of values picked within them). */
-export function getActivePropertyFilterCount(filters) {
-  return getActivePropertyFilterDefinitions(filters).length;
-}
+export const getActivePropertyFilterCount = propertyFilterEngine.countActive;
 
-export function applyPropertyFilters(properties, filters, context = {}) {
-  const activeDefs = getActivePropertyFilterDefinitions(filters);
-  if (activeDefs.length === 0) return properties;
-  return properties.filter((property) => activeDefs.every((def) => def.matches(property, filters, context)));
-}
+export const applyPropertyFilters = propertyFilterEngine.apply;
 
 export function loadPropertyFilters() {
   const defaults = createDefaultPropertyFilters();
