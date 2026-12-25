@@ -1074,31 +1074,71 @@ class PublicContractCreator {
   _setupPostcode() {
     const searchBtn = document.getElementById("ccSearchBtn");
     const input = document.getElementById("ccPostcode");
+    const container = document.getElementById("ccAddressResults");
+    const cache = new Map();
+    let seq = 0; // drops answers that arrive after the user has typed something else
+    let timer = null;
 
-    const doSearch = async () => {
+    const setStatus = (html, cls = "") => {
+      container.style.display = "";
+      container.innerHTML = `<div class="postcode-status ${cls}">${html}</div>`;
+    };
+    const setBusy = (busy) => {
+      searchBtn.disabled = busy;
+      searchBtn.innerHTML = busy
+        ? '<span class="spinner-border spinner-border-sm me-1"></span>Đang tìm...'
+        : '<i class="bi bi-search me-1"></i>Tìm';
+    };
+
+    const doSearch = async ({ silent = false } = {}) => {
       const pc = input.value.trim().replace(/\D/g, "");
       if (pc.length !== 6) {
-        showToast("Vui lòng nhập mã bưu chính 6 chữ số hợp lệ.", "warning");
+        if (!silent) showToast("Vui lòng nhập mã bưu chính 6 chữ số hợp lệ.", "warning");
         return;
       }
-      searchBtn.disabled = true;
-      searchBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tìm...';
+      const mine = ++seq;
+      if (cache.has(pc)) {
+        this._showAddressResults(cache.get(pc), pc);
+        return;
+      }
+      setBusy(true);
+      setStatus('<span class="spinner-border spinner-border-sm me-2"></span>Đang tìm địa chỉ…', "loading");
       try {
         const results = await lookupPostcode(pc);
+        if (mine !== seq) return;
+        cache.set(pc, results);
         this._showAddressResults(results, pc);
       } catch (e) {
-        showToast("Không tra được địa chỉ. Vui lòng nhập thủ công.", "error");
+        if (mine !== seq) return;
         console.error("OneMap lookup error:", e);
+        setStatus(
+          'Không tra được địa chỉ. <button type="button" class="btn btn-link btn-sm p-0 align-baseline postcode-retry">Thử lại</button> hoặc nhập thủ công.',
+          "error",
+        );
+        container.querySelector(".postcode-retry")?.addEventListener("click", () => doSearch());
       } finally {
-        searchBtn.disabled = false;
-        searchBtn.innerHTML = '<i class="bi bi-search me-1"></i>Tìm';
+        if (mine === seq) setBusy(false);
       }
     };
 
-    searchBtn.addEventListener("click", doSearch);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") doSearch();
+    // Look up as soon as the sixth digit is in (typed or pasted)
+    input.addEventListener("input", () => {
+      const digits = input.value.replace(/\D/g, "").slice(0, 6);
+      if (digits !== input.value) input.value = digits;
+      clearTimeout(timer);
+      if (digits.length === 6) {
+        timer = setTimeout(() => doSearch({ silent: true }), 150);
+      } else {
+        seq++; // cancel anything in flight
+        setBusy(false);
+        container.style.display = "none";
+        container.innerHTML = "";
+      }
     });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); doSearch(); }
+    });
+    searchBtn.addEventListener("click", () => { clearTimeout(timer); doSearch(); });
   }
 
   _showAddressResults(results, postcode) {
@@ -1107,7 +1147,7 @@ class PublicContractCreator {
 
     if (!results.length) {
       container.style.display = "";
-      container.innerHTML = `<div class="text-muted" style="font-size:0.83rem;">Không tìm thấy địa chỉ cho mã ${postcode}. Vui lòng nhập thủ công.</div>`;
+      container.innerHTML = `<div class="postcode-status error"><i class="bi bi-exclamation-circle me-1"></i>Không tìm thấy địa chỉ cho mã ${postcode}. Vui lòng kiểm tra lại hoặc nhập thủ công.</div>`;
       return;
     }
 
@@ -1132,12 +1172,22 @@ class PublicContractCreator {
         let addr = item.dataset.address;
         addr = addr.replace(/,?\s*SINGAPORE\s*\d*/i, "").trim();
         addressInput.value = addr;
+        addressInput.dispatchEvent(new Event("input", { bubbles: true })); // refresh preview + progress tick
       });
     });
 
-    // Auto-select first result
-    if (results.length === 1) {
-      container.querySelector(".address-result-item")?.click();
+    // Fill the address straight away with the best match; others stay one tap away
+    container.querySelector(".address-result-item")?.click();
+    if (results.length > 1) {
+      container.insertAdjacentHTML(
+        "afterbegin",
+        '<div class="postcode-status success"><i class="bi bi-check-circle-fill me-1"></i>Đã điền địa chỉ. Chọn địa chỉ khác nếu cần:</div>',
+      );
+    } else {
+      container.insertAdjacentHTML(
+        "afterbegin",
+        '<div class="postcode-status success"><i class="bi bi-check-circle-fill me-1"></i>Đã tự động điền địa chỉ</div>',
+      );
     }
   }
 
