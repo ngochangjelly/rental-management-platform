@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <title>Tạo Hợp Đồng – Rental Hub</title>
+    <title><%= htmlWebpackPlugin.options.title %></title>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%230a3d91' d='M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z'/></svg>"
@@ -1051,9 +1051,17 @@
   <body>
     <!-- Top Bar -->
     <div class="topbar">
-      <a href="/dashboard.html" class="topbar-brand">
+      <a href="<%= htmlWebpackPlugin.options.company ? "/company-create-contract" : "/dashboard.html" %>" class="topbar-brand">
+<% if (htmlWebpackPlugin.options.company) { %>
+        <svg viewBox="0 0 101 113" width="24" height="27" aria-hidden="true">
+          <path fill="#0a3d91" d="M50.5 0 101 31.5V110q0 3-3 3H3q-3 0-3-3V31.5Z" />
+          <path fill="none" stroke="#ffffff" stroke-width="13" d="M-1 92.5H74A13.5 13.5 0 0 0 74 65.5A13.5 13.5 0 0 0 74 38.5H22.5V65.5H74" />
+        </svg>
+        <span>Brothers Living Residences</span>
+<% } else { %>
         <i class="bi bi-house-fill"></i>
         <span>Rental Hub</span>
+<% } %>
       </a>
       <div class="d-flex gap-2 ms-auto">
         <button
@@ -1268,6 +1276,12 @@
                 <i class="bi bi-check-circle-fill input-done-tick"></i>
               </div>
             </div>
+<% if (htmlWebpackPlugin.options.company) { %>
+            <div class="col-6">
+              <label class="form-label" for="ccAcMonthlyFee">Phí Máy Lạnh / Tháng (SGD)</label>
+              <input type="number" id="ccAcMonthlyFee" class="form-control" value="25" min="0" />
+            </div>
+<% } else { %>
             <div class="col-6">
               <label class="form-label">Tiền Cọc (SGD)</label>
               <div class="input-wrap">
@@ -1281,6 +1295,7 @@
                 <i class="bi bi-check-circle-fill input-done-tick"></i>
               </div>
             </div>
+<% } %>
           </div>
           <!-- Partial deposit -->
           <div
@@ -1340,6 +1355,12 @@
               </select>
             </div>
           </div>
+<% if (htmlWebpackPlugin.options.company) { %>
+          <div class="mb-3">
+            <label class="form-label" for="ccElecBudget">Công Ty Trả Tiện Ích Tối Đa / Tháng (SGD)</label>
+            <input type="number" id="ccElecBudget" class="form-control" value="400" min="0" />
+          </div>
+<% } else { %>
           <div class="row g-2 mb-3">
             <div class="col-6">
               <label class="form-label">Thanh Toán</label>
@@ -1384,6 +1405,7 @@
             >
             <div class="toggle-switch"></div>
           </div>
+<% } %>
         </div>
       </div>
 
@@ -1393,12 +1415,54 @@
           <div class="section-header-icon">
             <i class="bi bi-person-fill"></i>
           </div>
-          3. Người Thuê Chính (Bên A)
+          <%= htmlWebpackPlugin.options.company ? "3. Công Ty (Bên Cho Thuê)" : "3. Người Thuê Chính (Bên A)" %>
           <div class="section-done-badge" id="done3">
             <i class="bi bi-check"></i>
           </div>
         </div>
         <div class="section-body">
+<% if (htmlWebpackPlugin.options.company) { %>
+          <div class="mb-3">
+            <label class="form-label" for="ccTenantAName">Tên Công Ty</label>
+            <input type="text" id="ccTenantAName" class="form-control" value="Brothers Living Residences Pte. Ltd." autocomplete="organization" />
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label" for="ccCompanyUen">UEN</label>
+              <input type="text" id="ccCompanyUen" class="form-control" value="202656832R" autocomplete="off" />
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="ccCompanyRep">Người Đại Diện Ký</label>
+              <input type="text" id="ccCompanyRep" class="form-control" placeholder="Họ và tên" autocomplete="off" />
+            </div>
+          </div>
+          <div class="settlement-card mb-3">
+            <div class="settlement-currency-label">Tài khoản nhận tiền thuê</div>
+            <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label" for="ccSgdBank">Ngân Hàng</label>
+              <input type="text" id="ccSgdBank" class="form-control" placeholder="DBS Bank Ltd" autocomplete="off" />
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="ccSgdAccNo">Số Tài Khoản</label>
+              <input type="text" id="ccSgdAccNo" class="form-control" placeholder="Số tài khoản" autocomplete="off" />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="ccSgdHolder">Chủ Tài Khoản</label>
+              <input type="text" id="ccSgdHolder" class="form-control" value="Brothers Living Residences Pte. Ltd." autocomplete="off" />
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="ccBankSwift">SWIFT / BIC</label>
+              <input type="text" id="ccBankSwift" class="form-control" placeholder="DBSSSGSG" autocomplete="off" />
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="ccBankCode">Mã Ngân Hàng</label>
+              <input type="text" id="ccBankCode" class="form-control" placeholder="7171" autocomplete="off" />
+            </div>
+            </div>
+          </div>
+
+<% } else { %>
           <div class="mb-3">
             <label class="form-label"
               >Họ và Tên <span style="color: #ef4444">*</span></label
@@ -1525,8 +1589,9 @@
             </div>
           </div>
 
+<% } %>
           <!-- Signature -->
-          <label class="form-label mt-1">Chữ Ký (Bên A)</label>
+          <label class="form-label mt-1">Chữ Ký (<%= htmlWebpackPlugin.options.company ? "Công Ty" : "Bên A" %>)</label>
           <ul class="nav nav-tabs mb-3" id="sigTabs">
             <li class="nav-item">
               <a class="nav-link active" href="#" data-tab="draw">
@@ -1615,7 +1680,7 @@
           <div class="section-header-icon">
             <i class="bi bi-people-fill"></i>
           </div>
-          4. Người Thuê (Bên B)
+          <%= htmlWebpackPlugin.options.company ? "4. Người Thuê" : "4. Người Thuê (Bên B)" %>
           <div class="section-done-badge" id="done4">
             <i class="bi bi-check"></i>
           </div>
@@ -1623,7 +1688,7 @@
         <div class="section-body">
           <div id="tenantBList"></div>
           <button class="btn ripple-host" id="addTenantBBtn">
-            <i class="bi bi-plus-circle"></i> Thêm Người Thuê Bên B
+            <i class="bi bi-plus-circle"></i> Thêm Người Thuê<%= htmlWebpackPlugin.options.company ? "" : " Bên B" %>
           </button>
         </div>
       </div>
@@ -1645,6 +1710,41 @@
         </div>
         <div class="collapse" id="additionalOptions">
           <div class="section-body">
+<% if (htmlWebpackPlugin.options.company) { %>
+            <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label" for="ccLateFee">Phạt Trả Trễ / Ngày (SGD)</label>
+              <input type="number" id="ccLateFee" class="form-control" value="150" min="0" />
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="ccMinorRepairCap">Sửa Chữa Nhỏ Tối Đa (SGD)</label>
+              <input type="number" id="ccMinorRepairCap" class="form-control" value="250" min="0" />
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="ccMoveOutCleaning">Phí Dọn Khi Trả Phòng (SGD)</label>
+              <input type="number" id="ccMoveOutCleaning" class="form-control" value="100" min="0" />
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="ccMarketingFee">Phí Môi Giới (SGD)</label>
+              <input type="number" id="ccMarketingFee" class="form-control" placeholder="Không có" min="0" />
+            </div>
+            </div>
+            <p class="small text-muted mb-3">
+              Bỏ trống phí môi giới nếu không có. Điều khoản hoàn phí môi giới sẽ không có trong hợp đồng.
+            </p>
+            <div
+              class="toggle-row"
+              id="tr-idChecked"
+              onclick="toggleRow(this, 'ccIdChecked')"
+            >
+              <input type="checkbox" id="ccIdChecked" />
+              <label for="ccIdChecked"
+                ><i class="bi bi-person-vcard me-1" style="color: var(--brand)"></i>Đã
+                kiểm tra giấy tờ người thuê (Annex A)</label
+              >
+              <div class="toggle-switch"></div>
+            </div>
+<% } else { %>
             <div
               class="toggle-row"
               id="tr-airconFree"
@@ -1691,6 +1791,7 @@
                 />
               </div>
             </div>
+<% } %>
           </div>
         </div>
       </div>
@@ -1704,8 +1805,9 @@
         class="btn-action btn-pdf action-bar-pdf ripple-host"
         id="exportPdfBtn"
       >
-        <i class="bi bi-file-earmark-pdf"></i> Xuất PDF (Tiếng Anh)
+        <i class="bi bi-file-earmark-pdf"></i> Xuất PDF<%= htmlWebpackPlugin.options.company ? "" : " (Tiếng Anh)" %>
       </button>
+<% if (!htmlWebpackPlugin.options.company) { %>
       <button
         class="btn-action btn-pdf-vi action-bar-pdf-vi ripple-host"
         id="exportPdfViBtn"
@@ -1713,6 +1815,7 @@
       >
         <i class="bi bi-file-earmark-pdf"></i> Xuất PDF (Tiếng Việt)
       </button>
+<% } %>
       <button class="btn-action btn-share ripple-host" id="shareBtn">
         <i class="bi bi-share-fill"></i> Chia Sẻ
       </button>

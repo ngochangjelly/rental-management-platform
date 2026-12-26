@@ -37,6 +37,7 @@ module.exports = {
     login: "./src/js/login.js",
     "investor-management": "./src/js/investor-management.js",
     "create-contract": "./src/js/create-contract.js",
+    "company-create-contract": "./src/js/company-create-contract.js",
   },
   output: {
     path: path.resolve(__dirname, "dist"),
@@ -130,6 +131,17 @@ module.exports = {
       filename: "create-contract.html",
       chunks: ["create-contract"],
       inject: "body",
+      title: "Tạo Hợp Đồng – Rental Hub",
+      company: false,
+    }),
+    // Same form for Brothers Living Residences as landlord, with its own contract template
+    new HtmlWebpackPlugin({
+      template: "./src/create-contract.html",
+      filename: "company-create-contract.html",
+      chunks: ["company-create-contract"],
+      inject: "body",
+      title: "Tạo Hợp Đồng – Brothers Living Residences",
+      company: true,
     }),
     // Copy static assets
     new CopyWebpackPlugin({
@@ -175,6 +187,7 @@ module.exports = {
         { from: /^\/investor-management/, to: "/investor-management.html" },
         { from: /^\/bill-upload/, to: "/bill-upload.html" },
         { from: /^\/create-contract/, to: "/create-contract.html" },
+        { from: /^\/company-create-contract/, to: "/company-create-contract.html" },
       ],
     },
     proxy: [

@@ -100,6 +100,18 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/company-create-contract"
+  to = "/company-create-contract.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/company-create-contract/"
+  to = "/company-create-contract.html"
+  status = 200
+  force = true
+
 # Proxy API requests to Vercel backend
 [[redirects]]
   from = "/api/*"

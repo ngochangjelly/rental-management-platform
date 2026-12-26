@@ -13,7 +13,9 @@ Public contract creation page added (2026-06-10).
 
 **Key files:**
 - `src/create-contract.html` — HTML template (no webpack JS bundle needed at template level; Bootstrap CDN)
-- `src/js/create-contract.js` — entry point, `PublicContractCreator` class
+- `src/js/create-contract.js` — entry point
+- `src/js/components/public-contract-creator.js` — `PublicContractCreator`, the shared form logic
+- `/company-create-contract` — same HTML template (`company: true` in webpack.config.js) with `CompanyContractCreator`; wording in `company-contract-template.js`, PDF layout in `company-contract-pdf.js`
 - `src/js/components/contract-clauses.js` — **shared** clause text/utils for both authenticated and incognito flows
 
 **Shared clause sync:** `contract-clauses.js` is the single source of truth for all contract clause wording. Both `contract-management.js` (authenticated) and `create-contract.js` (incognito) import `getSection1BaseClauseTexts` and `buildSection2Clauses` from it. Change wording only in `contract-clauses.js`.
