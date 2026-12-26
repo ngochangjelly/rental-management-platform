@@ -25,7 +25,7 @@ const table = (rows) => `
 const section = (content) => `<div style="margin-top:24px;border-top:1px solid #d5deec;padding-top:16px;">${content}</div>`;
 
 export function renderCompanyContractPreview(state) {
-  const { title, address, landlord, tenants, intro, bank, agrees, clauses, closing, appendix, annex } = buildCompanyContract(state);
+  const { title, address, tenants, intro, bank, agrees, clauses, closing, signatures, appendix, annex } = buildCompanyContract(state);
   const line = '<div style="height:60px;border-bottom:1px solid #10203f;"></div>';
   // Only ever a data URL made by this page, but it can come back from a saved draft
   const signature = state.signatureA
@@ -46,8 +46,8 @@ export function renderCompanyContractPreview(state) {
       </div>`).join("")}
     ${p(closing, "margin-top:16px;")}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-      <div>${signature}Signed by Landlord<br>Name: ${html(landlord.name)}<br>UEN No.: ${html(landlord.uen)}</div>
-      <div>${line}Signed by Tenant${tenants.map((t) => `<br>Name: ${html(t.name)}<br>Identification Number: ${html(t.id)}`).join("")}</div>
+      <div>${signature}${signatures.landlord.map(html).join("<br>")}</div>
+      ${signatures.tenants.map((labels) => `<div>${line}${labels.map(html).join("<br>")}</div>`).join("")}
     </div>
     ${section(`
       <strong>${html(appendix.title)}</strong>

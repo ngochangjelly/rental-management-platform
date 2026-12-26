@@ -119,7 +119,7 @@ class SignaturePad {
 
 const TOAST_ICONS = { success: "bi-check-circle-fill", error: "bi-x-circle-fill", warning: "bi-exclamation-triangle-fill", info: "bi-info-circle-fill" };
 
-function showToast(msg, type = "info", duration = 3000) {
+export function showToast(msg, type = "info", duration = 3000) {
   const container = document.getElementById("toastContainer");
   if (!container) return;
   const el = document.createElement("div");
@@ -871,6 +871,10 @@ export class PublicContractCreator {
     return "Bên B";
   }
 
+  get tenantIdLabel() {
+    return "FIN";
+  }
+
   get requiredFields() {
     return [
       { id: "ccAddress",       label: "Địa chỉ" },
@@ -1061,7 +1065,7 @@ export class PublicContractCreator {
       </div>
       <div class="row g-2">
         <div class="col-6">
-          <label class="form-label">Số FIN</label>
+          <label class="form-label">Số ${this.tenantIdLabel}</label>
           <input type="text" class="form-control tb-fin" placeholder="Ví dụ: G1234567X" value="${data.fin || ""}" />
         </div>
         <div class="col-6">
@@ -1838,7 +1842,7 @@ export class PublicContractCreator {
     wrap?.querySelector(".field-error-msg")?.remove();
   }
 
-  _showFieldError(el) {
+  _showFieldError(el, message = "Bắt buộc") {
     if (el.classList.contains("field-error")) return;
     el.classList.add("field-error");
     const wrap = el.closest(".mb-2, .mb-3, .col-6, .col");
@@ -1846,7 +1850,7 @@ export class PublicContractCreator {
     if (!wrap?.querySelector(".field-error-msg")) {
       const msg = document.createElement("div");
       msg.className = "field-error-msg";
-      msg.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> Bắt buộc`;
+      msg.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> ${message}`;
       el.insertAdjacentElement("afterend", msg);
     }
     const clear = () => {
@@ -1869,7 +1873,7 @@ export class PublicContractCreator {
       if (!wrap?.querySelector(".field-error-msg")) {
         const msg = document.createElement("div");
         msg.className = "field-error-msg";
-        msg.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> FIN hoặc Hộ chiếu`;
+        msg.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> ${this.tenantIdLabel} hoặc Hộ chiếu`;
         el.insertAdjacentElement("afterend", msg);
       }
       const clear = () => {
@@ -1947,7 +1951,7 @@ export class PublicContractCreator {
     }
 
     document.querySelectorAll("#tenantBList .tenant-b-row").forEach((row, i) => {
-      checkPair(row.querySelector(".tb-fin"), row.querySelector(".tb-passport"), `FIN / Hộ chiếu ${this.tenantLabel}${i + 1}`);
+      checkPair(row.querySelector(".tb-fin"), row.querySelector(".tb-passport"), `${this.tenantIdLabel} / Hộ chiếu ${this.tenantLabel}${i + 1}`);
     });
 
     if (missing.length) {

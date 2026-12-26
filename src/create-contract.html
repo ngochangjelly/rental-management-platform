@@ -1244,6 +1244,9 @@
               <input type="date" id="ccMoveOut" class="form-control" />
             </div>
           </div>
+<% if (htmlWebpackPlugin.options.company) { %>
+          <p class="small text-muted mb-3">Tối thiểu 3 tháng với nhà tư nhân (URA), 6 tháng với HDB.</p>
+<% } %>
           <div class="mb-3">
             <label class="form-label"
               >Thời Hạn Thuê
@@ -1441,7 +1444,7 @@
             <div class="row g-2">
             <div class="col-6">
               <label class="form-label" for="ccSgdBank">Ngân Hàng</label>
-              <input type="text" id="ccSgdBank" class="form-control" placeholder="DBS Bank Ltd" autocomplete="off" />
+              <input type="text" id="ccSgdBank" class="form-control" placeholder="Tên ngân hàng" autocomplete="off" />
             </div>
             <div class="col-6">
               <label class="form-label" for="ccSgdAccNo">Số Tài Khoản</label>
@@ -1453,11 +1456,11 @@
             </div>
             <div class="col-6">
               <label class="form-label" for="ccBankSwift">SWIFT / BIC</label>
-              <input type="text" id="ccBankSwift" class="form-control" placeholder="DBSSSGSG" autocomplete="off" />
+              <input type="text" id="ccBankSwift" class="form-control" placeholder="Mã SWIFT" autocomplete="off" />
             </div>
             <div class="col-6">
               <label class="form-label" for="ccBankCode">Mã Ngân Hàng</label>
-              <input type="text" id="ccBankCode" class="form-control" placeholder="7171" autocomplete="off" />
+              <input type="text" id="ccBankCode" class="form-control" placeholder="Mã ngân hàng" autocomplete="off" />
             </div>
             </div>
           </div>
@@ -1730,7 +1733,7 @@
             </div>
             </div>
             <p class="small text-muted mb-3">
-              Bỏ trống phí môi giới nếu không có. Điều khoản hoàn phí môi giới sẽ không có trong hợp đồng.
+              Bỏ trống phí phạt trễ, phí dọn khi trả phòng hoặc phí môi giới nếu không thu. Hợp đồng sẽ không có phần đó.
             </p>
             <div
               class="toggle-row"

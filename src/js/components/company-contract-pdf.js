@@ -202,14 +202,18 @@ export async function createCompanyContractPDF(state) {
   const COLUMN = 74;
   const SECOND = RIGHT - COLUMN;
 
-  /** Two signature lines side by side with labels under each. */
+  /** Height of the longest column of labels, to keep a signature block on one page. */
+  const labelsHeight = (...columns) => Math.max(...columns.filter(Boolean).map((labels) =>
+    labels.reduce((sum, label) => sum + layout(label, COLUMN).lines.length * LINE, 1)));
+
+  /** One or two signature lines side by side with labels under each. */
   const signatureLines = (left, right) => {
-    pdf.line(LEFT, y, LEFT + COLUMN, y);
-    pdf.line(SECOND, y, RIGHT, y);
+    const columns = [[left, LEFT], [right, SECOND]].filter(([labels]) => labels);
+    columns.forEach(([, x]) => pdf.line(x, y, x + COLUMN, y));
     y += 1;
     const start = y;
     let end = y;
-    [[left, LEFT], [right, SECOND]].forEach(([labels, x]) => {
+    columns.forEach(([labels, x]) => {
       y = start;
       labels.forEach((label) => paragraph(label, { x, width: COLUMN, align: "left", after: 0 }));
       end = Math.max(end, y);
@@ -235,16 +239,19 @@ export async function createCompanyContractPDF(state) {
   ];
   contract.clauses.forEach(({ level, label, text }) => paragraph(text, { ...LEVELS[level], label, after: 2.4 }));
 
-  const tenantSignature = contract.tenants.flatMap((t) => [`Name: ${t.name}`, `Identification Number: ${t.id}`]);
-  ensure(48 + contract.tenants.length * LINE * 2);
+  const { signatures } = contract;
+  ensure(2 + LINE + 2 + 21 + labelsHeight(signatures.landlord, signatures.tenants[0]));
   y += 2;
   paragraph(contract.closing, { after: 2 });
   drawSignature(LEFT, y, 60, 20);
   y += 21;
-  signatureLines(
-    ["Signed by Landlord", `Name: ${contract.landlord.name}`, `UEN No.: ${contract.landlord.uen}`],
-    ["Signed by Tenant", ...tenantSignature],
-  );
+  signatureLines(signatures.landlord, signatures.tenants[0]);
+  // Any further tenants sign below, two to a row
+  for (let i = 1; i < signatures.tenants.length; i += 2) {
+    ensure(22 + labelsHeight(signatures.tenants[i], signatures.tenants[i + 1]));
+    y += 22;
+    signatureLines(signatures.tenants[i], signatures.tenants[i + 1]);
+  }
 
   // ── Appendix A ─────────────────────────────────────────────────────────────
 
@@ -284,15 +291,13 @@ export async function createCompanyContractPDF(state) {
   paragraph(contract.landlord.representative || "\u00a0", { width: 40, align: "left", after: 0.5 });
   signatureLines(["Name and Signature of Landlord:", "Date:"], ["Name and Signature of Main Tenant:", "Date:"]);
   y += 4;
-  ensure(48);
+  const salesperson = ["Name:", "Registration No:", "Estate Agent:", "Date:"];
+  const salespeople = ["Landlord", "Tenant"].map((party) => [`Signature of Salesperson Representing ${party}`, ...salesperson]);
+  ensure(LINE * 3 + 15 + labelsHeight(...salespeople));
   paragraph("\u0001DECLARATION\u0002", { bold: true, after: 1 });
   paragraph(annex.declaration, { after: 1 });
   y += 13;
-  const salesperson = ["Name:", "Registration No:", "Estate Agent:", "Date:"];
-  signatureLines(
-    ["Signature of Salesperson Representing Landlord", ...salesperson],
-    ["Signature of Salesperson Representing Tenant", ...salesperson],
-  );
+  signatureLines(...salespeople);
 
   // ── Notes ──────────────────────────────────────────────────────────────────
 
@@ -339,10 +344,13 @@ export async function createCompanyContractPDF(state) {
   const pages = pdf.getNumberOfPages();
   for (let page = 1; page <= pages; page++) {
     pdf.setPage(page);
-    const cell = 21;
-    const x = RIGHT - cell * 2;
+    const several = contract.tenants.length > 1;
+    const labels = ["Landlord", ...contract.tenants.map((_, i) => (several ? `Tenant ${i + 1}` : "Tenant"))];
+    const cell = Math.min(21, (WIDTH - 24) / labels.length);
+    const x = RIGHT - cell * labels.length;
     const top = 267;
-    [["Landlord", x], ["Tenant", x + cell]].forEach(([label, cellX]) => {
+    labels.forEach((label, i) => {
+      const cellX = x + cell * i;
       pdf.rect(cellX, top, cell, 5);
       pdf.rect(cellX, top + 5, cell, 11);
       setStyle({}, 7);

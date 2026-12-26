@@ -4,7 +4,7 @@
  * company fields and swaps in the company contract template.
  */
 
-import { buildFilename, PublicContractCreator } from "./public-contract-creator.js";
+import { buildFilename, PublicContractCreator, showToast } from "./public-contract-creator.js";
 import { createCompanyContractPDF } from "./company-contract-pdf.js";
 import { renderCompanyContractPreview } from "./company-contract-preview.js";
 
@@ -30,6 +30,18 @@ const KEPT_ON_RESET = ["ccTenantAName", "ccSgdBank", "ccSgdHolder", "ccSgdAccNo"
 
 const field = (id) => document.getElementById(id);
 
+// URA: private homes may not be let for less than 3 consecutive months.
+// https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renting-property/
+const MINIMUM_STAY_MONTHS = 3;
+
+// The last day counts, so 2 Jan to 1 Apr is 3 months
+function isMinimumStay(moveIn, moveOut) {
+  const [year, month, day] = moveIn.split("-").map(Number);
+  const lastOfMonth = new Date(Date.UTC(year, month - 1 + MINIMUM_STAY_MONTHS + 1, 0)).getUTCDate();
+  const earliestEnd = Date.UTC(year, month - 1 + MINIMUM_STAY_MONTHS, Math.min(day, lastOfMonth) - 1);
+  return Date.parse(moveOut) >= earliestEnd;
+}
+
 export class CompanyContractCreator extends PublicContractCreator {
   get storage() {
     return {
@@ -43,6 +55,10 @@ export class CompanyContractCreator extends PublicContractCreator {
     return "Người thuê ";
   }
 
+  get tenantIdLabel() {
+    return "NRIC / FIN";
+  }
+
   get requiredFields() {
     return [
       { id: "ccAddress", label: "Địa chỉ" },
@@ -54,9 +70,25 @@ export class CompanyContractCreator extends PublicContractCreator {
       { id: "ccRental", label: "Tiền thuê" },
       { id: "ccTenantAName", label: "Tên công ty" },
       { id: "ccCompanyUen", label: "UEN" },
+      { id: "ccCompanyRep", label: "Người đại diện ký" },
       { id: "ccSgdBank", label: "Ngân hàng" },
       { id: "ccSgdAccNo", label: "Số tài khoản" },
+      { id: "ccElecBudget", label: "Tiện ích tối đa" },
+      { id: "ccMinorRepairCap", label: "Sửa chữa nhỏ tối đa" },
     ];
+  }
+
+  _validateForExport() {
+    // Fields under "Tùy Chọn Thêm" can be the ones missing
+    if (!field("ccMinorRepairCap").value.trim()) field("additionalOptions").classList.add("show");
+    if (!super._validateForExport()) return false;
+    if (isMinimumStay(field("ccMoveIn").value, field("ccMoveOut").value)) return true;
+
+    const message = `Thời hạn thuê tối thiểu ${MINIMUM_STAY_MONTHS} tháng (quy định URA)`;
+    this._showFieldError(field("ccMoveOut"), message);
+    field("ccMoveOut").scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast(message, "error", 5000);
+    return false;
   }
 
   _createPDF(state) {
