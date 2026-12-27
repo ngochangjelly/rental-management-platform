@@ -11271,6 +11271,59 @@
               </div>
 
               <!-- Property Image Section -->
+              <style>
+                /* Shows the whole photo (contain) over a blurred copy of itself */
+                .pm-photo-frame {
+                  position: relative;
+                  width: 100%;
+                  aspect-ratio: 4 / 3;
+                  max-height: 210px;
+                  overflow: hidden;
+                  border: 1px solid #dee2e6;
+                  border-radius: 12px;
+                  background: #f5f6f8;
+                }
+                .pm-photo-frame img.pm-photo-img,
+                .pm-photo-frame img.pm-photo-backdrop {
+                  position: absolute;
+                  inset: 0;
+                  width: 100%;
+                  height: 100%;
+                }
+                .pm-photo-img { object-fit: contain; }
+                .pm-photo-backdrop {
+                  object-fit: cover;
+                  filter: blur(24px) brightness(0.85);
+                  transform: scale(1.15);
+                }
+                .pm-photo-remove {
+                  position: absolute;
+                  top: 8px;
+                  right: 8px;
+                  width: 32px;
+                  height: 32px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  border: 0;
+                  border-radius: 50%;
+                  background: rgba(0, 0, 0, 0.6);
+                  color: #fff;
+                  font-size: 1rem;
+                }
+                .pm-photo-remove:hover { background: #dc3545; }
+                .pm-photo-remove:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+                @media (min-width: 768px) {
+                  .pm-photo-preview { order: -1; flex: 0 0 auto; width: 224px; }
+                  .pm-photo-controls { flex: 1 1 0; max-width: 560px; }
+                  .pm-photo-frame { height: 150px; aspect-ratio: auto; }
+                }
+                @media (max-width: 767.98px) {
+                  .pm-photo-controls .btn,
+                  .pm-photo-controls .form-control { min-height: 44px; }
+                  .pm-photo-remove { width: 44px; height: 44px; }
+                }
+              </style>
               <div class="mb-4" data-msec-i18n="properties.sections.photo" data-msec="Photo|bi-image">
                 <div
                   class="d-flex align-items-center mb-3 pb-2 border-bottom border-secondary"
@@ -11287,7 +11340,7 @@
                   <h6 data-i18n="properties.form.propertyImage" class="text-secondary fw-bold mb-0">Property Image</h6>
                 </div>
                 <div class="row">
-                  <div class="col-md-6 mb-3">
+                  <div class="col-md-6 mb-3 pm-photo-controls">
                     <label class="form-label">
                       <i class="bi bi-image me-1"></i><span data-i18n="properties.form.propertyImage">Property Image</span>
                     </label>
@@ -11320,14 +11373,10 @@
                       property visually in cards
                     </div>
                   </div>
-                  <div class="col-md-6">
+                  <div class="col-md-6 mb-3 pm-photo-preview">
                     <label data-i18n="properties.form.preview" class="form-label">Preview</label>
-                    <div class="border rounded p-2" style="min-height: 120px">
-                      <div
-                        id="propertyImagePreview"
-                        class="text-center text-muted d-flex align-items-center justify-content-center"
-                        style="height: 100px"
-                      >
+                    <div id="propertyImagePreview" class="pm-photo-frame">
+                      <div class="d-flex align-items-center justify-content-center h-100 text-center text-muted">
                         <div>
                           <i class="bi bi-image" style="font-size: 2rem"></i>
                           <br /><small data-i18n="properties.form.noImage">No image selected</small>
