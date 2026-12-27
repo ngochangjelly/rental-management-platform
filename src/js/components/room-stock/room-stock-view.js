@@ -10,7 +10,7 @@
 import i18next from "../../i18n.js";
 import { getRoomTypeDisplayName, getRoomTypeBadgeStyle, ROOM_FAMILY_LABELS } from "../../utils/room-type-mapper.js";
 import { formatPriceRange } from "../room-photos/room-share.js";
-import { AVAILABILITY, availabilityOn, isOfferable, priceBounds } from "./room-stock-model.js";
+import { AVAILABILITY, NO_AREA, availabilityOn, isOfferable, priceBounds } from "./room-stock-model.js";
 
 const t = (key, opts) => i18next.t(`roomStock.${key}`, opts);
 
@@ -35,17 +35,70 @@ export function formatDay(iso) {
 const familyLabel = (family) =>
   family === "MASTER" ? t("family.MASTER") : ROOM_FAMILY_LABELS[family] || t("family.OTHER");
 
+// ─── Area picker (multi-select) ──────────────────────────────────────────────
+
+const areaLabel = (area) => (area.key === NO_AREA ? t("area.unknown") : `${area.key} · ${area.name}`);
+
+const areaRow = (key, label, count = "") => `
+  <li role="none">
+    <button type="button" class="dropdown-item rs-area-option" role="menuitemcheckbox" aria-checked="false"
+            data-rs-area="${esc(key)}">
+      <span class="rs-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+      <span class="rs-area-name">${esc(label)}</span>
+      <span class="rs-area-count">${count}</span>
+    </button>
+  </li>`;
+
+/** Ticking areas keeps the menu open (data-bs-auto-close="outside"). The empty key means "all areas". */
+const renderAreaPicker = (areas) => `
+  <div class="rs-field rs-more dropdown">
+    <span class="rs-label" id="rsAreaLabel">${t("area.label")}</span>
+    <span class="rs-input-wrap">
+      <i class="bi bi-geo-alt"></i>
+      <button type="button" class="rs-input rs-area-toggle" id="rsAreaToggle" data-bs-toggle="dropdown"
+              data-bs-auto-close="outside" aria-expanded="false"
+              data-bs-popper-config='{"modifiers":[{"name":"flip","enabled":false}]}' aria-labelledby="rsAreaLabel rsAreaValue">
+        <span class="rs-area-value" id="rsAreaValue">${t("area.all")}</span>
+        <span class="rs-area-badge" hidden></span>
+        <i class="bi bi-chevron-down"></i>
+      </button>
+      <ul class="dropdown-menu rs-area-menu" role="menu" aria-labelledby="rsAreaLabel">
+        ${areaRow("", t("area.all"))}
+        ${areas.map((a) => areaRow(a.key, areaLabel(a), a.count)).join("")}
+      </ul>
+    </span>
+  </div>`;
+
+/** Ticks the chosen rows and summarises them on the closed control. */
+export function syncAreaPicker(panel, selected) {
+  const names = new Map();
+  panel.querySelectorAll("[data-rs-area]").forEach((row) => {
+    const key = row.dataset.rsArea;
+    const on = key ? selected.includes(key) : selected.length === 0;
+    row.setAttribute("aria-checked", String(on));
+    if (key && on) names.set(key, row.querySelector(".rs-area-name").textContent);
+  });
+
+  // One area shows its full name; several show their codes, in menu order
+  let text = t("area.all");
+  if (selected.length === 1) text = names.get(selected[0]) || selected[0];
+  else if (selected.length > 1) {
+    const keys = names.size ? [...names.keys()] : selected;
+    text = keys.map((key) => (key === NO_AREA ? t("area.unknown") : key)).join(", ");
+  }
+  const value = panel.querySelector(".rs-area-value");
+  if (!value) return;
+  value.textContent = text;
+  value.parentElement.title = [...names.values()].join("\n");
+  const badge = panel.querySelector(".rs-area-badge");
+  badge.textContent = selected.length;
+  badge.hidden = selected.length < 2;
+}
+
 // ─── Search panel ────────────────────────────────────────────────────────────
 
 /** Rendered once per data load; the controller then only syncs values (so typing never loses focus). */
 export function renderSearchPanel({ areas, families, today }) {
-  const areaOptions = areas
-    .map((a) => {
-      const label = a.key === "none" ? t("area.unknown") : `${a.key} · ${a.name}`;
-      return `<option value="${esc(a.key)}">${esc(label)} (${a.count})</option>`;
-    })
-    .join("");
-
   const familyChips = families
     .map(
       (family) => `
@@ -70,16 +123,7 @@ export function renderSearchPanel({ areas, families, today }) {
         <i class="bi bi-sliders"></i><span>${t("filters")}</span><span class="rs-filter-count" hidden></span><i class="bi bi-chevron-down rs-chev"></i>
       </button>
 
-      <label class="rs-field rs-more">
-        <span class="rs-label">${t("area.label")}</span>
-        <span class="rs-input-wrap">
-          <i class="bi bi-geo-alt"></i>
-          <select class="rs-input" data-rs-input="area">
-            <option value="">${t("area.all")}</option>
-            ${areaOptions}
-          </select>
-        </span>
-      </label>
+      ${renderAreaPicker(areas)}
 
       <div class="rs-field rs-field-budget rs-more">
         <span class="rs-label">${t("budget.label")}</span>

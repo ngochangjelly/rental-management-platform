@@ -8,6 +8,7 @@ import {
   ROOM_SORTS,
   DEFAULT_SORT,
   areaOptions,
+  keepKnownAreas,
   roomFamilyOptions,
   roomFilterEngine,
   createDefaultRoomFilters,
@@ -27,6 +28,7 @@ import {
   renderSkeletons,
   renderEmpty,
   renderError,
+  syncAreaPicker,
 } from "./room-stock-view.js";
 import "./room-stock.css";
 
@@ -105,9 +107,15 @@ class RoomStockComponent {
       this.today = today;
       this.rooms = rooms;
       this.state = "ready";
+      if (rooms.length) {
+        this.filters.areas = keepKnownAreas(this.filters.areas, rooms);
+        saveRoomFilters(this.filters);
+      }
       // A background refresh keeps the page (and any typing) as it is
-      if (quiet) this._renderResults();
-      else this._buildPage();
+      if (quiet) {
+        this._syncControls();
+        this._renderResults();
+      } else this._buildPage();
     } catch (error) {
       if (this._loadPromise !== request || quiet) return;
       this.state = "error";
@@ -183,7 +191,7 @@ class RoomStockComponent {
       if (el && el !== document.activeElement) el.value = value;
     };
     set("query", f.query);
-    set("area", f.areas[0] || "");
+    syncAreaPicker(panel, f.areas);
     set("priceMin", f.priceMin ?? "");
     set("priceMax", f.priceMax ?? "");
     set("moveInDate", f.moveInDate);
@@ -222,6 +230,9 @@ class RoomStockComponent {
     const chip = e.target.closest("[data-rs-family]");
     if (chip) return this._toggleFamily(chip.dataset.rsFamily);
 
+    const area = e.target.closest("[data-rs-area]");
+    if (area) return this._toggleArea(area.dataset.rsArea);
+
     const el = e.target.closest("[data-rs-action]");
     if (!el || el.disabled) return;
     const action = el.dataset.rsAction;
@@ -253,9 +264,6 @@ class RoomStockComponent {
         clearTimeout(this._queryTimer);
         this._queryTimer = setTimeout(() => this._apply(), 200);
         return;
-      case "area":
-        f.areas = value ? [value] : [];
-        break;
       case "priceMin":
       case "priceMax": {
         const number = value === "" ? null : Math.max(0, Number(value));
@@ -286,6 +294,15 @@ class RoomStockComponent {
     const set = new Set(this.filters.roomFamilies);
     if (!set.delete(family)) set.add(family);
     this.filters.roomFamilies = [...set];
+    this._apply();
+  }
+
+  /** Adds or removes one area; the empty key ("All areas") clears the choice. */
+  _toggleArea(key) {
+    const set = new Set(this.filters.areas);
+    if (!key) set.clear();
+    else if (!set.delete(key)) set.add(key);
+    this.filters.areas = [...set];
     this._apply();
   }
 

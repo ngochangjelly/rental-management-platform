@@ -170,6 +170,15 @@ export function areaOptions(rooms) {
   );
 }
 
+/**
+ * Chosen areas that still hold rooms. A remembered area whose rooms are gone has
+ * no checkbox to untick, so keeping it would hide rooms for no visible reason.
+ */
+export function keepKnownAreas(selected, rooms) {
+  const known = new Set(rooms.map(areaKeyOf));
+  return selected.filter((key) => known.has(key));
+}
+
 const FAMILY_ORDER = ["MASTER", "COMMON", "BIG_SINGLE", "SMALL_SINGLE", "STORE", "OTHER"];
 
 /**
@@ -206,7 +215,7 @@ export function loadRoomFilters() {
     return {
       ...defaults,
       query: typeof saved.query === "string" ? saved.query : "",
-      areas: Array.isArray(saved.areas) ? saved.areas : [],
+      areas: Array.isArray(saved.areas) ? [...new Set(saved.areas.filter((a) => typeof a === "string" && a))] : [],
       roomFamilies: Array.isArray(saved.roomFamilies) ? saved.roomFamilies : [],
       priceMin: num(saved.priceMin),
       priceMax: num(saved.priceMax),

@@ -51,6 +51,20 @@
 }
 .rs-input::placeholder { color: #94a3b8; }
 select.rs-input { cursor: pointer; text-overflow: ellipsis; }
+/* Area picker: a checklist that stays open while ticking */
+.rs-area-toggle { display: flex; align-items: center; gap: 6px; text-align: left; cursor: pointer; }
+.rs-area-value { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-area-toggle > .bi { flex: none; font-size: .75rem; color: var(--rs-muted); }
+.rs-area-badge { flex: none; background: var(--rs-brand); color: #fff; border-radius: 999px; min-width: 20px; height: 20px; padding: 0 6px; display: inline-grid; place-items: center; font-size: .72rem; font-weight: 700; }
+.rs-area-badge[hidden] { display: none; }
+.rs-area-menu { width: max-content; min-width: 100%; max-width: min(360px, calc(100vw - 48px)); max-height: min(360px, 55vh); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 12px; border-color: var(--rs-line); box-shadow: 0 12px 32px rgba(15, 23, 42, .18); }
+.rs-area-option { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: .9rem; white-space: normal; }
+.rs-area-option:hover, .rs-area-option:focus-visible { background: #f1f5f9; }
+.rs-area-option:active { background: #e2e8f0; color: var(--rs-ink); }
+.rs-check { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #94a3b8; display: grid; place-items: center; font-size: .8rem; color: transparent; }
+.rs-area-option[aria-checked="true"] .rs-check { background: var(--rs-brand); border-color: var(--rs-brand); color: #fff; }
+.rs-area-name { flex: 1; min-width: 0; }
+.rs-area-count { color: var(--rs-muted); font-size: .8rem; }
 .rs-budget .rs-input { text-align: left; }
 .rs-budget input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .rs-budget input::-webkit-outer-spin-button, .rs-budget input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -235,6 +249,8 @@ select.rs-input { cursor: pointer; text-overflow: ellipsis; }
   .rs-field-query, .rs-field-budget { grid-column: 1 / -1; }
   .rs-field-budget { order: 5; } /* area + date sit side by side, budget under them */
   .rs-field:not(.rs-field-query):not(.rs-field-budget) .rs-input-wrap > .bi { display: none; }
+  .rs-area-option { min-height: 44px; }
+  .rs-area-menu { max-height: min(360px, 38vh); }
   .rs-input-wrap { padding: 0 10px; }
   .rs-input-wrap { height: 44px; }
   .rs-label { font-size: 0.66rem; }
