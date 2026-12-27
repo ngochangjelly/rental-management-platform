@@ -389,19 +389,6 @@ label.form-label {
 /* Gold is a spark: the one place it shows is the sidebar's active marker */
 .sidebar .nav-link.active { box-shadow: inset 3px 0 0 var(--gold); }
 
-/* ── Logo lockup ────────────────────────────────────────────── */
-.bl-logo { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ink); text-align: left; white-space: nowrap; }
-.bl-mark { flex: none; width: 25px; height: 28px; margin-right: 2px; }
-.bl-name { display: block; font-weight: 800; font-size: 1rem; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
-.bl-name small { display: block; font-weight: 500; font-size: 0.875rem; letter-spacing: 0; color: var(--muted); }
-.bl-logo-dark { color: #fff; }
-.bl-logo-dark .bl-name small, .sidebar .bl-name small { color: var(--blue-200); }
-.sidebar .sidebar-header { gap: var(--s2); }
-.sidebar .sidebar-title.bl-name { color: #fff; font-size: 1rem; }
-.login-header .bl-logo .bl-mark { width: 40px; height: 45px; }
-.login-header .bl-name { font-size: 1.375rem; }
-.login-header .bl-name small { font-size: 1rem; }
-
 /* ── Quiet headers: dark blue belongs to the app bar and sidebar ── */
 .card-header:is(.bg-primary, .bg-success, .bg-danger, .bg-info, .bg-warning, .bg-dark):not(#exportableFinancialReport *),
 .modal-header:is(.bg-primary, .bg-success, .bg-danger, .bg-info, .bg-warning, .bg-dark),

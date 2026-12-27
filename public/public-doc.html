@@ -4,12 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shared Document</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <!-- Open Graph / social preview (populated dynamically after doc loads) -->
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Brothers Living Residences">
+  <meta property="og:site_name" content="Rental Hub Docs">
   <meta id="ogTitle" property="og:title" content="Shared Document">
   <meta id="ogDescription" property="og:description" content="">
   <meta id="ogImage" property="og:image" content="">
@@ -166,7 +164,8 @@
   <!-- Top bar -->
   <div class="pub-topbar">
     <span class="pub-topbar-logo">
-      <span class="bl-logo"><svg class="bl-mark" viewBox="0 0 101 113" aria-hidden="true"><path fill="#0a3d91" d="M50.5 0 101 31.5V110q0 3-3 3H3q-3 0-3-3V31.5Z"/><path fill="none" stroke="#ffffff" stroke-width="13" d="M-1 92.5H74A13.5 13.5 0 0 0 74 65.5A13.5 13.5 0 0 0 74 38.5H22.5V65.5H74"/></svg><span class="bl-name">Brothers Living<small>Residences</small></span></span>
+      <i class="bi bi-file-richtext-fill"></i>
+      <span>Rental Hub Docs</span>
     </span>
     <span class="pub-badge">READ ONLY</span>
     <span class="pub-meta" id="pubMeta"></span>
@@ -255,8 +254,8 @@
       }
 
       // ── Inject OG / social-preview meta tags ────────────────────────
-      const pageTitle = (doc.title || "Shared Document") + " — Brothers Living Residences";
-      const ogDesc = (doc.contentText || "").trim().substring(0, 160) || "View this shared document on Brothers Living Residences.";
+      const pageTitle = (doc.title || "Shared Document") + " — Rental Hub Docs";
+      const ogDesc = (doc.contentText || "").trim().substring(0, 160) || "View this shared document on Rental Hub Docs.";
       const ogUrl  = window.location.href;
 
       document.title = pageTitle;

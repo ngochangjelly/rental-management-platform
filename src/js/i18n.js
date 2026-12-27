@@ -34,7 +34,7 @@ i18next.init({
     en: {
       translation: {
         sidebar: {
-          title: "Brothers Living Residences",
+          title: "Rental Hub",
           dashboard: "Dashboard",
           contractAnalysis: "Contract Analysis",
           properties: "Properties",
@@ -846,7 +846,7 @@ i18next.init({
     vi: {
       translation: {
         sidebar: {
-          title: "Brothers Living Residences",
+          title: "Rental Hub",
           dashboard: "Trang chủ",
           contractAnalysis: "Phân tích hợp đồng",
           properties: "Quản lí nhà",
