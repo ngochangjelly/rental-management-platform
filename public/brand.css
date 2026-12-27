@@ -388,3 +388,52 @@ label.form-label {
 
 /* Gold is a spark: the one place it shows is the sidebar's active marker */
 .sidebar .nav-link.active { box-shadow: inset 3px 0 0 var(--gold); }
+
+/* ── Logo lockup ────────────────────────────────────────────── */
+.bl-logo { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ink); text-align: left; white-space: nowrap; }
+.bl-mark { flex: none; width: 25px; height: 28px; margin-right: 2px; }
+.bl-name { display: block; font-weight: 800; font-size: 1rem; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+.bl-name small { display: block; font-weight: 500; font-size: 0.875rem; letter-spacing: 0; color: var(--muted); }
+.bl-logo-dark { color: #fff; }
+.bl-logo-dark .bl-name small, .sidebar .bl-name small { color: var(--blue-200); }
+.sidebar .sidebar-header { gap: var(--s2); }
+.sidebar .sidebar-title.bl-name { color: #fff; font-size: 1rem; }
+.login-header .bl-logo .bl-mark { width: 40px; height: 45px; }
+.login-header .bl-name { font-size: 1.375rem; }
+.login-header .bl-name small { font-size: 1rem; }
+
+/* ── Quiet headers: dark blue belongs to the app bar and sidebar ── */
+.card-header:is(.bg-primary, .bg-success, .bg-danger, .bg-info, .bg-warning, .bg-dark):not(#exportableFinancialReport *),
+.modal-header:is(.bg-primary, .bg-success, .bg-danger, .bg-info, .bg-warning, .bg-dark),
+.section-header,
+#pmDetailHeader,
+#tenantDetailHeader,
+#tenantModal .modal-header {
+  background: #fff !important;
+  color: var(--blue-900) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+:is(.card-header:is(.bg-primary, .bg-success, .bg-danger, .bg-info, .bg-warning, .bg-dark):not(#exportableFinancialReport *),
+    .modal-header:is(.bg-primary, .bg-success, .bg-danger, .bg-info, .bg-warning, .bg-dark),
+    .section-header, #pmDetailHeader, #tenantDetailHeader, #tenantModal .modal-header)
+  :is(h5, h6, .modal-title, .text-white, .text-white-50, .btn-link, i:not(.btn i)) { color: var(--blue-900) !important; }
+:is(.card-header:is(.bg-primary, .bg-success, .bg-danger, .bg-info, .bg-warning, .bg-dark):not(#exportableFinancialReport *),
+    .modal-header, #pmDetailHeader, #tenantDetailHeader)
+  :is(.btn-light, .btn-outline-light) {
+  --bs-btn-color: var(--blue-600); --bs-btn-bg: #fff; --bs-btn-border-color: var(--blue-600);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--blue-600); --bs-btn-hover-border-color: var(--blue-600);
+}
+.modal-header:is(.bg-primary, .bg-dark) .btn-close,
+.card-header.bg-primary .btn-close,
+#tenantModal .modal-header .btn-close { filter: none !important; }
+.section-header-icon { background: var(--blue-100); color: var(--blue-800); }
+.section-header .section-done-badge { background: var(--success-bg); color: var(--success); }
+
+/* ── Create-contract action bar: one main button, the rest in a row ── */
+.action-bar { display: flex !important; flex-wrap: wrap; gap: var(--s2); }
+.action-bar .btn-action { flex: 1 1 0; min-width: 0; border-radius: var(--r-control); padding-inline: var(--s2); white-space: nowrap; }
+.action-bar .action-bar-pdf { flex-basis: 100%; }
+.action-bar .btn-share { background: #fff; color: var(--blue-600); border: 1px solid var(--blue-600); box-shadow: none; }
+@media (max-width: 767.98px) {
+  .action-bar .btn-share i { display: none; }
+}

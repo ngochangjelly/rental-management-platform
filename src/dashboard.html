@@ -3,11 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard - Rental Management Platform</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%230a3d91' d='M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z'/><path fill='%230a3d91' d='m8 3.293 6 6V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V9.293l6-6Z'/></svg>"
-    />
+    <title>Dashboard - Brothers Living Residences</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json" />
@@ -15,7 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Rental Hub" />
+    <meta name="apple-mobile-web-app-title" content="Brothers Living Residences" />
     <meta name="msapplication-TileColor" content="#061f4f" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -7206,17 +7204,6 @@
       .ct-actions .btn {
         white-space: nowrap;
       }
-      .ct-btn-wa {
-        background: #25d366;
-        border-color: #25d366;
-        color: #fff;
-      }
-      .ct-btn-wa:hover,
-      .ct-btn-wa:focus-visible {
-        background: #1ebe5b;
-        border-color: #1ebe5b;
-        color: #fff;
-      }
       .ct-more-btn .ct-busy-spinner,
       .ct-more-btn.is-busy .bi {
         display: none;
@@ -7561,13 +7548,8 @@
               href="#"
               data-section="dashboard"
             >
-              <i class="bi bi-house-door-fill text-white me-2 fs-4"></i>
-              <h4
-                class="text-white mb-0 sidebar-title"
-                data-i18n="sidebar.title"
-              >
-                Rental Hub
-              </h4>
+              <svg class="bl-mark" viewBox="0 0 101 113" aria-hidden="true"><path fill="#ffffff" d="M50.5 0 101 31.5V110q0 3-3 3H3q-3 0-3-3V31.5Z"/><path fill="none" stroke="#061f4f" stroke-width="13" d="M-1 92.5H74A13.5 13.5 0 0 0 74 65.5A13.5 13.5 0 0 0 74 38.5H22.5V65.5H74"/></svg>
+              <h4 class="mb-0 sidebar-title bl-name">Brothers Living<small>Residences</small></h4>
             </a>
             <button
               type="button"
@@ -7909,8 +7891,7 @@
               class="d-flex align-items-center"
               onclick="dashboardController.goToDashboard()"
             >
-              <i class="bi bi-house-door-fill me-2"></i>
-              <span>Rental Hub</span>
+              <span class="bl-logo bl-logo-dark"><svg class="bl-mark" viewBox="0 0 101 113" aria-hidden="true"><path fill="#ffffff" d="M50.5 0 101 31.5V110q0 3-3 3H3q-3 0-3-3V31.5Z"/><path fill="none" stroke="#061f4f" stroke-width="13" d="M-1 92.5H74A13.5 13.5 0 0 0 74 65.5A13.5 13.5 0 0 0 74 38.5H22.5V65.5H74"/></svg><span class="bl-name">Brothers Living<small>Residences</small></span></span>
             </div>
             <button
               onclick="
@@ -8483,7 +8464,7 @@
                     <i class="bi bi-plus-circle me-1"></i><span data-i18n="properties.page.addProperty">Add Property</span>
                   </button>
                   <button
-                    class="btn btn-outline-success"
+                    class="btn btn-outline-primary"
                     id="exportPropertiesBtn"
                     onclick="propertyManager.openExportSelectionModal('image')"
                   >
@@ -13247,7 +13228,7 @@
                       <div class="ct-actions" id="contractActions">
                         <button
                           type="button"
-                          class="btn btn-sm btn-success"
+                          class="btn btn-sm btn-primary"
                           onclick="contractManager.exportToPDF()"
                         >
                           <i class="bi bi-file-pdf me-1"></i
@@ -13257,7 +13238,7 @@
                         </button>
                         <button
                           type="button"
-                          class="btn btn-sm btn-primary"
+                          class="btn btn-sm btn-outline-secondary"
                           onclick="contractManager.sharePDF()"
                           title="Share PDF via AirDrop, Messages, or other apps"
                         >
@@ -13268,7 +13249,7 @@
                         </button>
                         <button
                           type="button"
-                          class="btn btn-sm ct-btn-wa"
+                          class="btn btn-sm btn-outline-secondary"
                           onclick="contractManager.shareViaWhatsApp()"
                           title="Send PDF via WhatsApp"
                         >
@@ -14342,14 +14323,14 @@
                 <div class="d-flex gap-2 align-items-center">
                   <button
                     id="viewAllUnpaidBtn"
-                    class="btn btn-warning"
+                    class="btn btn-outline-primary"
                     title="View unpaid tenants across all properties"
                   >
                     <i class="bi bi-bell-fill me-1"></i>Unpaid Overview
                   </button>
                   <button
                     id="lockAllReportsBtn"
-                    class="btn btn-outline-success"
+                    class="btn btn-outline-secondary"
                     title="Lock all unlocked reports for this month"
                     onclick="
                       window.financialReports &&
@@ -15121,7 +15102,7 @@
                   </button>
                   <button
                     id="billDownloadSelectedBtn"
-                    class="btn btn-sm btn-outline-success"
+                    class="btn btn-sm btn-outline-primary"
                     disabled
                     data-bs-toggle="tooltip"
                     data-bs-title="Download bill image(s) for the selected tenant(s)"
@@ -15130,7 +15111,7 @@
                   </button>
                   <button
                     id="billDownloadCombinedBtn"
-                    class="btn btn-sm btn-outline-success"
+                    class="btn btn-sm btn-outline-primary"
                     disabled
                     data-bs-toggle="tooltip"
                     data-bs-title="Download ONE bill image for all selected tenants, with their grand total — select 2 or more"
@@ -15148,7 +15129,7 @@
                   </button>
                   <button
                     id="bulkDeleteUploadsBtn"
-                    class="btn btn-sm btn-outline-warning"
+                    class="btn btn-sm btn-outline-secondary"
                     disabled
                     data-bs-toggle="tooltip"
                     data-bs-title="Reset the selected tenant(s) back to Pending and delete their uploaded payment screenshots"
@@ -16035,7 +16016,7 @@
                     </div>
                     <div class="col-md-4 d-flex align-items-end">
                       <button
-                        class="btn btn-success w-100"
+                        class="btn btn-primary w-100"
                         id="fetchBulkReportsBtn"
                       >
                         <i class="bi bi-search me-1"></i>Fetch Reports
@@ -16086,7 +16067,7 @@
 
               <!-- Settlement Extraction Tool -->
               <div class="card mt-4">
-                <div class="card-header text-white" style="background: #1e293b">
+                <div class="card-header">
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -16163,7 +16144,7 @@
                     </div>
                     <div class="col-md-3 d-flex align-items-end">
                       <button
-                        class="btn btn-dark w-100"
+                        class="btn btn-outline-primary w-100"
                         id="extractSettlementBtn"
                       >
                         <i class="bi bi-search me-1"></i>Extract Settlement
@@ -17072,7 +17053,7 @@
                         <button
                           type="submit"
                           id="addExchangeRateBtn"
-                          class="btn btn-success btn-sm"
+                          class="btn btn-primary btn-sm"
                         >
                           <i class="bi bi-plus-lg me-1"></i>Lưu tỷ giá
                         </button>

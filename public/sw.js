@@ -1,5 +1,5 @@
-const CACHE_NAME = 'rental-hub-v3';
-const RUNTIME_CACHE = 'rental-hub-runtime-v3';
+const CACHE_NAME = 'rental-hub-v4';
+const RUNTIME_CACHE = 'rental-hub-runtime-v4';
 
 // ... (lines 4-78 omitted)
 
@@ -100,7 +100,7 @@ function doBackgroundSync() {
 // Handle push notifications
 self.addEventListener('push', event => {
   const options = {
-    body: event.data ? event.data.text() : 'New notification from Rental Hub',
+    body: event.data ? event.data.text() : 'New notification from Brothers Living Residences',
     icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="%230a3d91"/><path fill="white" d="M96 48L48 96h16v48h64V96h16L96 48zm0 16l32 32v40h-16v-16H80v16H64V96l32-32z"/></svg>',
     badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="%230a3d91"/><path fill="white" d="M96 48L48 96h16v48h64V96h16L96 48zm0 16l32 32v40h-16v-16H80v16H64V96l32-32z"/></svg>',
     vibrate: [100, 50, 100],
@@ -111,7 +111,7 @@ self.addEventListener('push', event => {
   };
 
   event.waitUntil(
-    self.registration.showNotification('Rental Hub', options)
+    self.registration.showNotification('Brothers Living Residences', options)
   );
 });
 

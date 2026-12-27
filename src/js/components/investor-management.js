@@ -2321,7 +2321,7 @@ class InvestorManagementComponent {
 
     // Footer
     body += `<line x1="0" y1="${totalH - 20}" x2="${W}" y2="${totalH - 20}" stroke="#eeeeee" stroke-width="1"/>`;
-    body += `<text x="${W/2}" y="${totalH - 8}" font-size="9" fill="#bdbdbd" text-anchor="middle">Rental Management Platform · Auto-generated investor portfolio report</text>`;
+    body += `<text x="${W/2}" y="${totalH - 8}" font-size="9" fill="#bdbdbd" text-anchor="middle">Brothers Living Residences · Auto-generated investor portfolio report</text>`;
 
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${totalH}" font-family="Noto Serif, serif">${defs}${body}</svg>`;
   }
