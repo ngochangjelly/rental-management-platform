@@ -31,6 +31,7 @@ import "./components/sales-map.js"; // Sales Map module
 import "./components/loi-management.js"; // Letter of Intent module
 import "./router.js"; // Hash-based client-side router (must come before controller)
 import "./dashboard-controller.js";
+import "./utils/interactions.js"; // Hover and press animations (Motion)
 
 // Suppress MetaMask-related errors that don't affect our application
 window.addEventListener("unhandledrejection", (event) => {
